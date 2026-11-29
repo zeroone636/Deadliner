@@ -1,5 +1,6 @@
 import { isString } from "../middleware/isString.ts";
-import { loginUser, registerUser, getSessionUser, revokeSession } from "../services/auth.service.ts";
+import { loginUser, registerUser } from "../services/auth.service.ts";
+import { getSessionUser, revokeSession } from "../services/session.service.ts";
 import { verifyEmail } from "../utils/email.ts";
 import { type CookieOptions, type Request, type Response } from "express";
 
@@ -143,7 +144,8 @@ export const meController = async (req: Request, res: Response) => {
   res.set("Cache-Control", "no-store");
 
   const token = req.cookies.session;
-  const user = typeof token === "string" && token ? await getSessionUser(token) : null;
+  const user =
+    typeof token === "string" && token ? await getSessionUser(token) : null;
 
   if (!user) {
     return res.status(401).json({
@@ -156,7 +158,7 @@ export const meController = async (req: Request, res: Response) => {
     success: true,
     user,
   });
-}
+};
 
 export const logoutController = async (req: Request, res: Response) => {
   const token = req.cookies.session;
@@ -171,4 +173,4 @@ export const logoutController = async (req: Request, res: Response) => {
     success: true,
     message: "Вы успешно вышли из аккаунта",
   });
-}
+};

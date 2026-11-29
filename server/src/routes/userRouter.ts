@@ -4,13 +4,11 @@ import {
   loginController,
   registerController,
   meController,
-  logoutController
+  logoutController,
 } from "../controllers/user.controller.ts";
 export const userRouter: Router = express.Router();
 
-userRouter.post("/register", registerController);
-
 userRouter.get("/me", meController);
-userRouter.post("/logout", logoutController);
-
+userRouter.post("/register", registerController);
 userRouter.post("/login", checkExists, loginController);
+userRouter.post("/logout", logoutController);
