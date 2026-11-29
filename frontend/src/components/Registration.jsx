@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { api } from "../../api/axios";
-import "./catalog.css";
 import "./registration.css";
 import lightning from "../img/lightning.svg";
 import folder from "../img/folder.svg";
@@ -136,8 +135,8 @@ export default function Registration({ onNavigate, onRegister, onLogin }) {
       </aside>
 
       <div className="main">
-        <header className="topbar">
-          <div className="topbar__right rg__topbarRight">
+        <header className="topbar1">
+          <div className="topbar__right">
             <button className="bell" aria-label="Уведомления">
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />

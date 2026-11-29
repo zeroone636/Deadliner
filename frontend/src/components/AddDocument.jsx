@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./catalog.css";
 import "./addDocument.css";
 import lightning from '../img/lightning.svg'
 import folder from '../img/folder.svg'
@@ -97,7 +96,7 @@ export default function AddDocument({ onBack, onSubmit, onRegister }) {
       </aside>
 
       <div className="main">
-        <header className="topbar">
+        <header className="topbar1">
 
           <div className="topbar__right">
             <button className="bell" aria-label="Уведомления">

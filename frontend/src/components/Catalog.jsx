@@ -155,9 +155,6 @@ export default function Catalog({
                 Выберите категорию, чтобы посмотреть свои документы
               </p>
             </div>
-            <div className="crumbs">
-              Главная / <strong>Каталог</strong>
-            </div>
           </div>
 
           <div className="content__body">
