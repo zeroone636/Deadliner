@@ -25,8 +25,5 @@ export async function findSessionUser(tokenHash: string) {
 }
 
 export async function deleteSession(tokenHash: string): Promise<void> {
-  await db.query(
-    "DELETE FROM user_tokens WHERE token_hash = $1",
-    [tokenHash]
-  );
+  await db.query("DELETE FROM user_tokens WHERE token_hash = $1", [tokenHash]);
 }

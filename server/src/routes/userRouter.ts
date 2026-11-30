@@ -1,5 +1,6 @@
 import express, { type Request, type Response, type Router } from "express";
 import { checkExists } from "../middleware/checkExist.ts";
+// import { checkCookies } from "../middleware/checkCookies.ts";
 import {
   loginController,
   registerController,

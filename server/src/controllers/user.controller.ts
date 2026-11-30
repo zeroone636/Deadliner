@@ -1,4 +1,4 @@
-import { isString } from "../middleware/isString.ts";
+import { isString } from "../utils/isString.ts";
 import { loginUser, registerUser } from "../services/auth.service.ts";
 import { getSessionUser, revokeSession } from "../services/session.service.ts";
 import { verifyEmail } from "../utils/email.ts";
@@ -43,7 +43,7 @@ export const registerController = async (req: Request, res: Response) => {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Неккоректные данные",
+        message: "Некорректные данные",
       });
     }
 
@@ -103,7 +103,7 @@ export const loginController = async (req: Request, res: Response) => {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Неккоректные данные",
+        message: "Некорректные данные",
       });
     }
 
