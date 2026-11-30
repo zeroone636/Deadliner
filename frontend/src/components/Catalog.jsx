@@ -27,6 +27,7 @@ export default function Catalog({
   loggingOut,
   onLogout,
   authError,
+  onCalendar
 }) {
   const [nav, setNav] = useState("catalog");
   const [activeCat, setActiveCat] = useState("warranty");
@@ -76,7 +77,7 @@ export default function Catalog({
 
           <button
             className={`cats__item ${nav === "calendar" ? "is-active" : ""}`}
-            onClick={() => { setNav("calendar"); setMenuOpen(false); }}
+            onClick={(onCalendar)}
           >
             <img src={calendar} alt="иконка календаря" />
             Календарь

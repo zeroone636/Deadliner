@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "../index.css";
 import "../components/calendar.css";
 import lightning from '../img/lightning.svg'
 import folder from '../img/folder.svg'
