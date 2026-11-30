@@ -10,7 +10,7 @@ import user from "../img/user.svg";
 import notifications from "../img/notification_outline_dot.svg";
 import loginIcon from "../img/login.svg";
 
-export default function Registration({ onNavigate, onRegister, onLogin }) {
+export default function Registration({ onNavigate, onRegister, onLogin, onNotification }) {
   const [nav, setNav] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -104,7 +104,7 @@ export default function Registration({ onNavigate, onRegister, onLogin }) {
 
           <button
             className={`cats__item ${nav === "reminders" ? "is-active" : ""}`}
-            onClick={() => goTo("reminders")}
+            onClick={onNotification}
           >
             <img src={coolicon} alt="иконка напоминаний" />
             Напоминания

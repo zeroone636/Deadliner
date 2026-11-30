@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "../index.css"
 import "./addDocument.css";
 import lightning from '../img/lightning.svg'
 import folder from '../img/folder.svg'
@@ -14,8 +15,8 @@ import shield from '../img/shield.svg'
 import umbrella from '../img/umbrella.svg'
 import plus from '../img/plus.svg'
 
-export default function AddDocument({ onBack, onSubmit, onRegister }) {
-  const [nav, setNav] = useState("catalog");
+export default function AddDocument({ onBack, onSubmit, onRegister, onNotification }) {
+  const [nav, setNav] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
   const [name, setName] = useState("");
@@ -55,9 +56,9 @@ export default function AddDocument({ onBack, onSubmit, onRegister }) {
         </div>
 
         <nav className="nav">
-          <button
+         <button
             className={`cats__item ${nav === "catalog" ? "is-active" : ""}`}
-            onClick={() => { setNav("catalog"); setMenuOpen(false); }}
+            onClick={() => { setNav("catalog"); setMenuOpen(false); if (onBack) onBack(); }}
           >
             <img src={folder} alt="иконка папки" />
             Каталог
@@ -65,7 +66,7 @@ export default function AddDocument({ onBack, onSubmit, onRegister }) {
 
           <button
             className={`cats__item ${nav === "reminders" ? "is-active" : ""}`}
-            onClick={() => { setNav("reminders"); setMenuOpen(false); }}
+            onClick={onNotification}
           >
             <img src={coolicon} alt="иконка напоминаний" />
             Напоминания

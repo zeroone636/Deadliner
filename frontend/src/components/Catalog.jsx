@@ -11,7 +11,7 @@ import car from '../img/car.svg'
 import file from '../img/file.svg'
 import card from '../img/card.svg'
 import user from '../img/user.svg'
-import notifications from '../img/notification_outline_dot.svg'
+import notification from '../img/notification_outline_dot.svg'
 import search from '../img/search-normal.svg'
 import card1 from '../img/card1.svg'
 import file1 from '../img/file1.svg'
@@ -22,7 +22,7 @@ import plus from '../img/plus.svg'
 export default function Catalog({
   onAdd,
   onRegister,
-  onNotifications,
+  onNotification,
   user: currentUser,
   loggingOut,
   onLogout,
@@ -68,7 +68,7 @@ export default function Catalog({
 
           <button
             className={`cats__item ${nav === "reminders" ? "is-active" : ""}`}
-            onClick={onNotifications}
+            onClick={onNotification}
           >
             <img src={coolicon} alt="иконка напоминаний" />
             Напоминания
@@ -116,8 +116,8 @@ export default function Catalog({
                 <img src={plus} alt="картинка плюса" />
               </span>
             </button>
-            <button className="bell" onClick={onNotifications} aria-label="Уведомления">
-              <img src={notifications} alt="картинка уведомлений" />
+            <button className="bell" onClick={onNotification} aria-label="Уведомления">
+              <img src={notification} alt="картинка уведомлений" />
               <span className="bell__dot" />
             </button>
             {currentUser ? (

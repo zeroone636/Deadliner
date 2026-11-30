@@ -71,6 +71,7 @@ function App() {
         onBack={() => setPage('catalog')}
         onSubmit={() => setPage('catalog')}
         onRegister={() => setPage('register')}
+        onNotification={() => setPage('notification')}
       />
     )
   }
@@ -81,6 +82,7 @@ function App() {
         onRegister={handleAuthenticated}
         onLogin={handleAuthenticated}
         onNavigate={(p) => { if (p === 'catalog') setPage('catalog') }}
+        onNotification={() => setPage('notification')}
       />
     )
   }
@@ -89,6 +91,7 @@ function App() {
     return (
       <Notification
         onBack={() => setPage('catalog')}
+        onRegister={() => setPage('register')}
       />
     )
   }
@@ -97,7 +100,7 @@ function App() {
     <Catalog
       onAdd={() => setPage('add')}
       onRegister={() => setPage('register')}
-      onNotifications={() => setPage('notification')}
+      onNotification={() => setPage('notification')}
       user={user}
       onLogout={handleLogout}
       loggingOut={loggingOut}
