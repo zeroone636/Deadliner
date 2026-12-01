@@ -142,21 +142,9 @@ export const loginController = async (req: Request, res: Response) => {
 
 export const meController = async (req: Request, res: Response) => {
   res.set("Cache-Control", "no-store");
-
-  const token = req.cookies.session;
-  const user =
-    typeof token === "string" && token ? await getSessionUser(token) : null;
-
-  if (!user) {
-    return res.status(401).json({
-      success: false,
-      message: "Пользователь не авторизован",
-    });
-  }
-
   return res.json({
     success: true,
-    user,
+    user: res.locals.user,
   });
 };
 

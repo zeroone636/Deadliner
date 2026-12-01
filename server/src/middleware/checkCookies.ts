@@ -7,28 +7,26 @@ export const checkCookies = async (
   next: NextFunction,
 ) => {
   try {
-    res.set("Cache-Control", "no-store");
-
-    const token = req.cookies.session;
+    const token = req.cookies?.session;
 
     if (typeof token !== "string" || !token) {
-      res.status(401).json({
+      return res.status(401).json({
         success: false,
-        message: "Отсутствует сессия или неверный тип данных",
+        message: "Сессия не существует или истекла",
       });
     }
 
-    const exist =
-      typeof token === "string" && token ? await getSessionUser(token) : null;
-    console.log(token);
+    const user = await getSessionUser(token);
 
-    if (!exist) {
-      res.status(401).json({
+    if (!user) {
+      res.clearCookie("session");
+      return res.status(401).json({
         success: false,
-        message: "Отсутствует сессия",
-        redirect: "register",
+        message: "Сессия не существует или истекла",
       });
     }
+
+    res.locals.user = user;
 
     next();
   } catch (error) {
