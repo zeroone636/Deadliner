@@ -18,11 +18,8 @@ export const checkCookies = async (
       });
     }
 
-    const exist =
-      typeof token === "string" && token ? await getSessionUser(token) : null;
-    console.log(token);
-
-    if (!exist) {
+    const user = await getSessionUser(token);
+    if (!user) {
       res.status(401).json({
         success: false,
         message: "Отсутствует сессия",
@@ -30,6 +27,7 @@ export const checkCookies = async (
       });
     }
 
+    res.locals.user = user;
     next();
   } catch (error) {
     console.error(error);
