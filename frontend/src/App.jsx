@@ -5,6 +5,7 @@ import AddDocument from './components/AddDocument'
 import Registration from './components/Registration'
 import Notification from './components/notification'
 import Notification_Add from './components/notification_Add'
+import Calendar from './components/Calendar'
 
 function App() {
   const [page, setPage] = useState('catalog')
@@ -95,7 +96,7 @@ function App() {
   }
 
   return (
-    <Notification_Add
+    <Catalog
       onAdd={() => setPage('add')}
       onRegister={() => setPage('register')}
       onNotifications={() => setPage('notification')}

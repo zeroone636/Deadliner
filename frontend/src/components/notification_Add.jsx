@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../index.css"
+import "../index.css";
 import "../components/notification_Add.css";
 import lightning from '../img/lightning.svg'
 import folder from '../img/folder.svg'
@@ -19,10 +19,11 @@ import lock from '../img/lock.svg'
 import card from '../img/card.svg'
 import monitor from '../img/monitor.svg'
 
-
-export default function Calendar({ onAdd, onRegister }) {
-  const [nav, setNav] = useState("catalog");
-  const [activeCat, setActiveCat] = useState("warranty");
+export default function Calendar({ onAdd, onRegister, onBack, onNotifications  }) {
+  const [nav, setNav] = useState("reminders");
+  const [activeCat, setActiveCat] = useState("car");
+  const [title, setTitle] = useState("");
+  const [selectedDay, setSelectedDay] = useState(null);
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -48,7 +49,10 @@ export default function Calendar({ onAdd, onRegister }) {
         <nav className="nav">
           <button
             className={`cats__item ${nav === "catalog" ? "is-active" : ""}`}
-            onClick={() => { setNav("catalog"); setMenuOpen(false); }}
+            onClick={() => {
+              setNav("catalog");
+              setMenuOpen(false);
+            }}
           >
             <img src={folder} alt="иконка папки" />
             Каталог
@@ -56,7 +60,10 @@ export default function Calendar({ onAdd, onRegister }) {
 
           <button
             className={`cats__item ${nav === "reminders" ? "is-active" : ""}`}
-            onClick={() => { setNav("reminders"); setMenuOpen(false); }}
+            onClick={() => {
+              setNav("reminders");
+              setMenuOpen(false);
+            }}
           >
             <img src={coolicon} alt="иконка напоминаний" />
             Напоминания
@@ -64,7 +71,10 @@ export default function Calendar({ onAdd, onRegister }) {
 
           <button
             className={`cats__item ${nav === "calendar" ? "is-active" : ""}`}
-            onClick={() => { setNav("calendar"); setMenuOpen(false); }}
+            onClick={() => {
+              setNav("calendar");
+              setMenuOpen(false);
+            }}
           >
             <img src={calendar} alt="иконка календаря" />
             Календарь
@@ -72,7 +82,10 @@ export default function Calendar({ onAdd, onRegister }) {
 
           <button
             className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
-            onClick={() => { setNav("settings"); setMenuOpen(false); }}
+            onClick={() => {
+              setNav("settings");
+              setMenuOpen(false);
+            }}
           >
             <img src={setting} alt="иконка настроек" />
             Настройки
@@ -103,6 +116,7 @@ export default function Calendar({ onAdd, onRegister }) {
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />
             </button>
+
             <button className="avatar" aria-label="Профиль" onClick={onRegister}>
               <span className="avatar__circle">
                 <img src={user} alt="картинка пользователя" />
@@ -115,40 +129,86 @@ export default function Calendar({ onAdd, onRegister }) {
           <div className="content__head">
             <div className="content__left">
               <div className="calendar__icon">
-                <img src={backarrow} alt="иконка календаря"/>
+                <img src={backarrow} alt="иконка календаря" />
               </div>
-             <div className="classPageAndSubtitle">
-              <h1 className="classPage">Добавление напоминаний</h1>
-              </div> 
-            </div>
-            <div className="crumbs">
-              Главная / <strong>Календарь</strong>
+              <div className="classPageAndSubtitle">
+                <h1 className="classPage">Добавление напоминания</h1>
+              </div>
             </div>
           </div>
 
-          <div className="content__body">
+          <div className="calendar__body">
             <div className="content__body__left">
-                    <img src={car} alt="машина" />
-                    <img src={house} alt="дом" />
-                    <img src={file} alt="файл" />
-                    <img src={lock} alt="замок" />
-                    <img src={card} alt="карта" />
-                    <img src={monitor} alt="монитор" />
+              <img
+                src={car}
+                alt="машина"
+                className={activeCat === "car" ? "is-selected" : ""}
+                onClick={() => setActiveCat("car")}
+              />
+              <img
+                src={lock}
+                alt="замок"
+                className={activeCat === "lock" ? "is-selected" : ""}
+                onClick={() => setActiveCat("lock")}
+              />
+              <img
+                src={house}
+                alt="дом"
+                className={activeCat === "house" ? "is-selected" : ""}
+                onClick={() => setActiveCat("house")}
+              />
+              <img
+                src={card}
+                alt="карта"
+                className={activeCat === "card" ? "is-selected" : ""}
+                onClick={() => setActiveCat("card")}
+              />
+              <img
+                src={file}
+                alt="файл"
+                className={activeCat === "file" ? "is-selected" : ""}
+                onClick={() => setActiveCat("file")}
+              />
+              <img
+                src={monitor}
+                alt="монитор"
+                className={activeCat === "monitor" ? "is-selected" : ""}
+                onClick={() => setActiveCat("monitor")}
+              />
             </div>
-            <div className="calendar-widget">
-              <div className="calendar__turn">
-                <button className="calendar__arrow" aria-label="Предыдущий месяц">
-                <img src={arrowleft} alt="Стрелка влево" />
-                </button>
-                <div className="calendar__date">
-                  <span className="date">Ноябрь</span>
-                  <span className="calendar__year">2026</span>
-                </div>
-                <button className="calendar__arrow" aria-label="Следующий месяц">
-                <img src={arrowright} alt="Стрелка вправо" />
-                </button>
+
+            <div className="calendar__right">
+              <div className="reminder-field">
+                <label className="reminder-field__label" htmlFor="reminder-name">
+                  Название напоминания:
+                </label>
+                <input
+                  id="reminder-name"
+                  type="text"
+                  className="reminder-field__input"
+                  placeholder="Гарантия на телефон"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                />
               </div>
-               <div className="calendar__weekdays">
+
+              <div className="calendar-widget">
+                <div className="calendar__turn">
+                  <button className="calendar__arrow" aria-label="Предыдущий месяц">
+                    <img src={arrowleft} alt="Стрелка влево" />
+                  </button>
+
+                  <div className="calendar__date">
+                    <span className="date">Ноябрь</span>
+                    <span className="calendar__year">2026</span>
+                  </div>
+
+                  <button className="calendar__arrow" aria-label="Следующий месяц">
+                    <img src={arrowright} alt="Стрелка вправо" />
+                  </button>
+                </div>
+
+                <div className="calendar__weekdays">
                   <span>Пн</span>
                   <span>Вт</span>
                   <span>Ср</span>
@@ -156,56 +216,34 @@ export default function Calendar({ onAdd, onRegister }) {
                   <span>Пт</span>
                   <span>Сб</span>
                   <span>Вс</span>
-               </div>
-               <div className="calendar__grid">
+                </div>
+
+                <div className="calendar__grid">
                   <span className="calendar__day is-outside">26</span>
                   <span className="calendar__day is-outside">27</span>
                   <span className="calendar__day is-outside">28</span>
                   <span className="calendar__day is-outside">29</span>
                   <span className="calendar__day is-outside">30</span>
                   <span className="calendar__day is-outside">31</span>
-                  <span className="calendar__day">1</span>
 
-                  <span className="calendar__day">2</span>
-                  <span className="calendar__day">3</span>
-                  <span className="calendar__day">4</span>
-                  <span className="calendar__day">5</span>
-                  <span className="calendar__day">6</span>
-                  <span className="calendar__day">7</span>
-                  <span className="calendar__day">8</span>
+                  {Array.from({ length: 30 }, (_, i) => i + 1).map((day) => (
+                    <span
+                      key={day}
+                      className={`calendar__day ${selectedDay === day ? "is-selected" : ""}`}
+                      onClick={() => setSelectedDay(day)}
+                    >
+                      {day}
+                    </span>
+                  ))}
 
-                  <span className="calendar__day">9</span>
-                  <span className="calendar__day">10</span>
-                  <span className="calendar__day">11</span>
-                  <span className="calendar__day">12</span>
-                  <span className="calendar__day">13</span>
-                  <span className="calendar__day">14</span>
-                  <span className="calendar__day">15</span>
-
-                  <span className="calendar__day">16</span>
-                  <span className="calendar__day">17</span>
-                  <span className="calendar__day">18</span>
-                  <span className="calendar__day">19</span>
-                  <span className="calendar__day">20</span>
-                  <span className="calendar__day">21</span>
-                  <span className="calendar__day">22</span>
-
-                  <span className="calendar__day">23</span>
-                  <span className="calendar__day">24</span>
-                  <span className="calendar__day is-urgent">25</span>
-                  <span className="calendar__day is-warning">26</span>
-                  <span className="calendar__day">27</span>
-                  <span className="calendar__day">28</span>
-                  <span className="calendar__day">29</span>
-
-                  <span className="calendar__day">30</span>
                   <span className="calendar__day is-outside">1</span>
                   <span className="calendar__day is-outside">2</span>
                   <span className="calendar__day is-outside">3</span>
                   <span className="calendar__day is-outside">4</span>
                   <span className="calendar__day is-outside">5</span>
                   <span className="calendar__day is-outside">6</span>
-               </div>
+                </div>
+              </div>
             </div>
           </div>
         </main>
