@@ -1,0 +1,294 @@
+.st__head {
+  margin-bottom: 22px;
+}
+
+.st__heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.st__headingIcon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.st__settingsList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 100%;
+}
+
+.st__card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.st__passwordRow,
+.st__notificationRow {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 20px;
+}
+
+.st__rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.st__rowText strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.st__rowText span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.st__passwordButton {
+  min-height: 40px;
+  flex: 0 0 auto;
+  padding: 0 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.st__passwordButton:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.st__toggle {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 28px;
+  padding: 3px;
+  border: 0;
+  border-radius: 20px;
+  background: #51465a;
+  transition: background 0.2s;
+}
+
+.st__toggle > span {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.st__toggle.is-on {
+  background: var(--accent);
+}
+
+.st__toggle.is-on > span {
+  transform: translateX(24px);
+}
+
+.st__success {
+  margin: 14px 0 0;
+  color: #75d69a;
+  font-size: 13px;
+}
+
+.st__modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.68);
+}
+
+.st__modal {
+  position: relative;
+  width: min(440px, 100%);
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+}
+
+.st__modalClose {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 25px;
+}
+
+.st__modalClose:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.st__modal h2 {
+  margin: 0 30px 8px 0;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.st__modal > p {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.st__passwordForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.st__field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.st__field input {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  outline: 0;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.st__field input:focus {
+  border-color: var(--accent);
+}
+
+.st__field input::placeholder {
+  color: var(--muted);
+}
+
+.st__formError {
+  margin: 0;
+  color: #ff7184;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.st__modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.st__modalActions button {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.st__cancel {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.st__confirm {
+  border-color: var(--accent) !important;
+  background: var(--accent);
+  color: #fff;
+}
+
+.st__confirm:disabled,
+.st__cancel:disabled,
+.st__modalClose:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 700px) {
+  .st__head {
+    margin-bottom: 18px;
+  }
+
+  .st__passwordRow,
+  .st__notificationRow {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .st__heading {
+    gap: 10px;
+  }
+
+  .st__headingIcon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .st__passwordRow,
+  .st__notificationRow {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .st__passwordRow {
+    flex-direction: column;
+  }
+
+  .st__passwordButton {
+    width: 100%;
+  }
+
+  .st__notificationRow {
+    align-items: center;
+  }
+
+  .st__modal {
+    padding: 22px 18px;
+  }
+
+  .st__modalActions {
+    flex-direction: column-reverse;
+  }
+
+  .st__modalActions button {
+    width: 100%;
+  }
+}
