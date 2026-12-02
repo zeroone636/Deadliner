@@ -137,7 +137,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotifications  }
             </div>
           </div>
 
-          <div className="calendar__body">
+          <div className="AddNotification__body">
             <div className="content__body__left">
               <img
                 src={car}
