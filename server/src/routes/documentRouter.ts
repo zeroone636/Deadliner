@@ -1,7 +1,7 @@
-import express, { type Request, type Response, type Router } from "express";
+import { Router } from "express";
+import { checkCookies } from "../middleware/checkCookies.ts";
+import { createDocumentController } from "../controllers/document.controller.ts";
 
-export const documentRouter: Router = express.Router();
+export const documentRouter = Router();
 
-documentRouter.get("/", async (req: Request, res: Response) => {
-  console.log("Test message");
-});
+documentRouter.post("/", checkCookies, createDocumentController);
