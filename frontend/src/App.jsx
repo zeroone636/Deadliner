@@ -4,6 +4,7 @@ import Catalog from './components/Catalog'
 import AddDocument from './components/AddDocument'
 import Registration from './components/Registration'
 import Notification from './components/notification'
+import Profile from './components/profile'
 
 function App() {
   const [page, setPage] = useState('catalog')
@@ -77,7 +78,7 @@ function App() {
 
   if (page === 'register') {
     return (
-      <Registration
+      <Profile
         onRegister={handleAuthenticated}
         onLogin={handleAuthenticated}
         onNavigate={(p) => { if (p === 'catalog') setPage('catalog') }}

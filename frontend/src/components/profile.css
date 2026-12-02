@@ -1,0 +1,329 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0c0c0e;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: #0c0c0e;
+}
+
+/* Боковая панель */
+
+.sidebar {
+  width: 168px;
+  min-height: 100vh;
+  background: #19091e;
+  padding: 20px 6px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 21px;
+  margin-left: 15px;
+  margin-bottom: 48px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cats__item {
+  height: 33px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 11px;
+  color: #bdb5c2;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nav-item span {
+  font-size: 20px;
+}
+
+.cats__item.is-active {
+  background: #403044;
+  color: white;
+}
+
+.promo {
+  margin-top: auto;
+  margin-left: 10px;
+  margin-right: 10px;
+  margin-bottom: 0;
+  padding: 12px 10px;
+  background: #403746;
+  border-radius: 17px;
+  font-size: 12px;
+  color: #bcb5c2;
+}
+
+.sidebar-bottom span {
+  font-size: 18px;
+}
+
+.sidebar-bottom p {
+  margin-top: 6px;
+}
+
+.sidebar-bottom strong {
+  display: block;
+  margin-top: 4px;
+  color: white;
+}
+
+/* Основная область */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 18px 30px;
+}
+
+/* Верхняя панель */
+
+.topbar {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search {
+  width: 425px;
+  max-width: 70%;
+  height: 38px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  padding: 0 13px;
+  background: #17091b;
+  color: white;
+  font-size: 14px;
+}
+
+.search::placeholder {
+  color: #9c8da1;
+}
+
+.top-icons {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.bell {
+  font-size: 25px;
+}
+
+.small-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #7900ed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+}
+
+/* Заголовок */
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 25px 6px;
+}
+
+.heading-icon {
+  font-size: 34px;
+  color: #d3cbd7;
+}
+
+.page-heading h1 {
+  font-size: 29px;
+  margin-bottom: 2px;
+}
+
+.page-heading p {
+  font-size: 13px;
+  color: #c3bdc7;
+}
+
+/* Карточки настроек */
+
+.settings-content {
+  display: grid;
+  grid-template-columns: 208px minmax(250px, 460px);
+  gap: 10px;
+  max-width: 680px;
+}
+
+.profile-card,
+.account-card {
+  background: #19091e;
+  border: 1px solid #39283e;
+  border-radius: 14px;
+  min-height: 244px;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+}
+
+.profile-avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #7900ed;
+  padding: 18px;
+}
+
+.avatar-button {
+  background: #211328;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 9px 16px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.avatar-button:hover {
+  background: #34203e;
+}
+
+/* Поля аккаунта */
+
+.account-card {
+  padding: 36px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 25px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-size: 14px;
+  color: #e4dce8;
+}
+
+.field input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  background: #382340;
+  color: white;
+  font-size: 14px;
+}
+
+/* Кнопка выхода */
+
+.bottom-actions {
+  margin-top: 12px;
+  width: 208px;
+  max-width: 208px;
+}
+
+.logout-button {
+  width: 100%;
+  height: 60px;
+  border: 1px solid #9c1020;
+  border-radius: 13px;
+  background: #270e18;
+  color: #ff2638;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-button:hover {
+  background: #40101d;
+}
+
+/* Адаптация */
+
+@media (max-width: 650px) {
+  .sidebar {
+    width: 65px;
+    padding: 15px 5px;
+  }
+
+  .logo {
+    font-size: 0;
+    margin-left: 0;
+  }
+
+  .logo::first-letter {
+    font-size: 21px;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .nav-item span {
+    font-size: 21px;
+  }
+
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .main {
+    padding: 0 12px 20px;
+  }
+
+  .settings-content {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    min-height: 190px;
+  }
+
+  .account-card {
+    min-height: 210px;
+  }
+
+  .bottom-actions {
+    max-width: 100%;
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
+  }
+}
