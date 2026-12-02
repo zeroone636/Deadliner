@@ -1,4 +1,4 @@
-import { isString } from "../middleware/isString.ts";
+import { isString } from "../utils/isString.ts";
 import { loginUser, registerUser } from "../services/auth.service.ts";
 import { getSessionUser, revokeSession } from "../services/session.service.ts";
 import { verifyEmail } from "../utils/email.ts";
@@ -43,7 +43,7 @@ export const registerController = async (req: Request, res: Response) => {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Неккоректные данные",
+        message: "Некорректные данные",
       });
     }
 
@@ -103,7 +103,7 @@ export const loginController = async (req: Request, res: Response) => {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Неккоректные данные",
+        message: "Некорректные данные",
       });
     }
 
@@ -142,21 +142,9 @@ export const loginController = async (req: Request, res: Response) => {
 
 export const meController = async (req: Request, res: Response) => {
   res.set("Cache-Control", "no-store");
-
-  const token = req.cookies.session;
-  const user =
-    typeof token === "string" && token ? await getSessionUser(token) : null;
-
-  if (!user) {
-    return res.status(401).json({
-      success: false,
-      message: "Пользователь не авторизован",
-    });
-  }
-
   return res.json({
     success: true,
-    user,
+    user: res.locals.user,
   });
 };
 

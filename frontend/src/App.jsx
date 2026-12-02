@@ -5,6 +5,7 @@ import AddDocument from './components/AddDocument'
 import Registration from './components/Registration'
 import Notification from './components/notification'
 import Calendar from './components/Calendar'
+import Settings from './components/Settings'
 
 function App() {
   const [page, setPage] = useState('catalog')
@@ -104,12 +105,21 @@ function App() {
       />
     )
   }
+  
+  if (page === 'settings') {
+    return (
+      <Settings
+      onBack={() => setPage('catalog')}
+      />
+    )
+  }
 
   return (
     <Catalog
       onAdd={() => setPage('add')}
       onRegister={() => setPage('register')}
       onNotification={() => setPage('notification')}
+      onSettings={() => setPage('settings')}
       user={user}
       onLogout={handleLogout}
       loggingOut={loggingOut}

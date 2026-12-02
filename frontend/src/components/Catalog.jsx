@@ -27,7 +27,8 @@ export default function Catalog({
   loggingOut,
   onLogout,
   authError,
-  onCalendar
+  onCalendar,
+  onSettings,
 }) {
   const [nav, setNav] = useState("catalog");
   const [activeCat, setActiveCat] = useState("warranty");
@@ -84,8 +85,8 @@ export default function Catalog({
           </button>
 
           <button
-            className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
-            onClick={() => { setNav("settings"); setMenuOpen(false); }}
+            className={`cats__item ${nav === "reminders" ? "is-active" : ""}`}
+            onClick={onSettings}
           >
             <img src={setting} alt="иконка настроек" />
             Настройки
