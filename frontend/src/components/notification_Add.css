@@ -34,10 +34,10 @@
   gap: 20px;
 }
 
-.calendar__body {
+.AddNotification__body {
   padding-top: 40px;
   display: flex;
-  justify-content: space-between;
+  gap: 60px;
 }
 
 .calendar-widget {

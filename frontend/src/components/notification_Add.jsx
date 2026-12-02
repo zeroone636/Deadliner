@@ -19,7 +19,7 @@ import lock from '../img/lock.svg'
 import card from '../img/card.svg'
 import monitor from '../img/monitor.svg'
 
-export default function Calendar({ onAdd, onRegister, onBack, onNotifications  }) {
+export default function Notification_Add({ onAdd, onRegister, onBack, onNotifications  }) {
   const [nav, setNav] = useState("reminders");
   const [activeCat, setActiveCat] = useState("car");
   const [title, setTitle] = useState("");
@@ -137,7 +137,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotifications  }
             </div>
           </div>
 
-          <div className="calendar__body">
+          <div className="AddNotification__body">
             <div className="content__body__left">
               <img
                 src={car}
