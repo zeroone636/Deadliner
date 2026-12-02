@@ -27,7 +27,6 @@ export const checkCookies = async (
     }
 
     res.locals.user = user;
-
     next();
   } catch (error) {
     console.error(error);
