@@ -16,3 +16,21 @@ export async function createDocument(
 
   return result.rows[0];
 }
+
+export async function deleteDocument(id: number, userId: number) {
+  const exist = await db.query(
+    `SELECT id, user_id FROM documents WHERE id = $1 AND user_id = $2`,
+    [id, userId],
+  );
+
+  if (!exist) {
+    return { success: false, error: "not_found" };
+  }
+
+  await db.query(`DELETE FROM documents WHERE id = $1 AND user_id = $2`, [
+    id,
+    userId,
+  ]);
+
+  return { success: true };
+}
