@@ -23,7 +23,7 @@ export async function deleteDocument(id: number, userId: number) {
     [id, userId],
   );
 
-  if (!exist) {
+  if (!exist.rows.length) {
     return { success: false, error: "not_found" };
   }
 

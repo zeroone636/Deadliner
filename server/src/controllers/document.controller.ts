@@ -62,11 +62,10 @@ export const createDocumentController = async (req: Request, res: Response) => {
 };
 
 export const deleteDocumentController = async (req: Request, res: Response) => {
-  // TODO: FIX CHECKING EXISTS
   try {
     const { id } = req.body;
 
-    if (!id || id === "Number") {
+    if (!id || typeof id !== "number") {
       return res.status(400).json({
         success: false,
         message: "Неверный тип данных",
@@ -75,7 +74,7 @@ export const deleteDocumentController = async (req: Request, res: Response) => {
 
     const result = await deleteDocument(id, res.locals.user.id);
 
-    if (!result.success) {
+    if (result.success === false) {
       switch (result.error) {
         case "not_found":
           return res.status(404).json({
