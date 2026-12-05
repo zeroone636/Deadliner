@@ -1,5 +1,17 @@
 import { db } from "../config/db.ts";
 
+export async function listDocuments(userId: number) {
+  const result = await db.query(`SELECT * FROM documents WHERE user_id = $1`, [
+    userId,
+  ]);
+
+  const { rows } = result;
+
+  if (!rows) return { success: false, error: "not_found" };
+
+  return { success: true, rows };
+}
+
 export async function createDocument(
   userId: number,
   title: string,

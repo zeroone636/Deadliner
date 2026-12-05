@@ -1,5 +1,9 @@
 import type { Request, Response } from "express";
-import { createDocument, deleteDocument } from "../models/documentModel.ts";
+import {
+  createDocument,
+  deleteDocument,
+  listDocuments,
+} from "../models/documentModel.ts";
 
 const categories = new Set([
   "warranty",
@@ -8,6 +12,22 @@ const categories = new Set([
   "cards",
   "other",
 ]);
+
+export const documentsListController = async (req: Request, res: Response) => {
+  const documents = await listDocuments(res.locals.user?.id);
+
+  if (documents?.error) {
+    return res
+      .status(404)
+      .json({ success: false, message: "Не найдено не одной записи" });
+  }
+
+  return res.json({
+    success: true,
+    message: "Записи найдены",
+    rows: documents.rows,
+  });
+};
 
 export const createDocumentController = async (req: Request, res: Response) => {
   const { title, category_name, issue_date, expiry_date } = req.body ?? {};
