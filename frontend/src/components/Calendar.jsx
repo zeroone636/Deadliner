@@ -1,6 +1,6 @@
 import { useState } from "react";
-import "../index.css";
-import "../components/calendar.css";
+import "../index.css"
+import "./calendar.css";
 import lightning from '../img/lightning.svg'
 import folder from '../img/folder.svg'
 import calendar from '../img/calendar.svg'
@@ -17,8 +17,8 @@ import house from '../img/house.svg'
 import redocument from '../img/redocument.svg'
 import plus from '../img/plus.svg'
 
-export default function Calendar({ onAdd, onRegister }) {
-  const [nav, setNav] = useState("catalog");
+export default function Calendar({ onAdd, onRegister, onBack, onNotifications }) {
+  const [nav, setNav] = useState("calendar");
   const [activeCat, setActiveCat] = useState("warranty");
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -45,7 +45,7 @@ export default function Calendar({ onAdd, onRegister }) {
         <nav className="nav">
           <button
             className={`cats__item ${nav === "catalog" ? "is-active" : ""}`}
-            onClick={() => { setNav("catalog"); setMenuOpen(false); }}
+            onClick={() => { setNav("catalog"); setMenuOpen(false); if (onBack) onBack(); }}
           >
             <img src={folder} alt="иконка папки" />
             Каталог
@@ -96,7 +96,9 @@ export default function Calendar({ onAdd, onRegister }) {
           </label>
 
           <div className="topbar__right">
-            <button className="bell" aria-label="Уведомления">
+            <button className="bell" aria-label="Уведомления"
+            onClick={onNotifications}
+            >
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />
             </button>
@@ -121,12 +123,9 @@ export default function Calendar({ onAdd, onRegister }) {
               </p>
               </div> 
             </div>
-            <div className="crumbs">
-              Главная / <strong>Календарь</strong>
-            </div>
           </div>
 
-          <div className="content__body">
+          <div className="calendar__body">
             <div className="calendar-widget">
               <div className="calendar__turn">
                 <button className="calendar__arrow" aria-label="Предыдущий месяц">
