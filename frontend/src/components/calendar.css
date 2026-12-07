@@ -263,14 +263,4 @@
     height: 38px;
     font-size: 15px;
   }
-
-  .calendar-widget {
-    padding: 12px 4px;
-  }
-
-  .calendar__day {
-    width: 38px;
-    height: 38px;
-    font-size: 15px;
-  }
 }
