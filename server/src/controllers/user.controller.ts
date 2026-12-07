@@ -151,10 +151,14 @@ export const meController = async (req: Request, res: Response) => {
 export const logoutController = async (req: Request, res: Response) => {
   const token = req.cookies.session;
 
-  if (typeof token === "string" && token) {
-    await revokeSession(token);
+  if (!token || typeof token !== "string") {
+    return res.status(401).json({
+      success: false,
+      message: "Сессия недействительна или не найдена",
+    });
   }
 
+  await revokeSession(token);
   res.clearCookie("session", COOKIE_TEMPLATE);
 
   return res.status(200).json({
