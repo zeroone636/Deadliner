@@ -17,7 +17,7 @@ import house from '../img/house.svg'
 import redocument from '../img/redocument.svg'
 import plus from '../img/plus.svg'
 
-export default function Calendar({ onAdd, onRegister, onBack, onNotifications }) {
+export default function Calendar({ onAdd, onRegister, onBack, onNotification, onSettings }) {
   const [nav, setNav] = useState("calendar");
   const [activeCat, setActiveCat] = useState("warranty");
   const [query, setQuery] = useState("");
@@ -53,7 +53,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotifications })
 
           <button
             className={`cats__item ${nav === "reminders" ? "is-active" : ""}`}
-            onClick={() => { setNav("reminders"); setMenuOpen(false); }}
+            onClick={onNotification}
           >
             <img src={coolicon} alt="иконка напоминаний" />
             Напоминания
@@ -69,7 +69,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotifications })
 
           <button
             className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
-            onClick={() => { setNav("settings"); setMenuOpen(false); }}
+            onClick={onSettings}
           >
             <img src={setting} alt="иконка настроек" />
             Настройки
@@ -97,7 +97,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotifications })
 
           <div className="topbar__right">
             <button className="bell" aria-label="Уведомления"
-            onClick={onNotifications}
+            onClick={onNotification}
             >
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />
