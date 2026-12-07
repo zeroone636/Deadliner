@@ -1,5 +1,17 @@
 import { db } from "../config/db.ts";
 
+export async function listDocuments(userId: number) {
+  const result = await db.query(`SELECT * FROM documents WHERE user_id = $1`, [
+    userId,
+  ]);
+
+  const { rows } = result;
+
+  if (rows.length < 1) return { success: false, error: "not_found" };
+
+  return { success: true, rows };
+}
+
 export async function createDocument(
   userId: number,
   title: string,
@@ -15,4 +27,22 @@ export async function createDocument(
   );
 
   return result.rows[0];
+}
+
+export async function deleteDocument(id: number, userId: number) {
+  const exist = await db.query(
+    `SELECT id, user_id FROM documents WHERE id = $1 AND user_id = $2`,
+    [id, userId],
+  );
+
+  if (!exist.rows.length) {
+    return { success: false, error: "not_found" };
+  }
+
+  await db.query(`DELETE FROM documents WHERE id = $1 AND user_id = $2`, [
+    id,
+    userId,
+  ]);
+
+  return { success: true };
 }
