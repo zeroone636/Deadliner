@@ -12,20 +12,19 @@ export async function listDocuments(userId: number) {
   return { success: true, rows };
 }
 
-// TODO: ADD DESCRIPTION IN CREATEDOCUMENT
-
 export async function createDocument(
   userId: number,
   title: string,
+  description: string,
   categoryName: string,
   issueDate: Date,
   expiryDate: Date,
 ) {
   const result = await db.query(
-    `INSERT INTO documents (user_id, title, category_name, issue_date, expiry_date)
-     VALUES ($1, $2, $3, $4, $5)
-     RETURNING id, user_id, title, category_name, issue_date, expiry_date, created_at`,
-    [userId, title, categoryName, issueDate, expiryDate],
+    `INSERT INTO documents (user_id, title, description, category_name, issue_date, expiry_date)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     RETURNING id, user_id, title, description, category_name, issue_date, expiry_date, created_at`,
+    [userId, title, description, categoryName, issueDate, expiryDate],
   );
 
   return result.rows[0];

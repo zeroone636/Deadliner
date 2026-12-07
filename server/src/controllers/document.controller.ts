@@ -26,7 +26,7 @@ export const documentsListController = async (req: Request, res: Response) => {
 };
 
 export const createDocumentController = async (req: Request, res: Response) => {
-  const { title, category_name, issue_date, expiry_date } = req.body ?? {};
+  const { title, category_name, description, issue_date, expiry_date } = req.body ?? {};
 
   const clearTitle = title.trim();
 
@@ -57,7 +57,7 @@ export const createDocumentController = async (req: Request, res: Response) => {
   }
 
   try {
-    const document = await createDocuments(res.locals.user.id, clearTitle, category_name, new Date(issue_date), new Date(expiry_date));
+    const document = await createDocuments(res.locals.user.id, clearTitle, description, category_name, new Date(issue_date), new Date(expiry_date));
 
     return res.status(201).json({
       success: true,

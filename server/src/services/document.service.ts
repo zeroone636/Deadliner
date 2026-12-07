@@ -6,8 +6,8 @@ export const getDocumentsList = async (userId: number) => {
     return data?.rows;
 }
 
-export const createDocuments = async (userId: number, title: string, category: string, issue_date: Date, expire: Date) => {
-    const data = await createDocument(userId, title, category, issue_date, expire)
+export const createDocuments = async (userId: number, title: string, description: string, category: string, issue_date: Date, expire: Date) => {
+    const data = await createDocument(userId, title, description, category, issue_date, expire)
 
     return data?.rows;
 }
