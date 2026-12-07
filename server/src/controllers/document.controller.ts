@@ -1,9 +1,5 @@
 import type { Request, Response } from "express";
-import {
-  createDocument,
-  deleteDocument,
-  listDocuments,
-} from "../models/documentModel.ts";
+import { createDocuments, deleteDocuments, getDocumentsList } from "../services/document.service.ts";
 
 const categories = new Set([
   "warranty",
@@ -14,9 +10,9 @@ const categories = new Set([
 ]);
 
 export const documentsListController = async (req: Request, res: Response) => {
-  const documents = await listDocuments(res.locals.user?.id);
+  const documents = await getDocumentsList(res.locals.user?.id);
 
-  if (documents?.error) {
+  if (!documents) {
     return res
       .status(404)
       .json({ success: false, message: "Не найдено не одной записи" });
@@ -25,14 +21,16 @@ export const documentsListController = async (req: Request, res: Response) => {
   return res.json({
     success: true,
     message: "Записи найдены",
-    rows: documents.rows,
+    rows: documents,
   });
 };
 
 export const createDocumentController = async (req: Request, res: Response) => {
   const { title, category_name, issue_date, expiry_date } = req.body ?? {};
 
-  if (typeof title !== "string" || !title.trim()) {
+  const clearTitle = title.trim();
+
+  if (typeof clearTitle !== "string" || !clearTitle.trim()) {
     return res.status(400).json({
       success: false,
       message: "Введите название документа",
@@ -59,13 +57,7 @@ export const createDocumentController = async (req: Request, res: Response) => {
   }
 
   try {
-    const document = await createDocument(
-      res.locals.user.id,
-      title.trim(),
-      category_name,
-      new Date(issue_date),
-      new Date(expiry_date),
-    );
+    const document = await createDocuments(res.locals.user.id, clearTitle, category_name, new Date(issue_date), new Date(expiry_date));
 
     return res.status(201).json({
       success: true,
@@ -83,16 +75,16 @@ export const createDocumentController = async (req: Request, res: Response) => {
 
 export const deleteDocumentController = async (req: Request, res: Response) => {
   try {
-    const { id } = req.body;
+    const id = Number(req.params.id);
 
-    if (!id || typeof id !== "number") {
+    if (!id) {
       return res.status(400).json({
         success: false,
         message: "Неверный тип данных",
       });
     }
 
-    const result = await deleteDocument(id, res.locals.user.id);
+    const result = await deleteDocuments(id, res.locals.user.id);
 
     if (result.success === false) {
       switch (result.error) {
@@ -112,7 +104,7 @@ export const deleteDocumentController = async (req: Request, res: Response) => {
     console.error(error);
     return res.status(500).json({
       success: false,
-      message: "Не удалось создать документ",
+      message: "Не удалось удалить документ",
     });
   }
 };

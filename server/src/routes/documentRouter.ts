@@ -9,5 +9,5 @@ import {
 export const documentRouter = Router();
 
 documentRouter.get("/", checkCookies, documentsListController);
-documentRouter.post("/add", checkCookies, createDocumentController);
-documentRouter.delete("/delete", checkCookies, deleteDocumentController);
+documentRouter.post("/", checkCookies, createDocumentController);
+documentRouter.delete("/:id", checkCookies, deleteDocumentController);
