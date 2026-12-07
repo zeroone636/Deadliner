@@ -86,6 +86,8 @@ function App() {
         onLogin={handleAuthenticated}
         onNavigate={(p) => { if (p === 'catalog') setPage('catalog') }}
         onNotification={() => setPage('notification')}
+        onCalendar={() => setPage('calendar')}
+        onSettings={() => setPage('settings')}
       />
     )
   }
@@ -95,6 +97,9 @@ function App() {
       <Notification
         onBack={() => setPage('catalog')}
         onRegister={() => setPage('register')}
+        onSettings={() => setPage('settings')}
+        onCalendar={() => setPage('calendar')}
+        onAdd={() => setPage('notification_add')}
       />
     )
   }
@@ -103,6 +108,35 @@ function App() {
     return (
       <Calendar
         onBack={() => setPage('catalog')}
+        onRegister={() => setPage('register')}
+        onSettings={() => setPage('settings')}
+        onNotification={() => setPage('notification')}
+        onAdd={() => setPage('notification_add')}
+      />
+    )
+  }
+
+  if (page === 'notification_add') {
+    return (
+      <Notification_Add
+        onBack={() => setPage('catalog')}
+        onRegister={() => setPage('register')}
+        onSettings={() => setPage('settings')}
+        onNotification={() => setPage('notification')}
+      />
+    )
+  }
+  
+  if (page === 'settings') {
+    return (
+      <Settings
+        onRegister={handleAuthenticated}
+        onLogin={handleAuthenticated}
+        onBack={() => setPage('catalog') }
+        onNotification={() => setPage('notification')}
+        onCalendar={() => setPage('calendar')}
+        onSettings={() => setPage('settings')}
+        onRegistration={() => setPage('register')}
       />
     )
   }

@@ -10,13 +10,7 @@ import search from "../img/search-normal.svg";
 import notifications from "../img/notification_outline_dot.svg";
 import userIcon from "../img/user.svg";
 
-export default function Settings({
-  user,
-  onCatalog,
-  onNotifications,
-  onCalendar,
-  authError,
-}) {
+export default function Settings({ onRegistration, onNotification, onCalendar, authError, onBack }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
@@ -108,11 +102,11 @@ export default function Settings({
         </div>
 
         <nav className="nav">
-          <button className="cats__item" type="button" onClick={onCatalog}>
+          <button className="cats__item" type="button" onClick={onBack}>
             <img src={folder} alt="" />
             Каталог
           </button>
-          <button className="cats__item" type="button" onClick={onNotifications}>
+          <button className="cats__item" type="button" onClick={onNotification}>
             <img src={coolicon} alt="" />
             Напоминания
           </button>
@@ -148,12 +142,12 @@ export default function Settings({
               className="bell"
               type="button"
               aria-label="Уведомления"
-              onClick={onNotifications}
+              onClick={onNotification}
             >
               <img src={notifications} alt="" />
               <span className="bell__dot" />
             </button>
-            <span className="avatar" aria-label="Профиль">
+            <span className="avatar" aria-label="Профиль" onClick={onRegistration}>
               <span className="avatar__circle">
                 <img src={userIcon} alt="" />
               </span>

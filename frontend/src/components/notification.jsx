@@ -14,7 +14,7 @@ import file from '../img/file.svg'
 import house from '../img/house.svg'
 import clock from '../img/clock.svg'
 
-export default function Notification({ onBack, onRegister }) {
+export default function Notification({ onBack, onRegister, onSettings, onCalendar, onAdd }) {
   const [nav, setNav] = useState("reminders");
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
@@ -102,7 +102,7 @@ export default function Notification({ onBack, onRegister }) {
 
           <button
             className={`cats__item ${nav === "calendar" ? "is-active" : ""}`}
-            onClick={() => { setNav("calendar"); setMenuOpen(false); }}
+            onClick={onCalendar}
           >
             <img src={calendar} alt="иконка календаря" />
             Календарь
@@ -110,7 +110,7 @@ export default function Notification({ onBack, onRegister }) {
 
           <button
             className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
-            onClick={() => { setNav("settings"); setMenuOpen(false); }}
+            onClick={onSettings}
           >
             <img src={setting} alt="иконка настроек" />
             Настройки
@@ -189,7 +189,7 @@ export default function Notification({ onBack, onRegister }) {
               )}
             </div>
 
-            <button className="nt__add" onClick={addReminder}>
+            <button className="nt__add" onClick={onAdd}>
               <img src={plus} alt="иконка плюса" />
               <span>Добавить напоминание</span>
             </button>

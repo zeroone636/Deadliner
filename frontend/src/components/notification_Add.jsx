@@ -19,8 +19,8 @@ import lock from '../img/lock.svg'
 import card from '../img/card.svg'
 import monitor from '../img/monitor.svg'
 
-export default function Calendar({ onAdd, onRegister, onBack, onNotifications  }) {
-  const [nav, setNav] = useState("reminders");
+export default function Calendar({ onRegister, onBack, onNotification, onCalendar, onSettings }) {
+  const [nav, setNav] = useState("");
   const [activeCat, setActiveCat] = useState("car");
   const [title, setTitle] = useState("");
   const [selectedDay, setSelectedDay] = useState(null);
@@ -49,10 +49,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotifications  }
         <nav className="nav">
           <button
             className={`cats__item ${nav === "catalog" ? "is-active" : ""}`}
-            onClick={() => {
-              setNav("catalog");
-              setMenuOpen(false);
-            }}
+            onClick={onBack}
           >
             <img src={folder} alt="иконка папки" />
             Каталог
@@ -60,10 +57,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotifications  }
 
           <button
             className={`cats__item ${nav === "reminders" ? "is-active" : ""}`}
-            onClick={() => {
-              setNav("reminders");
-              setMenuOpen(false);
-            }}
+            onClick={onNotification}
           >
             <img src={coolicon} alt="иконка напоминаний" />
             Напоминания
@@ -71,10 +65,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotifications  }
 
           <button
             className={`cats__item ${nav === "calendar" ? "is-active" : ""}`}
-            onClick={() => {
-              setNav("calendar");
-              setMenuOpen(false);
-            }}
+            onClick={onCalendar}
           >
             <img src={calendar} alt="иконка календаря" />
             Календарь
@@ -82,10 +73,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotifications  }
 
           <button
             className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
-            onClick={() => {
-              setNav("settings");
-              setMenuOpen(false);
-            }}
+            onClick={onSettings}
           >
             <img src={setting} alt="иконка настроек" />
             Настройки
@@ -112,7 +100,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotifications  }
           </label>
 
           <div className="topbar__right">
-            <button className="bell" aria-label="Уведомления">
+            <button className="bell" onClick={onNotification} aria-label="Уведомления">
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />
             </button>
@@ -128,7 +116,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotifications  }
         <main className="content">
           <div className="content__head">
             <div className="content__left">
-              <div className="calendar__icon">
+              <div className="calendar__icon" onClick={onCalendar}>
                 <img src={backarrow} alt="иконка календаря" />
               </div>
               <div className="classPageAndSubtitle">

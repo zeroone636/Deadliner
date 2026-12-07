@@ -10,7 +10,7 @@ import user from "../img/user.svg";
 import notifications from "../img/notification_outline_dot.svg";
 import loginIcon from "../img/login.svg";
 
-export default function Registration({ onNavigate, onRegister, onLogin, onNotification }) {
+export default function Registration({ onNavigate, onRegister, onLogin, onNotification, onCalendar, onSettings }) {
   const [nav, setNav] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -112,7 +112,7 @@ export default function Registration({ onNavigate, onRegister, onLogin, onNotifi
 
           <button
             className={`cats__item ${nav === "calendar" ? "is-active" : ""}`}
-            onClick={() => goTo("calendar")}
+            onClick={onCalendar}
           >
             <img src={calendar} alt="иконка календаря" />
             Календарь
@@ -120,7 +120,7 @@ export default function Registration({ onNavigate, onRegister, onLogin, onNotifi
 
           <button
             className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
-            onClick={() => goTo("settings")}
+            onClick={onSettings}
           >
             <img src={setting} alt="иконка настроек" />
             Настройки
@@ -137,7 +137,7 @@ export default function Registration({ onNavigate, onRegister, onLogin, onNotifi
       <div className="main">
         <header className="topbar1">
           <div className="topbar__right">
-            <button className="bell" aria-label="Уведомления">
+            <button className="bell" onClick={onNotification} aria-label="Уведомления">
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />
             </button>
