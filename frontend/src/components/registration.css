@@ -1,3 +1,7 @@
+.sidebar {
+  background-color: black;
+}
+
 .rg__head {
   display: flex;
   flex-direction: row;
@@ -31,13 +35,12 @@
 }
 
 .rg__form {
-  max-width: 1200px;
   margin-top: 26px;
+  width: 1000px;
 }
 
 .rg__grid,
 .rg__bottom {
-  display: grid;
   grid-template-columns: 1fr 2.2fr;
   gap: 12px;
 }
@@ -56,7 +59,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   padding: 36px 16px 40px;
 }
 
@@ -76,7 +78,7 @@
   justify-content: flex-end;
   gap: 16px;
   padding: 14px 28px;
-  border-bottom: 1px solid #221a28;
+  border-bottom: 1px solid black;
 }
 
 .rg__avatar img {

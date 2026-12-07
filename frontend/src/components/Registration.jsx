@@ -93,40 +93,6 @@ export default function Registration({ onNavigate, onRegister, onLogin, onNotifi
           </button>
         </div>
 
-        <nav className="nav">
-          <button
-            className={`cats__item ${nav === "catalog" ? "is-active" : ""}`}
-            onClick={() => goTo("catalog")}
-          >
-            <img src={folder} alt="иконка папки" />
-            Каталог
-          </button>
-
-          <button
-            className={`cats__item ${nav === "reminders" ? "is-active" : ""}`}
-            onClick={onNotification}
-          >
-            <img src={coolicon} alt="иконка напоминаний" />
-            Напоминания
-          </button>
-
-          <button
-            className={`cats__item ${nav === "calendar" ? "is-active" : ""}`}
-            onClick={() => goTo("calendar")}
-          >
-            <img src={calendar} alt="иконка календаря" />
-            Календарь
-          </button>
-
-          <button
-            className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
-            onClick={() => goTo("settings")}
-          >
-            <img src={setting} alt="иконка настроек" />
-            Настройки
-          </button>
-        </nav>
-
         <div className="promo">
           <img className="promo__bolt" src={lightning} alt="Картинка молнии" />
           <span className="promo__muted">Следите за сроками</span>
@@ -162,14 +128,6 @@ export default function Registration({ onNavigate, onRegister, onLogin, onNotifi
 
           <form className="rg__form" onSubmit={handleRegister}>
             <div className="rg__grid">
-              <section className="rg__card rg__avatarCard">
-                <div className="rg__avatar">
-                  <img src={user} alt="аватар пользователя" />
-                </div>
-                <button type="button" className="rg__avatarBtn">
-                  Изменить аватар
-                </button>
-              </section>
 
               <section className="rg__card rg__formCard">
                 <div className="rg__field">
