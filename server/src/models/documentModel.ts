@@ -12,6 +12,8 @@ export async function listDocuments(userId: number) {
   return { success: true, rows };
 }
 
+// TODO: ADD DESCRIPTION IN CREATEDOCUMENT
+
 export async function createDocument(
   userId: number,
   title: string,
