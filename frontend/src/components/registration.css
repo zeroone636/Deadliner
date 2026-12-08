@@ -1,217 +1,160 @@
-.sidebar {
-  background-color: black;
+.rg__page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.rg__logo {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rg__center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 16px 40px;
+}
+
+.rg__wrapper {
+  width: 100%;
+  max-width: 520px;
 }
 
 .rg__head {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  gap: 14px;
-}
-
-.rg__titles {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-}
-
-.rg__headIcon {
-  flex-shrink: 0;
-  color: #fff;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .rg__title {
   margin: 0;
-  font-size: clamp(26px, 5vw, 43px);
+  font-size: 32px;
   font-weight: 700;
-  color: white;
+  color: #ffffff;
 }
 
-.rg__subtitle {
-  margin-top: 15px;
-  font-size: 20px;
-  color: var(--text);
-}
-
-.rg__form {
-  margin-top: 26px;
-  width: 1000px;
-}
-
-.rg__grid,
-.rg__bottom {
-  grid-template-columns: 1fr 2.2fr;
-  gap: 12px;
-}
-
-.rg__bottom {
-  margin-top: 14px;
+.rg__headIcon {
+  width: 28px;
+  height: 28px;
 }
 
 .rg__card {
-  border: 1px solid var(--border);
+  background-color: #1c1024;
+  border: 1px solid #352142;
   border-radius: 14px;
-  background: var(--surface);
-}
-
-.rg__avatarCard {
+  padding: 28px 24px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 36px 16px 40px;
-}
-
-.rg__avatar {
-  display: grid;
-  place-items: center;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: var(--accent);
-  margin-top: 25px;
-}
-
-.topbar1 {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 16px;
-  padding: 14px 28px;
-  border-bottom: 1px solid black;
-}
-
-.rg__avatar img {
-  width: 100px;
-  height: 100px;
-}
-
-.rg__avatarBtn {
-  padding: 8px 16px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #1d1523;
-  font-size: 20px;
-  transition: background 0.15s;
-}
-
-.rg__avatarBtn:hover {
-  background: #2b2530;
-}
-
-.rg__formCard {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 24px 12px 40px;
+  gap: 20px;
 }
 
 .rg__field {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 15px;
+  gap: 8px;
 }
 
 .rg__label {
-  align-self: flex-start;
-  font-size: 20px;
-  color: var(--text);
+  font-size: 15px;
+  color: #e2dce8;
 }
 
 .rg__input {
   width: 100%;
-  height: 64px;
-  padding: 0 14px;
+  height: 50px;
+  padding: 0 16px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: #3a2248;
-  color: var(--text);
-  font: inherit;
-  font-size: 20px;
+  background-color: #3a2647;
+  color: #ffffff;
+  font-size: 15px;
+  box-sizing: border-box;
   transition: border-color 0.2s;
 }
 
 .rg__input::placeholder {
-  color: #cfc4d8;
+  color: #b8adc2;
 }
 
 .rg__input:focus {
-  outline: 0;
+  outline: none;
   border-color: #7a5a92;
-}
-
-.rg__actions {
-  grid-column: 2;
-  display: flex;
-  gap: 38px;
-  padding: 0 4px;
-}
-
-.rg__btn {
-  flex: 1;
-  min-height: 56px;
-  border: 1px solid;
-  border-radius: 12px;
-  background: #2a0a14;
-  font-size: 20px;
-  font-weight: 700;
-  transition: background 0.15s, transform 0.15s;
-}
-
-.rg__btn:hover {
-  background: #3a0f1d;
-  transform: translateY(-1px);
-}
-
-.rg__btn--register {
-  border-color: #e6c200;
-  color: #f5c518;
-}
-
-.rg__btn--login {
-  border-color: #1fb86a;
-  color: #00d26a;
-}
-
-@media (max-width: 700px) {
-  .rg__grid,
-  .rg__bottom {
-    grid-template-columns: 1fr;
-  }
-
-  .rg__actions {
-    grid-column: 1;
-    gap: 12px;
-    padding: 0;
-  }
-
-  .rg__avatarCard {
-    gap: 18px;
-  }
 }
 
 .rg__passwordBox {
   position: relative;
 }
 
-.rg__input--password {
-  padding-right: 96px;
+.rg__inputPassword {
+  padding-right: 80px;
 }
 
 .rg__toggle {
   position: absolute;
   top: 50%;
-  right: 8px;
+  right: 10px;
   transform: translateY(-50%);
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 12px;
+  background: none;
+  border: none;
   color: #cfc4d8;
-  transition: color 0.15s, background 0.15s;
+  font-size: 13px;
+  cursor: pointer;
 }
 
-.rg__toggle:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+.rg__loginPrompt {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.rg__loginLink {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #36d959;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.rg__error {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.rg__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.rg__btnRegister {
+  width: 240px;
+  height: 52px;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  background-color: #290d14;
+  color: #f5c518;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.rg__btnRegister:hover {
+  background-color: #3a121c;
+  transform: translateY(-1px);
 }
