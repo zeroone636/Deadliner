@@ -1,5 +1,10 @@
 import type { Request, Response } from "express";
-import { createDocuments, deleteDocuments, getDocumentsList } from "../services/document.service.ts";
+import {
+  createDocuments,
+  deleteDocuments,
+  getDocumentsList,
+} from "../services/document.service.ts";
+import { isString } from "../utils/isString.ts";
 
 const categories = new Set([
   "warranty",
@@ -26,11 +31,28 @@ export const documentsListController = async (req: Request, res: Response) => {
 };
 
 export const createDocumentController = async (req: Request, res: Response) => {
-  const { title, category_name, description, issue_date, expiry_date } = req.body ?? {};
+  // DELETE issue_date, expiry_date when it will be accept from frontend
+  if (
+    !isString(req.body, [
+      "title",
+      "category_name",
+      "description",
+      "issue_date",
+      "expiry_date",
+    ])
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Некорректный формат данных",
+    });
+  }
+
+  const { title, category_name, description, issue_date, expiry_date } =
+    req.body ?? {};
 
   const clearTitle = title.trim();
 
-  if (typeof clearTitle !== "string" || !clearTitle.trim()) {
+  if (!clearTitle) {
     return res.status(400).json({
       success: false,
       message: "Введите название документа",
@@ -45,8 +67,6 @@ export const createDocumentController = async (req: Request, res: Response) => {
   }
 
   if (
-    typeof issue_date !== "string" ||
-    typeof expiry_date !== "string" ||
     !Number.isFinite(Date.parse(issue_date)) ||
     !Number.isFinite(Date.parse(expiry_date))
   ) {
@@ -57,7 +77,14 @@ export const createDocumentController = async (req: Request, res: Response) => {
   }
 
   try {
-    const document = await createDocuments(res.locals.user.id, clearTitle, description, category_name, new Date(issue_date), new Date(expiry_date));
+    const document = await createDocuments(
+      res.locals.user.id,
+      clearTitle,
+      description,
+      category_name,
+      new Date(issue_date),
+      new Date(expiry_date),
+    );
 
     return res.status(201).json({
       success: true,
