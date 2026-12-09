@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./login.css";
 import loginIcon from "../img/login.svg";
 
-export default function Login({ onNavigate, onLogin }) {
+export default function Login({ onRegisterNavigate, onLogin }) {
   const [loginOrEmail, setLoginOrEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -88,9 +88,9 @@ export default function Login({ onNavigate, onLogin }) {
                   <button
                     type="button"
                     className="lg__link lg__link--register"
-                    onClick={() => onNavigate?.("register")}
+                    onClick={onRegisterNavigate}
                   >
-                    Регистрация.
+                    Зарегистрироваться.
                   </button>
                 </div>
               </div>
