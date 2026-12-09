@@ -14,6 +14,7 @@ import file1 from '../img/file1.svg'
 import shield from '../img/shield.svg'
 import umbrella from '../img/umbrella.svg'
 import plus from '../img/plus.svg'
+import Profile from "./profile";
 
 export default function AddDocument({ onBack, onSubmit, accountMenu, onNotification }) {
   const [nav, setNav] = useState("");
