@@ -16,15 +16,15 @@ export async function createDocument(
   userId: number,
   title: string,
   description: string,
-  categoryName: string,
+  category: string,
   issueDate: Date,
-  expiryDate: Date,
+  expireDate: Date,
 ) {
   const result = await db.query(
-    `INSERT INTO documents (user_id, title, description, category_name, issue_date, expiry_date)
+    `INSERT INTO documents (user_id, title, description, category, issue_date, expire_date)
      VALUES ($1, $2, $3, $4, $5, $6)
-     RETURNING id, user_id, title, description, category_name, issue_date, expiry_date, created_at`,
-    [userId, title, description, categoryName, issueDate, expiryDate],
+     RETURNING id, user_id, title, description, category, issue_date, expire_date, created_at`,
+    [userId, title, description, category, issueDate, expireDate],
   );
 
   return result.rows[0];

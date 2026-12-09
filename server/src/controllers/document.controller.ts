@@ -31,13 +31,13 @@ export const documentsListController = async (req: Request, res: Response) => {
 };
 
 export const createDocumentController = async (req: Request, res: Response) => {
-  // DELETE issue_date, expiry_date when it will be accept from frontend
+  // DELETE issue_date, expire_date when it will be accept from frontend
   if (
     !isString(req.body, [
       "title",
-      "category_name",
+      "category",
       "issue_date",
-      "expiry_date",
+      "expire_date",
     ])
   ) {
     return res.status(400).json({
@@ -46,10 +46,10 @@ export const createDocumentController = async (req: Request, res: Response) => {
     });
   }
 
-  const { title, category_name, description = "", issue_date, expiry_date } =
+  const { title, category, description, issue_date, expire_date } =
     req.body ?? {};
 
-  if (description !== "string") {
+  if (typeof description !== "string") {    // <--- Тут была проблема с typeof
       return res.status(400).json({
       success: false,
       message: "Некорректный формат данных",
@@ -66,7 +66,7 @@ export const createDocumentController = async (req: Request, res: Response) => {
     });
   }
 
-  if (!categories.has(category_name)) {
+  if (!categories.has(category)) {
     return res.status(400).json({
       success: false,
       message: "Укажите допустимую категорию документа",
@@ -75,7 +75,7 @@ export const createDocumentController = async (req: Request, res: Response) => {
 
   if (
     !Number.isFinite(Date.parse(issue_date)) ||
-    !Number.isFinite(Date.parse(expiry_date))
+    !Number.isFinite(Date.parse(expire_date))
   ) {
     return res.status(400).json({
       success: false,
@@ -85,7 +85,7 @@ export const createDocumentController = async (req: Request, res: Response) => {
 
   try {
     const issue = new Date(issue_date);
-    const expiry = new Date(expiry_date);
+    const expiry = new Date(expire_date);
 
     if (issue > expiry) {
       return res.status(400).json({
@@ -98,9 +98,9 @@ export const createDocumentController = async (req: Request, res: Response) => {
       res.locals.user.id,
       clearTitle,
       clearDescription,
-      category_name,
+      category,
       issue,
-      expiry,
+      expire_date,
     );
 
     return res.status(201).json({
