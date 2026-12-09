@@ -64,6 +64,14 @@ export default function Registration({
           Настройки
         </button>
       </nav>
+
+      <button
+        className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
+        onClick={onSettings}
+      >
+        <img src={setting} alt="иконка настроек" />
+        Настройки
+      </button>
       <aside>
         <div className="promo">
           <img className="promo__bolt" src={lightning} alt="Картинка молнии" />
