@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 import { api } from '../api/axios'
 import Catalog from './components/Catalog'
 import AddDocument from './components/AddDocument'
@@ -7,10 +8,10 @@ import Notification from './components/notification'
 import Calendar from './components/Calendar'
 import Settings from './components/Settings'
 import Notification_Add from './components/notification_Add'
-import Login from './components/Login'
 
-function App() {
-  const [page, setPage] = useState('catalog')
+function AppRoutes() {
+  const navigate = useNavigate()
+
   const [user, setUser] = useState(null)
   const [checkingSession, setCheckingSession] = useState(true)
   const [loggingOut, setLoggingOut] = useState(false)
@@ -45,7 +46,7 @@ function App() {
   function handleAuthenticated(currentUser) {
     setUser(currentUser)
     setAuthError('')
-    setPage('catalog')
+    navigate('/catalog')
   }
 
   async function handleLogout() {
@@ -57,7 +58,7 @@ function App() {
     try {
       await api.post('/api/users/logout')
       setUser(null)
-      setPage('catalog')
+      navigate('/')
     } catch {
       setAuthError('Не удалось выйти. Попробуйте ещё раз.')
     } finally {
@@ -69,99 +70,115 @@ function App() {
     return <p role="status">Проверяем сессию…</p>
   }
 
-  if (page === 'add') {
-    return (
-      <AddDocument
-        onBack={() => setPage('catalog')}
-        onSubmit={() => setPage('catalog')}
-        onRegister={() => setPage('register')}
-        onNotification={() => setPage('notification')}
-      />
-    )
-  }
-
-  if (page === 'register') {
-    return (
-      <Registration
-        onRegister={handleAuthenticated}
-        onLogin={handleAuthenticated}
-        onNavigate={(p) => { if (p === 'catalog') setPage('catalog') }}
-        onNotification={() => setPage('notification')}
-        onCalendar={() => setPage('calendar')}
-        onSettings={() => setPage('settings')}
-      />
-    )
-  }
-
-  if (page === 'notification') {
-    return (
-      <Notification
-        onBack={() => setPage('catalog')}
-        onRegister={() => setPage('register')}
-        onSettings={() => setPage('settings')}
-        onCalendar={() => setPage('calendar')}
-        onAdd={() => setPage('notification_add')}
-      />
-    )
-  }
-
-  if (page === 'calendar') {
-    return (
-      <Calendar
-        onBack={() => setPage('catalog')}
-        onRegister={() => setPage('register')}
-        onSettings={() => setPage('settings')}
-        onNotification={() => setPage('notification')}
-        onAdd={() => setPage('notification_add')}
-      />
-    )
-  }
-
-  if (page === 'notification_add') {
-    return (
-      <Notification_Add
-        onBack={() => setPage('catalog')}
-        onRegister={() => setPage('register')}
-        onSettings={() => setPage('settings')}
-        onNotification={() => setPage('notification')}
-      />
-    )
-  }
-  
-  if (page === 'settings') {
-    return (
-      <Settings
-        onRegister={handleAuthenticated}
-        onLogin={handleAuthenticated}
-        onBack={() => setPage('catalog') }
-        onNotification={() => setPage('notification')}
-        onCalendar={() => setPage('calendar')}
-        onSettings={() => setPage('settings')}
-        onRegistration={() => setPage('register')}
-      />
-    )
-  }
-  
-  if (page === 'settings') {
-    return (
-      <Settings
-      onBack={() => setPage('catalog')}
-      />
-    )
-  }
-
   return (
-    <Catalog
-      onAdd={() => setPage('add')}
-      onRegister={() => setPage('register')}
-      onNotification={() => setPage('notification')}
-      onSettings={() => setPage('settings')}
-      user={user}
-      onLogout={handleLogout}
-      loggingOut={loggingOut}
-      authError={authError}
-      onCalendar={() => setPage('calendar')}
-    />
+    <Routes>
+      <Route
+        path="/catalog"
+        element={
+          <Catalog
+            onAdd={() => navigate('/add')}
+            onRegister={() => navigate('/')}
+            onNotification={() => navigate('/notification')}
+            onSettings={() => navigate('/settings')}
+            user={user}
+            onLogout={handleLogout}
+            loggingOut={loggingOut}
+            authError={authError}
+            onCalendar={() => navigate('/calendar')}
+          />
+        }
+      />
+
+      <Route
+        path="/add"
+        element={
+          <AddDocument
+            onBack={() => navigate('/catalog')}
+            onSubmit={() => navigate('/catalog')}
+            onRegister={() => navigate('/')}
+            onNotification={() => navigate('/notification')}
+          />
+        }
+      />
+
+      <Route
+        path="/"
+        element={
+          <Registration
+            onRegister={handleAuthenticated}
+            onLogin={handleAuthenticated}
+            onNavigate={(p) => { if (p === 'catalog') navigate('/catalog') }}
+            onNotification={() => navigate('/notification')}
+            onCalendar={() => navigate('/calendar')}
+            onSettings={() => navigate('/settings')}
+          />
+        }
+      />
+
+      <Route
+        path="/notification"
+        element={
+          <Notification
+            onBack={() => navigate('/catalog')}
+            onRegister={() => navigate('/')}
+            onSettings={() => navigate('/settings')}
+            onCalendar={() => navigate('/calendar')}
+            onAdd={() => navigate('/notification/add')}
+          />
+        }
+      />
+
+      <Route
+        path="/notification/add"
+        element={
+          <Notification_Add
+            onBack={() => navigate('/catalog')}
+            onRegister={() => navigate('/')}
+            onSettings={() => navigate('/settings')}
+            onNotification={() => navigate('/notification')}
+          />
+        }
+      />
+
+      <Route
+        path="/calendar"
+        element={
+          <Calendar
+            onBack={() => navigate('/catalog')}
+            onRegister={() => navigate('/')}
+            onSettings={() => navigate('/settings')}
+            onNotification={() => navigate('/notification')}
+            onAdd={() => navigate('/notification/add')}
+          />
+        }
+      />
+
+      <Route
+        path="/settings"
+        element={
+          <Settings
+            onRegister={handleAuthenticated}
+            onLogin={handleAuthenticated}
+            onBack={() => navigate('/catalog')}
+            onNotification={() => navigate('/notification')}
+            onCalendar={() => navigate('/calendar')}
+            onSettings={() => navigate('/settings')}
+            onRegistration={() => navigate('/')}
+          />
+        }
+      />
+
+      <Route path="/register" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   )
 }
 
