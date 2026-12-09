@@ -36,7 +36,6 @@ export const createDocumentController = async (req: Request, res: Response) => {
     !isString(req.body, [
       "title",
       "category_name",
-      "description",
       "issue_date",
       "expiry_date",
     ])
@@ -47,10 +46,18 @@ export const createDocumentController = async (req: Request, res: Response) => {
     });
   }
 
-  const { title, category_name, description, issue_date, expiry_date } =
+  const { title, category_name, description = "", issue_date, expiry_date } =
     req.body ?? {};
 
+  if (description !== "string") {
+      return res.status(400).json({
+      success: false,
+      message: "Некорректный формат данных",
+    });
+  }
+
   const clearTitle = title.trim();
+  const clearDescription = description.trim();
 
   if (!clearTitle) {
     return res.status(400).json({
@@ -90,7 +97,7 @@ export const createDocumentController = async (req: Request, res: Response) => {
     const document = await createDocuments(
       res.locals.user.id,
       clearTitle,
-      description,
+      clearDescription,
       category_name,
       issue,
       expiry,
