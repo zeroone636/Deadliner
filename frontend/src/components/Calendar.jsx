@@ -21,6 +21,7 @@ import plus from '../img/plus.svg'
 import calendaricon from '../img/calendar.svg'
 import arrowleft from '../img/arrowleft.svg'
 import arrowright from '../img/arrowright.svg'
+import Profile from "./profile";
 
 export default function Calendar({ onAdd, onRegister }) {
   const [nav, setNav] = useState("catalog");
@@ -110,11 +111,7 @@ export default function Calendar({ onAdd, onRegister }) {
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />
             </button>
-            <button className="avatar" aria-label="Профиль" onClick={onRegister}>
-              <span className="avatar__circle">
-                <img src={user} alt="картинка пользователя" />
-              </span>
-            </button>
+            <Profile/>
           </div>
         </header>
 

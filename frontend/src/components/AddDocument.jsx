@@ -13,6 +13,7 @@ import file1 from '../img/file1.svg'
 import shield from '../img/shield.svg'
 import umbrella from '../img/umbrella.svg'
 import plus from '../img/plus.svg'
+import Profile from "./profile";
 
 export default function AddDocument({ onBack, onSubmit, onRegister }) {
   const [nav, setNav] = useState("catalog");
@@ -103,11 +104,7 @@ export default function AddDocument({ onBack, onSubmit, onRegister }) {
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />
             </button>
-            <button className="avatar" aria-label="Профиль" onClick={onRegister}>
-              <span className="avatar__circle">
-                <img src={user} alt="картинка пользователя" />
-              </span>
-            </button>
+            <Profile/>
           </div>
         </header>
 

@@ -76,15 +76,15 @@ function App() {
     )
   }
 
-  if (page === 'register') {
-    return (
-      <Profile
-        onRegister={handleAuthenticated}
-        onLogin={handleAuthenticated}
-        onNavigate={(p) => { if (p === 'catalog') setPage('catalog') }}
-      />
-    )
-  }
+  // if (page === 'register') {
+  //   return (
+  //     <Profile
+  //       onRegister={handleAuthenticated}
+  //       onLogin={handleAuthenticated}
+  //       onNavigate={(p) => { if (p === 'catalog') setPage('catalog') }}
+  //     />
+  //   )
+  // }
 
   if (page === 'notification') {
     return (

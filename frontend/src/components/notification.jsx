@@ -13,6 +13,7 @@ import plus from '../img/plus.svg'
 import file from '../img/file.svg'
 import house from '../img/house.svg'
 import clock from '../img/clock.svg'
+import Profile from "./profile";
 
 export default function Notification({ onBack, onRegister }) {
   const [nav, setNav] = useState("reminders");
@@ -141,11 +142,7 @@ export default function Notification({ onBack, onRegister }) {
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />
             </button>
-            <button className="avatar" aria-label="Профиль" onClick={onRegister}>
-              <span className="avatar__circle">
-                <img src={user} alt="картинка пользователя" />
-              </span>
-            </button>
+            <Profile/>
           </div>
         </header>
 
