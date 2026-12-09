@@ -1,0 +1,161 @@
+.content__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.classPageAndSubtitle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.classPage {
+  color: #ffffff;
+  font-size: clamp(28px, 6vw, 43px);
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: clamp(14px, 2.5vw, 17px);
+  color: #9e95a8;
+}
+
+.docs-section {
+  margin-top: 32px;
+  max-width: 780px;
+}
+
+.docs-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.docs-section__title {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.docs-section__badge {
+  background: #23192d;
+  color: #E5CBFF;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.doc-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #493259;
+  background: #19081F;
+  transition: border-color 0.2s ease;
+}
+
+.doc-card:hover {
+  border-color: #7a5a92;
+}
+
+.doc-card__head,
+.doc-card__body {
+  display: grid;
+  grid-template-columns: 1.55fr 1.6fr 0.95fr 1.15fr;
+  gap: 20px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.doc-card__head {
+  padding-top: 13px;
+  padding-bottom: 13px;
+  background: #25142C;
+  font-size: 12px;
+  font-weight: 500;
+  color: #BEB2C5;
+}
+
+.doc-card__body {
+  align-items: center;
+  padding-top: 18px;
+  padding-bottom: 20px;
+}
+
+.doc-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.doc-icon {
+  flex-shrink: 0;
+}
+
+.doc-icon {
+  width: 26px;
+  height: 30px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.doc-title {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 110px;
+}
+
+.doc-desc {
+  margin: 0;
+  color: #BEB2C5;
+  font-size: 13px;
+  line-height: 1.45;
+  max-width: 170px;
+}
+
+.doc-date {
+  color: #DAD2DF;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.empty {
+  color: #BEB2C5;
+  font-size: 14px;
+}
+
+@media (max-width: 820px) {
+  .doc-card__head {
+    display: none;
+  }
+
+  .doc-card__body {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .doc-card__body {
+    grid-template-columns: 1fr;
+    padding: 16px 18px;
+  }
+
+  .doc-title,
+  .doc-desc {
+    max-width: none;
+  }
+}

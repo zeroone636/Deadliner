@@ -79,7 +79,6 @@ export default function Calendar({ onRegister, onBack, onNotification, onCalenda
             Настройки
           </button>
         </nav>
-
         <div className="promo">
           <img className="promo__bolt" src={lightning} alt="Картиинка молнии" />
           <span className="promo__muted">Следите за сроками</span>
@@ -126,45 +125,48 @@ export default function Calendar({ onRegister, onBack, onNotification, onCalenda
           </div>
 
           <div className="AddNotification__body">
-            <div className="content__body__left">
-              <img
-                src={car}
-                alt="машина"
-                className={activeCat === "car" ? "is-selected" : ""}
-                onClick={() => setActiveCat("car")}
-              />
-              <img
-                src={lock}
-                alt="замок"
-                className={activeCat === "lock" ? "is-selected" : ""}
-                onClick={() => setActiveCat("lock")}
-              />
-              <img
-                src={house}
-                alt="дом"
-                className={activeCat === "house" ? "is-selected" : ""}
-                onClick={() => setActiveCat("house")}
-              />
-              <img
-                src={card}
-                alt="карта"
-                className={activeCat === "card" ? "is-selected" : ""}
-                onClick={() => setActiveCat("card")}
-              />
-              <img
-                src={file}
-                alt="файл"
-                className={activeCat === "file" ? "is-selected" : ""}
-                onClick={() => setActiveCat("file")}
-              />
-              <img
-                src={monitor}
-                alt="монитор"
-                className={activeCat === "monitor" ? "is-selected" : ""}
-                onClick={() => setActiveCat("monitor")}
-              />
-            </div>
+  <div className="AddNotification__left">
+    <div className="content__body__left">
+      <img
+        src={car}
+        alt="машина"
+        className={activeCat === "car" ? "is-selected" : ""}
+        onClick={() => setActiveCat("car")}
+      />
+      <img
+        src={lock}
+        alt="замок"
+        className={activeCat === "lock" ? "is-selected" : ""}
+        onClick={() => setActiveCat("lock")}
+      />
+      <img
+        src={house}
+        alt="дом"
+        className={activeCat === "house" ? "is-selected" : ""}
+        onClick={() => setActiveCat("house")}
+      />
+      <img
+        src={card}
+        alt="карта"
+        className={activeCat === "card" ? "is-selected" : ""}
+        onClick={() => setActiveCat("card")}
+      />
+      <img
+        src={file}
+        alt="файл"
+        className={activeCat === "file" ? "is-selected" : ""}
+        onClick={() => setActiveCat("file")}
+      />
+      <img
+        src={monitor}
+        alt="монитор"
+        className={activeCat === "monitor" ? "is-selected" : ""}
+        onClick={() => setActiveCat("monitor")}
+      />
+    </div>
 
+    <button className="calendar__addbutton">Добавить документ</button>
+  </div>
             <div className="calendar__right">
               <div className="reminder-field">
                 <label className="reminder-field__label" htmlFor="reminder-name">
