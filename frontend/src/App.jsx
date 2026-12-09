@@ -7,6 +7,7 @@ import Notification from './components/notification'
 import Calendar from './components/Calendar'
 import Settings from './components/Settings'
 import Notification_Add from './components/notification_Add'
+import Login from './components/Login'
 
 function App() {
   const [page, setPage] = useState('catalog')
