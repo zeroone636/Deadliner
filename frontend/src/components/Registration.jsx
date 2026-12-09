@@ -2,17 +2,7 @@ import { useState } from "react";
 import "./registration.css";
 import loginIcon from "../img/login.svg";
 
-export default function Registration({
-  onNavigate,
-  onRegister,
-  onLogin,
-  onNotification,
-  onCalendar,
-  onSettings,
-}) {
-  const [nav, setNav] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
-
+export default function Registration({ onNavigate, onRegister }) {
   const [login, setLogin] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -31,78 +21,15 @@ export default function Registration({
     <div className="rg__page">
       <div className="rg__logo">DeadLiner</div>
 
-      <nav className="nav">
-        <button
-          className={`cats__item ${nav === "catalog" ? "is-active" : ""}`}
-          onClick={() => goTo("catalog")}
-        >
-          <img src={folder} alt="иконка папки" />
-          Каталог
-        </button>
-
-        <button
-          className={`cats__item ${nav === "reminders" ? "is-active" : ""}`}
-          onClick={onNotification}
-        >
-          <img src={coolicon} alt="иконка напоминаний" />
-          Напоминания
-        </button>
-
-        <button
-          className={`cats__item ${nav === "calendar" ? "is-active" : ""}`}
-          onClick={onCalendar}
-        >
-          <img src={calendar} alt="иконка календаря" />
-          Календарь
-        </button>
-
-        <button
-          className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
-          onClick={onSettings}
-        >
-          <img src={setting} alt="иконка настроек" />
-          Настройки
-        </button>
-      </nav>
-
-      <button
-        className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
-        onClick={onSettings}
-      >
-        <img src={setting} alt="иконка настроек" />
-        Настройки
-      </button>
-      <aside>
-        <div className="promo">
-          <img className="promo__bolt" src={lightning} alt="Картинка молнии" />
-          <span className="promo__muted">Следите за сроками</span>
-          <strong>И будьте спокойны</strong>
-        </div>
-      </aside>
-
-      <div className="main">
-        <header className="topbar1">
-          <div className="topbar__right">
-            <button
-              className="bell"
-              onClick={onNotification}
-              aria-label="Уведомления"
-            >
-              <img src={notifications} alt="картинка уведомлений" />
-              <span className="bell__dot" />
-            </button>
-            <button className="avatar" aria-label="Профиль">
-              <span className="avatar__circle">
-                <img src={user} alt="картинка пользователя" />
-              </span>
-            </button>
-          </div>
-        </header>
-
-        <main className="content">
+      <main className="rg__center">
+        <div className="rg__wrapper">
           <div className="rg__head">
             <h1 className="rg__title">Регистрация</h1>
-            <img className="rg__headIcon" src={loginIcon} alt="иконка входа" />
+            <img
+              className="rg__headIcon"
+              src={loginIcon}
+              alt="иконка входа"
+            />
           </div>
 
           <form onSubmit={handleRegister}>
@@ -179,8 +106,8 @@ export default function Registration({
               </button>
             </div>
           </form>
-        </main>
-      </div>
+        </div>
+      </main>
     </div>
   );
 }
