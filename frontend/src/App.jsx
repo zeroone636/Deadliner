@@ -8,6 +8,7 @@ import Notification from './components/notification'
 import Calendar from './components/Calendar'
 import Settings from './components/Settings'
 import Notification_Add from './components/notification_Add'
+import Login from './components/Login'
 
 function AppRoutes() {
   const navigate = useNavigate()
@@ -111,6 +112,7 @@ function AppRoutes() {
             onNotification={() => navigate('/notification')}
             onCalendar={() => navigate('/calendar')}
             onSettings={() => navigate('/settings')}
+            onLoginNavigate={() => navigate('/login')}
           />
         }
       />
@@ -164,6 +166,16 @@ function AppRoutes() {
             onCalendar={() => navigate('/calendar')}
             onSettings={() => navigate('/settings')}
             onRegistration={() => navigate('/')}
+          />
+        }
+      />
+
+      <Route
+        path="/login"
+        element={
+          <Login 
+            onLogin={handleAuthenticated}
+            onRegisterNavigate={() => navigate('/register')}
           />
         }
       />
