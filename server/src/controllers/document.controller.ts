@@ -32,25 +32,23 @@ export const documentsListController = async (req: Request, res: Response) => {
 
 export const createDocumentController = async (req: Request, res: Response) => {
   // DELETE issue_date, expire_date when it will be accept from frontend
-  if (
-    !isString(req.body, [
-      "title",
-      "category",
-      "issue_date",
-      "expire_date",
-    ])
-  ) {
+  if (!isString(req.body, ["title", "category", "issue_date", "expire_date"])) {
     return res.status(400).json({
       success: false,
       message: "Некорректный формат данных",
     });
   }
 
-  const { title, category, description, issue_date, expire_date } =
-    req.body ?? {};
+  const {
+    title,
+    category,
+    description = "", // avoid null, when we omit this field in Postman
+    issue_date,
+    expire_date,
+  } = req.body ?? {};
 
-  if (typeof description !== "string") {    // <--- Тут была проблема с typeof
-      return res.status(400).json({
+  if (typeof description !== "string") {
+    return res.status(400).json({
       success: false,
       message: "Некорректный формат данных",
     });
