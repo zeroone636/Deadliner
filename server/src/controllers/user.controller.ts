@@ -1,6 +1,6 @@
 import { isString } from "../utils/isString.ts";
 import { loginUser, registerUser } from "../services/auth.service.ts";
-import { getSessionUser, revokeSession } from "../services/session.service.ts";
+import { revokeSession } from "../services/session.service.ts";
 import { verifyEmail } from "../utils/email.ts";
 import { type CookieOptions, type Request, type Response } from "express";
 
