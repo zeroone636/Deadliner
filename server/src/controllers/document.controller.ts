@@ -31,26 +31,31 @@ export const documentsListController = async (req: Request, res: Response) => {
 };
 
 export const createDocumentController = async (req: Request, res: Response) => {
-  // DELETE issue_date, expiry_date when it will be accept from frontend
-  if (
-    !isString(req.body, [
-      "title",
-      "category_name",
-      "description",
-      "issue_date",
-      "expiry_date",
-    ])
-  ) {
+  // DELETE issue_date, expire_date when it will be accept from frontend
+  if (!isString(req.body, ["title", "category", "issue_date", "expire_date"])) {
     return res.status(400).json({
       success: false,
       message: "Некорректный формат данных",
     });
   }
 
-  const { title, category_name, description, issue_date, expiry_date } =
-    req.body ?? {};
+  const {
+    title,
+    category,
+    description = "", // avoid null, when we omit this field in Postman
+    issue_date,
+    expire_date,
+  } = req.body ?? {};
+
+  if (typeof description !== "string") {
+    return res.status(400).json({
+      success: false,
+      message: "Некорректный формат данных",
+    });
+  }
 
   const clearTitle = title.trim();
+  const clearDescription = description.trim();
 
   if (!clearTitle) {
     return res.status(400).json({
@@ -59,7 +64,7 @@ export const createDocumentController = async (req: Request, res: Response) => {
     });
   }
 
-  if (!categories.has(category_name)) {
+  if (!categories.has(category)) {
     return res.status(400).json({
       success: false,
       message: "Укажите допустимую категорию документа",
@@ -68,7 +73,7 @@ export const createDocumentController = async (req: Request, res: Response) => {
 
   if (
     !Number.isFinite(Date.parse(issue_date)) ||
-    !Number.isFinite(Date.parse(expiry_date))
+    !Number.isFinite(Date.parse(expire_date))
   ) {
     return res.status(400).json({
       success: false,
@@ -78,7 +83,7 @@ export const createDocumentController = async (req: Request, res: Response) => {
 
   try {
     const issue = new Date(issue_date);
-    const expiry = new Date(expiry_date);
+    const expiry = new Date(expire_date);
 
     if (issue > expiry) {
       return res.status(400).json({
@@ -90,10 +95,10 @@ export const createDocumentController = async (req: Request, res: Response) => {
     const document = await createDocuments(
       res.locals.user.id,
       clearTitle,
-      description,
-      category_name,
+      clearDescription,
+      category,
       issue,
-      expiry,
+      expire_date,
     );
 
     return res.status(201).json({
