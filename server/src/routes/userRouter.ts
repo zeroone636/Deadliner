@@ -1,4 +1,4 @@
-import express, { type Request, type Response, type Router } from "express";
+import express, { type Router } from "express";
 import { checkExists } from "../middleware/checkExist.ts";
 import { checkCookies } from "../middleware/checkCookies.ts";
 import {
