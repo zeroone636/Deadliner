@@ -1,5 +1,6 @@
 import setting from "../img/setting.svg"
 import logout from "../img/login.svg"
+import user from "../img/user.svg"
 import React, { useState, useRef, useEffect } from "react";
 import "./profile.css";
 
@@ -10,8 +11,7 @@ export default function Profile() {
   const user = {
     login: "your_username",
     email: "your@email.com",
-    password: "••••••••••••",
-    avatar: "https://github.com/identicons/username.png"
+    password: "••••••••••••"
   };
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function Profile() {
         className="avatar-button"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <img src={user.avatar} alt="Avatar" />
+        <img src={user} alt="Avatar" />
       </button>
 
       {isOpen && (
