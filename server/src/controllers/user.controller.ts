@@ -1,5 +1,9 @@
 import { isString } from "../utils/isString.ts";
-import { loginUser, registerUser } from "../services/auth.service.ts";
+import {
+  changePassword,
+  loginUser,
+  registerUser,
+} from "../services/auth.service.ts";
 import { revokeSession } from "../services/session.service.ts";
 import { verifyEmail } from "../utils/email.ts";
 import { type CookieOptions, type Request, type Response } from "express";
@@ -115,7 +119,6 @@ export const loginController = async (req: Request, res: Response) => {
           success: false,
           message: "Неверный логин или пароль",
         });
-        break;
       case "ok":
         res.cookie("session", result.session?.token, {
           ...COOKIE_TEMPLATE,
@@ -146,6 +149,53 @@ export const meController = async (req: Request, res: Response) => {
     success: true,
     user: res.locals.user,
   });
+};
+
+export const changePasswordController = async (req: Request, res: Response) => {
+  if (!isString(req.body, ["oldPassword", "newPassword"])) {
+    return res.status(400).json({
+      success: false,
+      message: "Некорректный формат данных",
+    });
+  }
+
+  const { oldPassword, newPassword } = req.body;
+
+  if (!oldPassword || !newPassword) {
+    return res.status(400).json({
+      success: false,
+      message: "Введите старый пароль и новый пароль",
+    });
+  } else if (
+    oldPassword.length < 8 ||
+    oldPassword.length > 72 ||
+    newPassword.length < 8 ||
+    newPassword.length > 72
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Некорректные данные",
+    });
+  }
+
+  const newPass = await changePassword(
+    res.locals.user,
+    oldPassword,
+    newPassword,
+  );
+
+  switch (newPass.status) {
+    case "wrong__password":
+      return res.status(401).json({
+        success: false,
+        message: "Неверный логин или пароль",
+      });
+    case "ok":
+      return res.json({
+        success: true,
+        message: "Пароль успешно изменен",
+      });
+  }
 };
 
 export const logoutController = async (req: Request, res: Response) => {
