@@ -13,11 +13,8 @@ import card from '../img/card.svg'
 import user from '../img/user.svg'
 import notification from '../img/notification_outline_dot.svg'
 import search from '../img/search-normal.svg'
-import card1 from '../img/card1.svg'
-import file1 from '../img/file1.svg'
-import shield from '../img/shield.svg'
-import umbrella from '../img/umbrella.svg'
 import plus from '../img/plus.svg'
+import link from '../img/link.svg'
 
 export default function Catalog({
   onAdd,
@@ -42,6 +39,7 @@ export default function Catalog({
   const text2 = "Страховки Страховые полисы и договоры";
   const text3 = "Договоры Важные договоры и соглашения";
   const text4 = "Карты Банковские и скидочные карты";
+  const text5 = "Прочие документы"
 
   return (
     <div className="app">
@@ -160,58 +158,6 @@ export default function Catalog({
           </div>
 
           <div className="content__body">
-            <ul className="cats">
-              <li>
-                <button
-                  className={`cats__item ${activeCat === "warranty" ? "is-active" : ""}`}
-                  onClick={() => setActiveCat("warranty")}
-                >
-                  <img src={shield} alt="иконка щита" />
-                  Гарантии
-                </button>
-              </li>
-
-              <li>
-                <button
-                  className={`cats__item ${activeCat === "insurance" ? "is-active" : ""}`}
-                  onClick={() => setActiveCat("insurance")}
-                >
-                  <img src={umbrella} alt="иконка зонта" />
-                  Страховки
-                </button>
-              </li>
-
-              <li>
-                <button
-                  className={`cats__item ${activeCat === "contracts" ? "is-active" : ""}`}
-                  onClick={() => setActiveCat("contracts")}
-                >
-                  <img src={file1} alt="иконка договора" />
-                  Договоры
-                </button>
-              </li>
-
-              <li>
-                <button
-                  className={`cats__item ${activeCat === "cards" ? "is-active" : ""}`}
-                  onClick={() => setActiveCat("cards")}
-                >
-                  <img src={card1} alt="иконка карты" />
-                  Карты
-                </button>
-              </li>
-
-              <li>
-                <button
-                  className={`cats__item ${activeCat === "other" ? "is-active" : ""}`}
-                  onClick={() => setActiveCat("other")}
-                >
-                  <img src={plus} alt="иконка плюса" />
-                  Прочее
-                </button>
-              </li>
-            </ul>
-
             <div className="grid">
               {show(text1) && (
                 <article className={`card ${activeCat === "warranty" ? "is-active" : ""}`}>
@@ -290,6 +236,28 @@ export default function Catalog({
                       </div>
                       <h2 className="gridName">Карты</h2>
                       <p>Банковские и скидочные карты</p>
+                    </div>
+                    <div className="arrow_icon">
+                      <button className="card__go" aria-label="Открыть">
+                        <img src={arrow} alt="картинка стрелки" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="card__foot">1 документов</div>
+                </article>
+              )}
+
+              {show(text5) && (
+                <article className={`card ${activeCat === "cards" ? "is-active" : ""}`}>
+                  <div className="card__first">
+                    <div className="card__top">
+                      <div className="mainCardIcon">
+                        <span className="card__icon card_iocon_margin">
+                          <img id="card" src={link} alt="картинка ссылки" />
+                        </span>
+                      </div>
+                      <h2 className="gridName">Прочие</h2>
+                      <p>Прочие документы</p>
                     </div>
                     <div className="arrow_icon">
                       <button className="card__go" aria-label="Открыть">

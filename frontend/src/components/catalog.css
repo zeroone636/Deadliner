@@ -29,7 +29,6 @@
 }
 
 .content__body {
-  display: grid;
   grid-template-columns: 150px 1fr;
   gap: 34px;
   margin-top: 10px;
@@ -59,6 +58,10 @@
   border-radius: var(--radius);
   background: var(--surface);
   transition: border-color 0.2s, background 0.2s;
+}
+
+.card_icon_pad {
+  margin-top: 10px;
 }
 
 .gridName {
