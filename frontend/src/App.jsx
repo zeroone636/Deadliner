@@ -10,6 +10,7 @@ import Settings from './components/Settings'
 import Notification_Add from './components/notification_Add'
 import Login from './components/Login'
 import Guarantee from './components/Guarantee'
+import Recovery from './components/Recovery'
 
 function AppRoutes() {
   const navigate = useNavigate()
@@ -77,7 +78,7 @@ function AppRoutes() {
       <Route
         path="/catalog"
         element={
-          <Guarantee
+          <Catalog
             onAdd={() => navigate('/add')}
             onRegister={() => navigate('/')}
             onNotification={() => navigate('/notification')}

@@ -12,12 +12,11 @@ import arrowleft from '../img/arrowleft.svg'
 import arrowright from '../img/arrowright.svg'
 import backarrow from '../img/backarrow.svg'
 import calendar from '../img/calendar.svg'
-import car from '../img/car.svg'
-import house from '../img/house.svg'
+import shield from '../img/shield.svg'
 import file from '../img/file.svg'
-import lock from '../img/lock.svg'
+import plus from '../img/plus.svg'
+import umbrella from '../img/umbrella.svg'
 import card from '../img/card.svg'
-import monitor from '../img/monitor.svg'
 
 export default function Calendar({ onRegister, onBack, onNotification, onCalendar, onSettings }) {
   const [nav, setNav] = useState("");
@@ -128,19 +127,19 @@ export default function Calendar({ onRegister, onBack, onNotification, onCalenda
   <div className="AddNotification__left">
     <div className="content__body__left">
       <img
-        src={car}
+        src={shield}
         alt="машина"
         className={activeCat === "car" ? "is-selected" : ""}
         onClick={() => setActiveCat("car")}
       />
       <img
-        src={lock}
+        src={umbrella}
         alt="замок"
         className={activeCat === "lock" ? "is-selected" : ""}
         onClick={() => setActiveCat("lock")}
       />
       <img
-        src={house}
+        src={file}
         alt="дом"
         className={activeCat === "house" ? "is-selected" : ""}
         onClick={() => setActiveCat("house")}
@@ -152,16 +151,10 @@ export default function Calendar({ onRegister, onBack, onNotification, onCalenda
         onClick={() => setActiveCat("card")}
       />
       <img
-        src={file}
+        src={plus}
         alt="файл"
         className={activeCat === "file" ? "is-selected" : ""}
         onClick={() => setActiveCat("file")}
-      />
-      <img
-        src={monitor}
-        alt="монитор"
-        className={activeCat === "monitor" ? "is-selected" : ""}
-        onClick={() => setActiveCat("monitor")}
       />
     </div>
 

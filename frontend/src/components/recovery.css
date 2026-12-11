@@ -1,0 +1,180 @@
+.lg__page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.lg__logo {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.lg__center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 16px 40px;
+}
+
+.lg__wrapper {
+  width: 100%;
+  max-width: 520px;
+}
+
+.lg__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.lg__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.lg__headIcon {
+  width: 28px;
+  height: 28px;
+}
+
+.lg__card {
+  background-color: #1c1024;
+  border: 1px solid #352142;
+  border-radius: 14px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lg__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lg__label {
+  font-size: 15px;
+  color: #e2dce8;
+}
+
+.lg__input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background-color: #3a2647;
+  color: #ffffff;
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.lg__input::placeholder {
+  color: #b8adc2;
+}
+
+.lg__input:focus {
+  outline: none;
+  border-color: #7a5a92;
+}
+
+.lg__passwordBox {
+  position: relative;
+}
+
+.lg__inputPassword {
+  padding-right: 80px;
+}
+
+.lg__toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #cfc4d8;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.lg__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.lg__prompt {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.lg__link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.lg__link--reset {
+  color: #ff2e2e;
+}
+
+.lg__link--register {
+  color: #f5c518;
+}
+
+.lg__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.lg__btnRecovery {
+  width: 240px;
+  height: 52px;
+  border: 1px solid #ff2e2e;
+  border-radius: 12px;
+  background-color: #0d0d29;
+  color: #ff2e2e;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.lg__btnRecovery:hover {
+  background-color: #151541;
+  transform: translateY(-1px);
+}
+
+.rg__loginPrompt {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.lg__prompt {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
