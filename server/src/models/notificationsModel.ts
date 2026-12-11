@@ -1,0 +1,37 @@
+import { db } from '../config/db.ts';
+
+export async function createNotification(userId: number, documentId: number, title: string, message: string, scheduledFor: Date) {
+    const result = await db.query(
+        `INSERT INTO notifications (
+        user_id,
+        document_id,
+        title,
+        message,
+        scheduled_for,
+        is_read,
+        sent_at,
+        created_at
+    )
+    SELECT $1, d.id, $3, $4, $5, false, NULL, NOW()
+    FROM documents AS d
+    WHERE d.id = $2 AND d.user_id = $1
+    RETURNING *`,
+    [userId, documentId, title, message, scheduledFor],
+    );
+
+    return result.rows[0];
+}
+
+export async function listNotifications(userId: number) {
+    const result = await db.query(
+        `SELECT *
+        FROM notifications
+        WHERE user_id = $1
+            AND is_read = false
+            AND sent_at IS NULL
+        ORDER BY scheduled_for ASC, id ASC`,
+        [userId],
+    );
+
+    return result.rows;
+}
