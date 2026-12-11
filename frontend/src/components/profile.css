@@ -23,7 +23,7 @@ body {
   padding: 0;
   border: 1px solid #444c56;
   border-radius: 50%;
-  background: transparent;
+  background-color: #7B00FF;
   cursor: pointer;
   overflow: hidden;
 }
