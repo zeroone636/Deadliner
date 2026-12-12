@@ -194,6 +194,7 @@ export const changePasswordController = async (req: Request, res: Response) => {
       return res.json({
         success: true,
         message: "Пароль успешно изменен",
+        user: res.locals.user,
       });
   }
 };
