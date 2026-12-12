@@ -178,24 +178,40 @@ export const changePasswordController = async (req: Request, res: Response) => {
     });
   }
 
-  const newPass = await changePassword(
-    res.locals.user,
-    oldPassword,
-    newPassword,
-  );
+  if (oldPassword === newPassword) {
+    return res.status(400).json({
+      success: false,
+      message: "Пароль должен отличаться от вашего текущего пароля",
+    });
+  }
 
-  switch (newPass.status) {
-    case "wrong__password":
-      return res.status(401).json({
-        success: false,
-        message: "Неверный логин или пароль",
-      });
-    case "ok":
-      return res.json({
-        success: true,
-        message: "Пароль успешно изменен",
-        user: res.locals.user,
-      });
+  try {
+    const newPass = await changePassword(
+      res.locals.user,
+      oldPassword,
+      newPassword,
+    );
+
+    switch (newPass.status) {
+      case "wrong__password":
+        return res.status(401).json({
+          success: false,
+          message: "Неверный логин или пароль",
+        });
+      case "ok":
+        return res.json({
+          success: true,
+          message: "Пароль успешно изменен",
+          user: res.locals.user,
+        });
+    }
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Ошибка сервера",
+    });
   }
 };
 
