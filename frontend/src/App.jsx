@@ -11,6 +11,10 @@ import Notification_Add from './components/notification_Add'
 import Login from './components/Login'
 import Guarantee from './components/Guarantee'
 import Recovery from './components/Recovery'
+import Cards from './components/Cards'
+import Contracts from './components/Contracts'
+import Insurances from './components/Insurances'
+import Other from './components/Other'
 
 function AppRoutes() {
   const navigate = useNavigate()
