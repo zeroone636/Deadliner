@@ -43,3 +43,13 @@ export const getUser = async (login: string): Promise<FullUser> => {
 
   return checkUser.rows[0];
 };
+
+export const changeUserPassword = async (
+  userId: number,
+  newPassword: string,
+) => {
+  await db.query("UPDATE users SET password = $1 WHERE id = $2", [
+    newPassword,
+    userId,
+  ]);
+};

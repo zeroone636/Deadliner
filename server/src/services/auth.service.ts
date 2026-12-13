@@ -1,6 +1,15 @@
-import { getUser, userExists } from "../models/userModel.ts";
+import {
+  changeUserPassword,
+  getUser,
+  userExists,
+} from "../models/userModel.ts";
 import { hashPassword, verifyPassword } from "../utils/password.ts";
 import { issueSession, registerWithSession } from "./session.service.ts";
+
+interface UserLocals {
+  id: number;
+  username: string;
+}
 
 export const registerUser = async (
   username: string,
@@ -28,4 +37,22 @@ export const loginUser = async (username: string, password: string) => {
   const session = await issueSession(user.id);
 
   return { status: "ok", user, session };
+};
+
+export const changePassword = async (
+  user: UserLocals,
+  oldPassword: string,
+  newPassword: string,
+) => {
+  const getUserInfo = await getUser(user.username);
+
+  const valid = await verifyPassword(oldPassword, getUserInfo.password);
+
+  if (!valid) return { status: "wrong__password" };
+
+  const hash = await hashPassword(newPassword);
+
+  const newPass = await changeUserPassword(user.id, hash);
+
+  return { status: "ok" };
 };
