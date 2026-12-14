@@ -17,64 +17,64 @@ import Insurances from './components/Insurances'
 import Other from './components/Other'
 
 function AppRoutes() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const [user, setUser] = useState(null)
-  const [checkingSession, setCheckingSession] = useState(true)
-  const [loggingOut, setLoggingOut] = useState(false)
-  const [authError, setAuthError] = useState('')
+  const [user, setUser] = useState(null);
+  const [checkingSession, setCheckingSession] = useState(true);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [authError, setAuthError] = useState("");
 
   useEffect(() => {
-    const controller = new AbortController()
+    const controller = new AbortController();
 
     async function checkSession() {
       try {
-        const { data } = await api.get('/api/users/me', {
+        const { data } = await api.get("/api/users/me", {
           signal: controller.signal,
-        })
-        if (!controller.signal.aborted) setUser(data.user)
+        });
+        if (!controller.signal.aborted) setUser(data.user);
       } catch (error) {
-        if (controller.signal.aborted) return
+        if (controller.signal.aborted) return;
 
         if (error.response?.status === 401) {
-          setUser(null)
+          setUser(null);
         } else {
-          setAuthError('Не удалось проверить сессию. Обновите страницу.')
+          setAuthError("Не удалось проверить сессию. Обновите страницу.");
         }
       } finally {
-        if (!controller.signal.aborted) setCheckingSession(false)
+        if (!controller.signal.aborted) setCheckingSession(false);
       }
     }
 
-    checkSession()
-    return () => controller.abort()
-  }, [])
+    checkSession();
+    return () => controller.abort();
+  }, []);
 
   function handleAuthenticated(currentUser) {
-    setUser(currentUser)
-    setAuthError('')
-    navigate('/catalog')
+    setUser(currentUser);
+    setAuthError("");
+    navigate("/catalog");
   }
 
   async function handleLogout() {
-    if (loggingOut) return
+    if (loggingOut) return;
 
-    setLoggingOut(true)
-    setAuthError('')
+    setLoggingOut(true);
+    setAuthError("");
 
     try {
-      await api.post('/api/users/logout')
-      setUser(null)
-      navigate('/')
+      await api.post("/api/users/logout");
+      setUser(null);
+      navigate("/");
     } catch {
-      setAuthError('Не удалось выйти. Попробуйте ещё раз.')
+      setAuthError("Не удалось выйти. Попробуйте ещё раз.");
     } finally {
-      setLoggingOut(false)
+      setLoggingOut(false);
     }
   }
 
   if (checkingSession) {
-    return <p role="status">Проверяем сессию…</p>
+    return <p role="status">Проверяем сессию…</p>;
   }
 
   return (
@@ -82,16 +82,16 @@ function AppRoutes() {
       <Route
         path="/catalog"
         element={
-          <Catalog
-            onAdd={() => navigate('/add')}
-            onRegister={() => navigate('/')}
-            onNotification={() => navigate('/notification')}
-            onSettings={() => navigate('/settings')}
+          <Guarantee
+            onAdd={() => navigate("/add")}
+            onRegister={() => navigate("/")}
+            onNotification={() => navigate("/notification")}
+            onSettings={() => navigate("/settings")}
             user={user}
             onLogout={handleLogout}
             loggingOut={loggingOut}
             authError={authError}
-            onCalendar={() => navigate('/calendar')}
+            onCalendar={() => navigate("/calendar")}
           />
         }
       />
@@ -100,10 +100,10 @@ function AppRoutes() {
         path="/add"
         element={
           <AddDocument
-            onBack={() => navigate('/catalog')}
-            onSubmit={() => navigate('/catalog')}
-            onRegister={() => navigate('/')}
-            onNotification={() => navigate('/notification')}
+            onBack={() => navigate("/catalog")}
+            onSubmit={() => navigate("/catalog")}
+            onRegister={() => navigate("/")}
+            onNotification={() => navigate("/notification")}
           />
         }
       />
@@ -114,11 +114,13 @@ function AppRoutes() {
           <Registration
             onRegister={handleAuthenticated}
             onLogin={handleAuthenticated}
-            onNavigate={(p) => { if (p === 'catalog') navigate('/catalog') }}
-            onNotification={() => navigate('/notification')}
-            onCalendar={() => navigate('/calendar')}
-            onSettings={() => navigate('/settings')}
-            onLoginNavigate={() => navigate('/login')}
+            onNavigate={(p) => {
+              if (p === "catalog") navigate("/catalog");
+            }}
+            onNotification={() => navigate("/notification")}
+            onCalendar={() => navigate("/calendar")}
+            onSettings={() => navigate("/settings")}
+            onLoginNavigate={() => navigate("/login")}
           />
         }
       />
@@ -127,11 +129,11 @@ function AppRoutes() {
         path="/notification"
         element={
           <Notification
-            onBack={() => navigate('/catalog')}
-            onRegister={() => navigate('/')}
-            onSettings={() => navigate('/settings')}
-            onCalendar={() => navigate('/calendar')}
-            onAdd={() => navigate('/notification/add')}
+            onBack={() => navigate("/catalog")}
+            onRegister={() => navigate("/")}
+            onSettings={() => navigate("/settings")}
+            onCalendar={() => navigate("/calendar")}
+            onAdd={() => navigate("/notification/add")}
           />
         }
       />
@@ -140,10 +142,10 @@ function AppRoutes() {
         path="/notification/add"
         element={
           <Notification_Add
-            onBack={() => navigate('/catalog')}
-            onRegister={() => navigate('/')}
-            onSettings={() => navigate('/settings')}
-            onNotification={() => navigate('/notification')}
+            onBack={() => navigate("/catalog")}
+            onRegister={() => navigate("/")}
+            onSettings={() => navigate("/settings")}
+            onNotification={() => navigate("/notification")}
           />
         }
       />
@@ -152,11 +154,11 @@ function AppRoutes() {
         path="/calendar"
         element={
           <Calendar
-            onBack={() => navigate('/catalog')}
-            onRegister={() => navigate('/')}
-            onSettings={() => navigate('/settings')}
-            onNotification={() => navigate('/notification')}
-            onAdd={() => navigate('/notification/add')}
+            onBack={() => navigate("/catalog")}
+            onRegister={() => navigate("/")}
+            onSettings={() => navigate("/settings")}
+            onNotification={() => navigate("/notification")}
+            onAdd={() => navigate("/notification/add")}
           />
         }
       />
@@ -167,11 +169,11 @@ function AppRoutes() {
           <Settings
             onRegister={handleAuthenticated}
             onLogin={handleAuthenticated}
-            onBack={() => navigate('/catalog')}
-            onNotification={() => navigate('/notification')}
-            onCalendar={() => navigate('/calendar')}
-            onSettings={() => navigate('/settings')}
-            onRegistration={() => navigate('/')}
+            onBack={() => navigate("/catalog")}
+            onNotification={() => navigate("/notification")}
+            onCalendar={() => navigate("/calendar")}
+            onSettings={() => navigate("/settings")}
+            onRegistration={() => navigate("/")}
           />
         }
       />
@@ -179,9 +181,9 @@ function AppRoutes() {
       <Route
         path="/login"
         element={
-          <Login 
+          <Login
             onLogin={handleAuthenticated}
-            onRegisterNavigate={() => navigate('/register')}
+            onRegisterNavigate={() => navigate("/register")}
           />
         }
       />
@@ -189,7 +191,7 @@ function AppRoutes() {
       <Route path="/register" element={<Navigate to="/" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
-  )
+  );
 }
 
 function App() {
@@ -197,7 +199,7 @@ function App() {
     <BrowserRouter>
       <AppRoutes />
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;

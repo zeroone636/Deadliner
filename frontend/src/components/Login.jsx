@@ -1,18 +1,30 @@
 import { useState } from "react";
 import "./login.css";
 import loginIcon from "../img/login.svg";
+import { api } from "../../api/axios";
 
 export default function Login({ onRegisterNavigate, onLogin }) {
   const [loginOrEmail, setLoginOrEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    onLogin?.({
-      username: loginOrEmail.trim(),
-    });
+    const user = loginOrEmail.toLowerCase().trim();
+
+    try {
+      const response = await api.post("/api/users/login", {
+        username: user,
+        password: password,
+      });
+
+      onLogin({ username: user });
+
+      console.log(response);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
@@ -23,11 +35,7 @@ export default function Login({ onRegisterNavigate, onLogin }) {
         <div className="lg__wrapper">
           <div className="lg__head">
             <h1 className="lg__title">Войти</h1>
-            <img
-              className="lg__headIcon"
-              src={loginIcon}
-              alt="иконка входа"
-            />
+            <img className="lg__headIcon" src={loginIcon} alt="иконка входа" />
           </div>
 
           <form onSubmit={handleSubmit}>
@@ -77,14 +85,14 @@ export default function Login({ onRegisterNavigate, onLogin }) {
                   <button
                     type="button"
                     className="lg__link lg__link--reset"
-                    onClick={() => onNavigate?.("reset-password")}
+                    // onClick={() => onNavigate?.("reset-password")}
                   >
                     Восстановить
                   </button>
                 </div>
 
                 <div className="lg__prompt">
-                  У вас нету аккаунта?{" "}
+                  У вас нету аккаунта?
                   <button
                     type="button"
                     className="lg__link lg__link--register"
