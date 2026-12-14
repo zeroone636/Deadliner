@@ -1,3 +1,4 @@
+import { api } from "../../api/axios";
 import { useState } from "react";
 import "./registration.css";
 import loginIcon from "../img/login.svg";
@@ -8,14 +9,23 @@ export default function Registration({ onLoginNavigate, onRegister }) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleRegister = (event) => {
-    event.preventDefault();
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
-    onRegister?.({
-      username: login.trim(),
-      email: email.trim(),
-    });
-  };
+  async function handleRegister(event) {
+    event.preventDefault();
+    if (saving) return;
+    setSaving(true);
+    setError("");
+    try {
+      const { data } = await api.post("/api/users/register", { username: login.trim(), email: email.trim(), password });
+      onRegister?.(data.user);
+    } catch (err) {
+      setError(err.response?.data?.message ?? "Не удалось связаться с сервером");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   return (
     <div className="rg__page">
@@ -101,10 +111,11 @@ export default function Registration({ onLoginNavigate, onRegister }) {
             </section>
 
             <div className="rg__actions">
-              <button type="submit" className="rg__btnRegister">
+              <button type="submit" disabled={saving} className="rg__btnRegister">
                 Зарегистрироваться
               </button>
             </div>
+            {error && <p role="alert">{error}</p>}
           </form>
         </div>
       </main>

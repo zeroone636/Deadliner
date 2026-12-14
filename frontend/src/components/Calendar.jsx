@@ -1,3 +1,4 @@
+import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "../index.css"
 import "./calendar.css";
@@ -6,25 +7,37 @@ import folder from '../img/folder.svg'
 import calendar from '../img/calendar.svg'
 import setting from '../img/setting.svg'
 import coolicon from '../img/coolicon.svg'
-import user from '../img/user.svg'
 import notifications from '../img/notification_outline_dot.svg'
 import search from '../img/search-normal.svg'
 import calendaricon from '../img/calendar.svg'
 import arrowleft from '../img/arrowleft.svg'
 import arrowright from '../img/arrowright.svg'
-import orangecar from '../img/orangecar.svg'
-import house from '../img/house.svg'
-import redocument from '../img/redocument.svg'
 import plus from '../img/plus.svg'
 
-export default function Calendar({ onAdd, onRegister, onBack, onNotification, onSettings }) {
+export default function Calendar({ onAdd, accountMenu, onBack, onNotification, onSettings }) {
   const [nav, setNav] = useState("calendar");
-  const [activeCat, setActiveCat] = useState("warranty");
+  const [month, setMonth] = useState(() => {
+    const today = new Date();
+    return new Date(today.getFullYear(), today.getMonth(), 1);
+  });
+  const { items, loading, error } = useApiList("/api/notifications", "notifications");
+  const year = month.getFullYear();
+  const monthIndex = month.getMonth();
+  const days = new Date(year, monthIndex + 1, 0).getDate();
+  const offset = (month.getDay() + 6) % 7;
+  const changeMonth = delta => setMonth(current =>
+    new Date(current.getFullYear(), current.getMonth() + delta, 1)
+  );
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
   const q = query.trim().toLowerCase();
-  const show = (text) => !q || text.toLowerCase().includes(q);
+  const events = items.filter(item => {
+    const date = new Date(item.scheduled_for);
+    return date.getFullYear() === year && date.getMonth() === monthIndex &&
+      item.title.toLowerCase().includes(q);
+  });
+  const eventDays = new Set(events.map(item => new Date(item.scheduled_for).getDate()));
 
   return (
     <div className="app">
@@ -88,7 +101,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotification, on
           <label className="search">
             <input
               type="search"
-              placeholder="Поиск документов..."
+              placeholder="Поиск напоминаний..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -102,11 +115,7 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotification, on
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />
             </button>
-            <button className="avatar" aria-label="Профиль" onClick={onRegister}>
-              <span className="avatar__circle">
-                <img src={user} alt="картинка пользователя" />
-              </span>
-            </button>
+            {accountMenu}
           </div>
         </header>
 
@@ -128,14 +137,14 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotification, on
           <div className="calendar__body">
             <div className="calendar-widget">
               <div className="calendar__turn">
-                <button className="calendar__arrow" aria-label="Предыдущий месяц">
+                <button className="calendar__arrow" onClick={() => changeMonth(-1)} aria-label="Предыдущий месяц">
                 <img src={arrowleft} alt="Стрелка влево" />
                 </button>
                 <div className="calendar__date">
-                  <span className="date">Ноябрь</span>
-                  <span className="calendar__year">2026</span>
+                  <span className="date">{month.toLocaleString("ru-RU", { month: "long" })}</span>
+                  <span className="calendar__year">{year}</span>
                 </div>
-                <button className="calendar__arrow" aria-label="Следующий месяц">
+                <button className="calendar__arrow" onClick={() => changeMonth(1)} aria-label="Следующий месяц">
                 <img src={arrowright} alt="Стрелка вправо" />
                 </button>
               </div>
@@ -149,53 +158,10 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotification, on
                   <span>Вс</span>
                </div>
                <div className="calendar__grid">
-                  <span className="calendar__day is-outside">26</span>
-                  <span className="calendar__day is-outside">27</span>
-                  <span className="calendar__day is-outside">28</span>
-                  <span className="calendar__day is-outside">29</span>
-                  <span className="calendar__day is-outside">30</span>
-                  <span className="calendar__day is-outside">31</span>
-                  <span className="calendar__day">1</span>
-
-                  <span className="calendar__day">2</span>
-                  <span className="calendar__day">3</span>
-                  <span className="calendar__day">4</span>
-                  <span className="calendar__day">5</span>
-                  <span className="calendar__day">6</span>
-                  <span className="calendar__day">7</span>
-                  <span className="calendar__day">8</span>
-
-                  <span className="calendar__day">9</span>
-                  <span className="calendar__day">10</span>
-                  <span className="calendar__day">11</span>
-                  <span className="calendar__day">12</span>
-                  <span className="calendar__day">13</span>
-                  <span className="calendar__day">14</span>
-                  <span className="calendar__day">15</span>
-
-                  <span className="calendar__day">16</span>
-                  <span className="calendar__day">17</span>
-                  <span className="calendar__day">18</span>
-                  <span className="calendar__day">19</span>
-                  <span className="calendar__day">20</span>
-                  <span className="calendar__day">21</span>
-                  <span className="calendar__day">22</span>
-
-                  <span className="calendar__day">23</span>
-                  <span className="calendar__day">24</span>
-                  <span className="calendar__day is-urgent">25</span>
-                  <span className="calendar__day is-warning">26</span>
-                  <span className="calendar__day">27</span>
-                  <span className="calendar__day">28</span>
-                  <span className="calendar__day">29</span>
-
-                  <span className="calendar__day">30</span>
-                  <span className="calendar__day is-outside">1</span>
-                  <span className="calendar__day is-outside">2</span>
-                  <span className="calendar__day is-outside">3</span>
-                  <span className="calendar__day is-outside">4</span>
-                  <span className="calendar__day is-outside">5</span>
-                  <span className="calendar__day is-outside">6</span>
+                  {Array.from({ length: offset }, (_, i) => <span key={i} />)}
+                  {Array.from({ length: days }, (_, i) => i + 1).map(day =>
+                    <span key={day} className={eventDays.has(day) ? "calendar__day is-warning" : "calendar__day"}>{day}</span>
+                  )}
                </div>
             </div>
              <aside className="events-card">
@@ -203,39 +169,17 @@ export default function Calendar({ onAdd, onRegister, onBack, onNotification, on
               <h2 className="events-card__title">События</h2>
               </div>
               <div className="events-card__list">
-                <div className="event-item">
-                  <div className="event-item__icon">
-                    <img src={orangecar} alt="иконка машины" />
-                  </div>
-                  <div className="event-item__info">
-                    <div className="event-item__title">Застраховать автомобиль</div>
-                    <div className="event-item__meta is-warning">
-                      Истекает через 9 дней<br />(26.11.2026)
+                {loading && <p role="status">Загрузка…</p>}
+                {error && <p role="alert">{error}</p>}
+                {!loading && !error && !events.length && <p>Нет напоминаний за этот месяц</p>}
+                {events.map(item => (
+                  <div key={item.id} className="event-item">
+                    <div className="event-item__info">
+                      <div className="event-item__title">{item.title}</div>
+                      <div className="event-item__meta">{new Date(item.scheduled_for).toLocaleString("ru-RU")}</div>
                     </div>
                   </div>
-                </div>
-                <div className="event-item">
-                  <div className="event-item__icon">
-                    <img src={house} alt="иконка дома" />
-                  </div>
-                  <div className="event-item__info">
-                    <div className="event-item__title">Оплатить ипотеку</div>
-                    <div className="event-item__meta">
-                      Истекает через 30 дней<br />(16.12.2026)
-                    </div>
-                  </div>
-                </div>
-                <div className="event-item">
-                  <div className="event-item__icon is-urgent">
-                    <img src={redocument} alt="иконка документа" />
-                  </div>
-                  <div className="event-item__info">
-                    <div className="event-item__title">Оплатить ипотеку</div>
-                    <div className="event-item__meta is-urgent">
-                      Истекает через 2 дней<br />(18.11.2026)
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
                 <button className="events-card__add" onClick={onAdd}>
                   <img src={plus} alt="плюс" />

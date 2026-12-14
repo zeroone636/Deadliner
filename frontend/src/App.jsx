@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 import { api } from '../api/axios'
-import Catalog from './components/Catalog'
 import AddDocument from './components/AddDocument'
 import Registration from './components/Registration'
 import Notification from './components/notification'
@@ -9,12 +8,8 @@ import Calendar from './components/Calendar'
 import Settings from './components/Settings'
 import Notification_Add from './components/notification_Add'
 import Login from './components/Login'
+import AccountMenu from './components/AccountMenu'
 import Guarantee from './components/Guarantee'
-import Recovery from './components/Recovery'
-import Cards from './components/Cards'
-import Contracts from './components/Contracts'
-import Insurances from './components/Insurances'
-import Other from './components/Other'
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -77,6 +72,11 @@ function AppRoutes() {
     return <p role="status">Проверяем сессию…</p>;
   }
 
+  const accountMenu = (
+    <AccountMenu user={user} onLogout={handleLogout} loggingOut={loggingOut}
+      error={authError} onLogin={() => navigate("/login")} />
+  );
+
   return (
     <Routes>
       <Route
@@ -84,13 +84,9 @@ function AppRoutes() {
         element={
           <Guarantee
             onAdd={() => navigate("/add")}
-            onRegister={() => navigate("/")}
+            accountMenu={accountMenu}
             onNotification={() => navigate("/notification")}
             onSettings={() => navigate("/settings")}
-            user={user}
-            onLogout={handleLogout}
-            loggingOut={loggingOut}
-            authError={authError}
             onCalendar={() => navigate("/calendar")}
           />
         }
@@ -102,7 +98,7 @@ function AppRoutes() {
           <AddDocument
             onBack={() => navigate("/catalog")}
             onSubmit={() => navigate("/catalog")}
-            onRegister={() => navigate("/")}
+            accountMenu={accountMenu}
             onNotification={() => navigate("/notification")}
           />
         }
@@ -130,7 +126,7 @@ function AppRoutes() {
         element={
           <Notification
             onBack={() => navigate("/catalog")}
-            onRegister={() => navigate("/")}
+            accountMenu={accountMenu}
             onSettings={() => navigate("/settings")}
             onCalendar={() => navigate("/calendar")}
             onAdd={() => navigate("/notification/add")}
@@ -142,8 +138,9 @@ function AppRoutes() {
         path="/notification/add"
         element={
           <Notification_Add
+            onCalendar={() => navigate("/calendar")}
             onBack={() => navigate("/catalog")}
-            onRegister={() => navigate("/")}
+            accountMenu={accountMenu}
             onSettings={() => navigate("/settings")}
             onNotification={() => navigate("/notification")}
           />
@@ -155,7 +152,7 @@ function AppRoutes() {
         element={
           <Calendar
             onBack={() => navigate("/catalog")}
-            onRegister={() => navigate("/")}
+            accountMenu={accountMenu}
             onSettings={() => navigate("/settings")}
             onNotification={() => navigate("/notification")}
             onAdd={() => navigate("/notification/add")}
@@ -173,7 +170,7 @@ function AppRoutes() {
             onNotification={() => navigate("/notification")}
             onCalendar={() => navigate("/calendar")}
             onSettings={() => navigate("/settings")}
-            onRegistration={() => navigate("/")}
+            accountMenu={accountMenu}
           />
         }
       />

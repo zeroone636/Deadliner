@@ -1,3 +1,4 @@
+import { api } from "../../api/axios";
 import { useState } from "react";
 import "../index.css"
 import "./settings.css";
@@ -8,9 +9,8 @@ import setting from "../img/setting.svg";
 import coolicon from "../img/coolicon.svg";
 import search from "../img/search-normal.svg";
 import notifications from "../img/notification_outline_dot.svg";
-import userIcon from "../img/user.svg";
 
-export default function Settings({ onRegistration, onNotification, onCalendar, authError, onBack }) {
+export default function Settings({ accountMenu, onNotification, onCalendar, onBack }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
@@ -147,17 +147,11 @@ export default function Settings({ onRegistration, onNotification, onCalendar, a
               <img src={notifications} alt="" />
               <span className="bell__dot" />
             </button>
-            <span className="avatar" aria-label="Профиль" onClick={onRegistration}>
-              <span className="avatar__circle">
-                <img src={userIcon} alt="" />
-              </span>
-            </span>
+            {accountMenu}
           </div>
         </header>
 
         <main className="content">
-          {authError && <p className="auth-error" role="alert">{authError}</p>}
-
           <div className="content__head st__head">
             <div className="st__heading">
               <img className="st__headingIcon" src={setting} alt="" />

@@ -7,8 +7,6 @@ export async function listDocuments(userId: number) {
 
   const { rows } = result;
 
-  if (rows.length < 1) return { success: false, error: "not_found" };
-
   return { success: true, rows };
 }
 

@@ -8,24 +8,23 @@ export default function Login({ onRegisterNavigate, onLogin }) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit = async (event) => {
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(event) {
     event.preventDefault();
-
-    const user = loginOrEmail.toLowerCase().trim();
-
+    if (saving) return;
+    setSaving(true);
+    setError("");
     try {
-      const response = await api.post("/api/users/login", {
-        username: user,
-        password: password,
-      });
-
-      onLogin({ username: user });
-
-      console.log(response);
-    } catch (error) {
-      console.error(error);
+      const { data } = await api.post("/api/users/login", { username: loginOrEmail.trim(), password });
+      onLogin?.(data.user);
+    } catch (err) {
+      setError(err.response?.data?.message ?? "Не удалось связаться с сервером");
+    } finally {
+      setSaving(false);
     }
-  };
+  }
 
   return (
     <div className="lg__page">
@@ -105,10 +104,11 @@ export default function Login({ onRegisterNavigate, onLogin }) {
             </section>
 
             <div className="lg__actions">
-              <button type="submit" className="lg__btnLogin">
+              <button type="submit" disabled={saving} className="lg__btnLogin">
                 Войти
               </button>
             </div>
+            {error && <p role="alert">{error}</p>}
           </form>
         </div>
       </main>
