@@ -1,6 +1,6 @@
 import setting from "../img/setting.svg"
 import logout from "../img/login.svg"
-import user from "../img/user.svg"
+import user0 from "../img/user.svg"
 import React, { useState, useRef, useEffect } from "react";
 import "./profile.css";
 
@@ -31,17 +31,17 @@ export default function Profile() {
         className="avatar-button"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <img src={user} alt="Avatar" />
+        <img src={user0} alt="Avatar" />
       </button>
 
       {isOpen && (
         <div className="dropdown">
 
           <div className="user-info">
-            <img src={user.avatar} alt="Avatar" />
+            <img src={user0} alt="Avatar" />
             <div className="user-details">
               <strong>{user.login}</strong>
-              <span>{user.email}</span>
+              <span>{user.password}</span>
             </div>
           </div>
 
