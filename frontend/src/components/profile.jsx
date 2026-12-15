@@ -2,6 +2,11 @@ import setting from "../img/setting.svg"
 import logout from "../img/login.svg"
 import user0 from "../img/user.svg"
 import React, { useState, useRef, useEffect } from "react";
+import setting from "../img/setting.svg";
+import Settings from "./Settings"
+import logout from "../img/login.svg";
+import user0 from "../img/user.svg";
+import { useState } from "react";
 import "./profile.css";
 
 export default function Profile() {

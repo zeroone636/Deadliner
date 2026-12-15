@@ -11,6 +11,11 @@ import notifications from '../img/notification_outline_dot.svg'
 import search from '../img/search-normal.svg'
 import backarrow from '../img/backarrow.svg'
 import calendar from '../img/calendar.svg'
+import monitor from '../img/monitor.svg'
+import file from '../img/file.svg'
+import link from '../img/link.svg'
+import car from '../img/car.svg'
+import card from '../img/card.svg'
 
 export default function AddNotification({ accountMenu, onBack, onNotification, onCalendar, onSettings }) {
   const [nav] = useState("");
