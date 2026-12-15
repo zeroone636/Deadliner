@@ -1,3 +1,4 @@
+import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "./notification.css";
 import lightning from '../img/lightning.svg'
@@ -7,61 +8,15 @@ import coolicon from '../img/coolicon.svg'
 import folder from '../img/folder.svg'
 import search from '../img/search-normal.svg'
 import notifications from '../img/notification_outline_dot.svg'
-import user from '../img/user.svg'
-import car from '../img/car.svg'
 import plus from '../img/plus.svg'
 import file from '../img/file.svg'
-import house from '../img/house.svg'
-import clock from '../img/clock.svg'
 
-export default function Notification({ onBack, onRegister, onSettings, onCalendar, onAdd }) {
+export default function Notification({ onBack, accountMenu, onSettings, onCalendar, onAdd }) {
   const [nav, setNav] = useState("reminders");
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
 
-  const [reminders, setReminders] = useState([
-    {
-      id: 1,
-      title: 'Застраховать автомобиль',
-      date: '26.11.2026',
-      days: '10 дней',
-      icon: car,
-      status: 'orange'
-    },
-    {
-      id: 2,
-      title: 'Оплатить ипотеку',
-      date: '16.12.2026',
-      days: '30 дней',
-      icon: house,
-      status: 'gray'
-    },
-    {
-      id: 3,
-      title: 'Отправить отчёт',
-      date: '18.11.2026',
-      days: '2 дня',
-      icon: file,
-      status: 'red'
-    }
-  ])
-
-  const addReminder = () => {
-    const title = prompt('Название напоминания:')
-    if (!title?.trim()) return
-
-    setReminders([
-      ...reminders,
-      {
-        id: Date.now(),
-        title,
-        date: '01.12.2026',
-        days: 'Новое',
-        icon: file,
-        status: 'gray'
-      }
-    ])
-  }
+  const { items: reminders, loading, error } = useApiList("/api/notifications", "notifications");
 
   const filteredReminders = reminders.filter(item =>
     item.title.toLowerCase().includes(searchText.toLowerCase())
@@ -141,11 +96,7 @@ export default function Notification({ onBack, onRegister, onSettings, onCalenda
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />
             </button>
-            <button className="avatar" aria-label="Профиль" onClick={onRegister}>
-              <span className="avatar__circle">
-                <img src={user} alt="картинка пользователя" />
-              </span>
-            </button>
+            {accountMenu}
           </div>
         </header>
 
@@ -156,35 +107,29 @@ export default function Notification({ onBack, onRegister, onSettings, onCalenda
           </div>
 
           <div className="nt__body">
-            <div className="nt__warning">
-              <img className="nt__warningIcon" src={clock} alt="иконка часов" />
-              <div>
-                <h2>2 документа скоро истекают</h2>
-                <p>Проверьте их, чтобы не пропустить срок.</p>
-              </div>
-            </div>
-
+            {loading && <p role="status">Загрузка…</p>}
+            {error && <p role="alert">{error}</p>}
             <div className="nt__list">
               {filteredReminders.map(item => (
                 <article className="nt__card" key={item.id}>
                   <div className="nt__icon">
-                    <img src={item.icon} alt="" />
+                    <img src={file} alt="" />
                   </div>
 
                   <div className="nt__info">
                     <h3>{item.title}</h3>
-                    <p>До {item.date}</p>
+                    <p>{item.message}</p>
                   </div>
 
-                  <div className={`nt__deadline nt__deadline--${item.status}`}>
-                    {item.days}
+                  <div className="nt__deadline">
+                    {new Date(item.scheduled_for).toLocaleString("ru-RU")}
                   </div>
 
                   <span className="nt__arrow">›</span>
                 </article>
               ))}
 
-              {filteredReminders.length === 0 && (
+              {!loading && !error && filteredReminders.length === 0 && (
                 <p className="nt__empty">Ничего не найдено</p>
               )}
             </div>

@@ -83,9 +83,9 @@ export const createDocumentController = async (req: Request, res: Response) => {
 
   try {
     const issue = new Date(issue_date);
-    const expiry = new Date(expire_date);
+    const expire = new Date(expire_date);
 
-    if (issue > expiry) {
+    if (issue > expire) {
       return res.status(400).json({
         success: false,
         message: "Некорректная дата окончания срока",
@@ -98,7 +98,7 @@ export const createDocumentController = async (req: Request, res: Response) => {
       clearDescription,
       category,
       issue,
-      expire_date,
+      expire,
     );
 
     return res.status(201).json({

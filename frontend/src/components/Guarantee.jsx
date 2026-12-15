@@ -1,3 +1,4 @@
+import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "./guarantee.css";
 import lightning from "../img/lightning.svg";
@@ -8,41 +9,12 @@ import coolicon from "../img/coolicon.svg";
 import notification from "../img/notification_outline_dot.svg";
 import search from "../img/search-normal.svg";
 import plus from "../img/plus.svg";
-import user from "../img/user.svg";
 import file from "../img/file.svg"
-
-const MOCK_DOCS = [
-  {
-    id: 1,
-    title: "Гарантия на телефон",
-    description: "Гарантийный талон на телефон.",
-    createdAt: "16.11.2026",
-    expiresAt: "16.11.2027",
-  },
-  {
-    id: 2,
-    title: "Гарантия на телефон",
-    description: "Гарантийный талон на телефон.",
-    createdAt: "16.11.2026",
-    expiresAt: "16.11.2027",
-  },
-  {
-    id: 3,
-    title: "Гарантия на телефон",
-    description: "Гарантийный талон на телефон.",
-    createdAt: "16.11.2026",
-    expiresAt: "16.11.2027",
-  },
-];
 
 export default function Catalog({
   onAdd,
-  onRegister,
+  accountMenu,
   onNotification,
-  user: currentUser,
-  loggingOut,
-  onLogout,
-  authError,
   onCalendar,
   onSettings,
 }) {
@@ -50,12 +22,12 @@ export default function Catalog({
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const filteredDocs = MOCK_DOCS.filter(
-    (doc) =>
-      doc.title.toLowerCase().includes(query.toLowerCase()) ||
-      doc.description.toLowerCase().includes(query.toLowerCase())
+  const [category, setCategory] = useState("");
+  const { items, loading, error } = useApiList("/api/documents", "rows");
+  const filteredDocs = items.filter(doc =>
+    (!category || doc.category === category) &&
+    `${doc.title} ${doc.description ?? ""}`.toLowerCase().includes(query.trim().toLowerCase())
   );
-
   return (
     <div className="app">
       <aside className={`sidebar ${menuOpen ? "is-open" : ""}`}>
@@ -140,64 +112,43 @@ export default function Catalog({
               <span className="bell__dot" />
             </button>
 
-            {currentUser ? (
-              <>
-                <span>{currentUser.username}</span>
-                <button
-                  type="button"
-                  onClick={onLogout}
-                  disabled={loggingOut}
-                >
-                  {loggingOut ? "Выходим…" : "Выйти"}
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                className="avatar"
-                aria-label="Войти в аккаунт"
-                onClick={onRegister}
-              >
-                <span className="avatar__circle">
-                  <img src={user} alt="" />
-                </span>
-              </button>
-            )}
+            {accountMenu}
           </div>
         </header>
 
         <main className="content">
-          {authError && (
-            <p role="alert" className="auth-error">
-              {authError}
-            </p>
-          )}
-
           <div className="content__head">
             <div className="classPageAndSubtitle">
-              <h1 className="classPage">Гарантии</h1>
+              <h1 className="classPage">Каталог документов</h1>
               <p className="subtitle">
-                Документы этой категории и сроки их завершения
+                Документы и сроки их действия
               </p>
             </div>
           </div>
 
           <section className="docs-section">
             <div className="docs-section__header">
-              <h2 className="docs-section__title">Документы категории</h2>
+              <label>Категория <select value={category} onChange={event => setCategory(event.target.value)}>
+                <option value="">Все категории</option>
+                <option value="warranty">Гарантии</option>
+                <option value="insurance">Страховки</option>
+                <option value="contracts">Договоры</option>
+                <option value="cards">Карты</option>
+                <option value="other">Прочее</option>
+              </select></label>
               <span className="docs-section__badge">
-                {filteredDocs.length} документ
+                Найдено: {filteredDocs.length}
               </span>
             </div>
 
             <div className="docs-list">
-              {filteredDocs.length > 0 ? (
+              {loading ? <p role="status">Загрузка…</p> : error ? <p role="alert">{error}</p> : filteredDocs.length > 0 ? (
                 filteredDocs.map((doc) => (
                   <article key={doc.id} className="doc-card">
                     <div className="doc-card__head">
                       <span>Название</span>
                       <span>Описание</span>
-                      <span>Дата создания</span>
+                      <span>Дата выдачи</span>
                       <span>Дата завершения</span>
                     </div>
 
@@ -208,8 +159,8 @@ export default function Catalog({
                       </div>
 
                       <p className="doc-desc">{doc.description}</p>
-                      <span className="doc-date">{doc.createdAt}</span>
-                      <span className="doc-date">{doc.expiresAt}</span>
+                      <span className="doc-date">{new Date(doc.issue_date).toLocaleDateString("ru-RU")}</span>
+                      <span className="doc-date">{new Date(doc.expire_date).toLocaleDateString("ru-RU")}</span>
                     </div>
                   </article>
                 ))
