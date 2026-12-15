@@ -19,7 +19,7 @@ export function Sidebar({ onCatalog, onNotification, onCalendar, onSettings }) {
       img: folder,
     },
     {
-      path: "/notifications",
+      path: "/notification",
       label: "Напоминания",
       click: onNotification,
       img: coolicon,
