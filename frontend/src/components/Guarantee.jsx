@@ -1,85 +1,39 @@
 import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "./guarantee.css";
-import lightning from "../img/lightning.svg";
-import folder from "../img/folder.svg";
-import calendar from "../img/calendar.svg";
-import setting from "../img/setting.svg";
-import coolicon from "../img/coolicon.svg";
 import notification from "../img/notification_outline_dot.svg";
 import search from "../img/search-normal.svg";
 import plus from "../img/plus.svg";
-import file from "../img/file.svg"
+import file from "../img/file.svg";
+import { Sidebar } from "./Sidebar";
 
 export default function Catalog({
+  onCatalog,
   onAdd,
   accountMenu,
   onNotification,
   onCalendar,
   onSettings,
 }) {
-  const [nav, setNav] = useState("catalog");
   const [query, setQuery] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
 
   const [category, setCategory] = useState("");
   const { items, loading, error } = useApiList("/api/documents", "rows");
-  const filteredDocs = items.filter(doc =>
-    (!category || doc.category === category) &&
-    `${doc.title} ${doc.description ?? ""}`.toLowerCase().includes(query.trim().toLowerCase())
+  const filteredDocs = items.filter(
+    (doc) =>
+      (!category || doc.category === category) &&
+      `${doc.title} ${doc.description ?? ""}`
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
   );
   return (
     <div className="app">
-      <aside className={`sidebar ${menuOpen ? "is-open" : ""}`}>
-        <div className="sidebar__top">
-          <div className="logo">DeadLiner</div>
-          <button
-            className="burger"
-            aria-label="Меню"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-
-        <nav className="nav">
-          <button
-            className={`cats__item ${nav === "catalog" ? "is-active" : ""}`}
-            onClick={() => {
-              setNav("catalog");
-              setMenuOpen(false);
-            }}
-          >
-            <img src={folder} alt="иконка папки" /> Каталог
-          </button>
-          <button
-            className={`cats__item ${nav === "reminders" ? "is-active" : ""}`}
-            onClick={onNotification}
-          >
-            <img src={coolicon} alt="иконка напоминаний" /> Напоминания
-          </button>
-          <button
-            className={`cats__item ${nav === "calendar" ? "is-active" : ""}`}
-            onClick={onCalendar}
-          >
-            <img src={calendar} alt="иконка календаря" /> Календарь
-          </button>
-          <button
-            className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
-            onClick={onSettings}
-          >
-            <img src={setting} alt="иконка настроек" /> Настройки
-          </button>
-        </nav>
-
-        <div className="promo">
-          <img className="promo__bolt" src={lightning} alt="Картиинка молнии" />
-          <span className="promo__muted">Следите за сроками</span>
-          <strong>И будьте спокойны</strong>
-        </div>
-      </aside>
+      <Sidebar
+        onCatalog={onCatalog}
+        onCalendar={onCalendar}
+        onNotification={onNotification}
+        onSettings={onSettings}
+      />
 
       <div className="main">
         <header className="topbar">
@@ -120,9 +74,7 @@ export default function Catalog({
           <div className="content__head">
             <div className="classPageAndSubtitle">
               <h1 className="classPage">Каталог документов</h1>
-              <p className="subtitle">
-                Документы и сроки их действия
-              </p>
+              <p className="subtitle">Документы и сроки их действия</p>
             </div>
           </div>
 
@@ -147,7 +99,11 @@ export default function Catalog({
             </div>
 
             <div className="docs-list">
-              {loading ? <p role="status">Загрузка…</p> : error ? <p role="alert">{error}</p> : filteredDocs.length > 0 ? (
+              {loading ? (
+                <p role="status">Загрузка…</p>
+              ) : error ? (
+                <p role="alert">{error}</p>
+              ) : filteredDocs.length > 0 ? (
                 filteredDocs.map((doc) => (
                   <article key={doc.id} className="doc-card">
                     <div className="doc-card__head">
@@ -159,13 +115,17 @@ export default function Catalog({
 
                     <div className="doc-card__body">
                       <div className="doc-name-wrap">
-                       <img className="doc-icon" src={file} alt="" />
+                        <img className="doc-icon" src={file} alt="" />
                         <span className="doc-title">{doc.title}</span>
                       </div>
 
                       <p className="doc-desc">{doc.description}</p>
-                      <span className="doc-date">{new Date(doc.issue_date).toLocaleDateString("ru-RU")}</span>
-                      <span className="doc-date">{new Date(doc.expire_date).toLocaleDateString("ru-RU")}</span>
+                      <span className="doc-date">
+                        {new Date(doc.issue_date).toLocaleDateString("ru-RU")}
+                      </span>
+                      <span className="doc-date">
+                        {new Date(doc.expire_date).toLocaleDateString("ru-RU")}
+                      </span>
                     </div>
                   </article>
                 ))

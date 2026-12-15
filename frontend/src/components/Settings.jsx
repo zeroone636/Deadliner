@@ -1,17 +1,20 @@
 import { api } from "../../api/axios";
 import { useState } from "react";
-import "../index.css"
+import "../index.css";
 import "./settings.css";
-import lightning from "../img/lightning.svg";
-import folder from "../img/folder.svg";
-import calendar from "../img/calendar.svg";
+
 import setting from "../img/setting.svg";
-import coolicon from "../img/coolicon.svg";
 import search from "../img/search-normal.svg";
 import notifications from "../img/notification_outline_dot.svg";
+import { Sidebar } from "./Sidebar";
 
-export default function Settings({ accountMenu, onNotification, onCalendar, onBack }) {
-  const [menuOpen, setMenuOpen] = useState(false);
+export default function Settings({
+  accountMenu,
+  onCatalog,
+  onNotification,
+  onCalendar,
+  onSettings,
+}) {
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [oldPassword, setOldPassword] = useState("");
@@ -76,7 +79,8 @@ export default function Settings({ accountMenu, onNotification, onCalendar, onBa
       setConfirmPassword("");
     } catch (error) {
       setPasswordError(
-        error.response?.data?.message || "Не удалось изменить пароль. Попробуйте ещё раз."
+        error.response?.data?.message ||
+          "Не удалось изменить пароль. Попробуйте ещё раз.",
       );
     } finally {
       setChangingPassword(false);
@@ -85,48 +89,12 @@ export default function Settings({ accountMenu, onNotification, onCalendar, onBa
 
   return (
     <div className="app">
-      <aside className={`sidebar ${menuOpen ? "is-open" : ""}`}>
-        <div className="sidebar__top">
-          <div className="logo">DeadLiner</div>
-          <button
-            className="burger"
-            type="button"
-            aria-label="Меню"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-
-        <nav className="nav">
-          <button className="cats__item" type="button" onClick={onBack}>
-            <img src={folder} alt="" />
-            Каталог
-          </button>
-          <button className="cats__item" type="button" onClick={onNotification}>
-            <img src={coolicon} alt="" />
-            Напоминания
-          </button>
-          <button className="cats__item" type="button" onClick={onCalendar}>
-            <img src={calendar} alt="" />
-            Календарь
-          </button>
-          <button className="cats__item is-active" type="button" aria-current="page">
-            <img src={setting} alt="" />
-            Настройки
-          </button>
-        </nav>
-
-        <div className="promo">
-          <img className="promo__bolt" src={lightning} alt="" />
-          <span className="promo__muted">Следите за сроками</span>
-          <strong>И будьте спокойны</strong>
-        </div>
-      </aside>
-
+      <Sidebar
+        onCatalog={onCatalog}
+        onCalendar={onCalendar}
+        onNotification={onNotification}
+        onSettings={onSettings}
+      />
       <div className="main">
         <header className="topbar">
           <label className="search">
@@ -157,7 +125,9 @@ export default function Settings({ accountMenu, onNotification, onCalendar, onBa
               <img className="st__headingIcon" src={setting} alt="" />
               <div>
                 <h1 className="classPage">Настройки</h1>
-                <p className="subtitle">Управление уведомлениями и безопасностью аккаунта</p>
+                <p className="subtitle">
+                  Управление уведомлениями и безопасностью аккаунта
+                </p>
               </div>
             </div>
           </div>
@@ -200,7 +170,9 @@ export default function Settings({ accountMenu, onNotification, onCalendar, onBa
           </section>
 
           {passwordNotice && (
-            <p className="st__success" role="status">{passwordNotice}</p>
+            <p className="st__success" role="status">
+              {passwordNotice}
+            </p>
           )}
         </main>
       </div>
@@ -268,7 +240,11 @@ export default function Settings({ accountMenu, onNotification, onCalendar, onBa
                 />
               </label>
 
-              {passwordError && <p className="st__formError" role="alert">{passwordError}</p>}
+              {passwordError && (
+                <p className="st__formError" role="alert">
+                  {passwordError}
+                </p>
+              )}
 
               <div className="st__modalActions">
                 <button

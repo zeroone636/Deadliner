@@ -1,15 +1,22 @@
-import { useEffect, useState } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom'
-import { api } from '../api/axios'
-import AddDocument from './components/AddDocument'
-import Registration from './components/Registration'
-import Notification from './components/notification'
-import Calendar from './components/Calendar'
-import Settings from './components/Settings'
-import Notification_Add from './components/notification_Add'
-import Login from './components/Login'
-import AccountMenu from './components/AccountMenu'
-import Catalog from './components/Guarantee'
+import { useEffect, useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
+import { api } from "../api/axios";
+import AddDocument from "./components/AddDocument";
+import Registration from "./components/Registration";
+import Notification from "./components/notification";
+import Calendar from "./components/Calendar";
+import Settings from "./components/Settings";
+import Notification_Add from "./components/notification_Add";
+import Login from "./components/Login";
+import AccountMenu from "./components/AccountMenu";
+import Catalog from "./components/Guarantee";
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -72,22 +79,31 @@ function AppRoutes() {
     return <p role="status">Проверяем сессию…</p>;
   }
 
+  const ROUTES_PROPS = {
+    onCatalog: () => navigate("/catalog"),
+    onNotification: () => navigate("/notification"),
+    onCalendar: () => navigate("/calendar"),
+    onSettings: () => navigate("/settings"),
+  };
+
   const accountMenu = (
-    <AccountMenu user={user} onLogout={handleLogout} loggingOut={loggingOut}
-      error={authError} onLogin={() => navigate("/login")} />
+    <AccountMenu
+      user={user}
+      onLogout={handleLogout}
+      loggingOut={loggingOut}
+      error={authError}
+      onLogin={() => navigate("/login")}
+    />
   );
 
   return (
     <Routes>
-      <Route 
+      <Route
         path="/catalog"
         element={
           <Catalog
+            {...ROUTES_PROPS}
             onAdd={() => navigate("/add")}
-            onRegister={() => navigate("/login")}
-            onNotification={() => navigate("/notification")}
-            onSettings={() => navigate("/settings")}
-            onCalendar={() => navigate("/calendar")}
             user={user}
             onLogout={handleLogout}
             loggingOut={loggingOut}
@@ -101,10 +117,9 @@ function AppRoutes() {
         path="/add"
         element={
           <AddDocument
-            onBack={() => navigate("/catalog")}
+            {...ROUTES_PROPS}
             onSubmit={() => navigate("/catalog")}
             accountMenu={accountMenu}
-            onNotification={() => navigate("/notification")}
           />
         }
       />
@@ -118,9 +133,6 @@ function AppRoutes() {
             onNavigate={(p) => {
               if (p === "catalog") navigate("/catalog");
             }}
-            onNotification={() => navigate("/notification")}
-            onCalendar={() => navigate("/calendar")}
-            onSettings={() => navigate("/settings")}
             onLoginNavigate={() => navigate("/login")}
           />
         }
@@ -130,11 +142,13 @@ function AppRoutes() {
         path="/notification"
         element={
           <Notification
-            onBack={() => navigate("/catalog")}
+            {...ROUTES_PROPS}
             accountMenu={accountMenu}
-            onSettings={() => navigate("/settings")}
-            onCalendar={() => navigate("/calendar")}
-            onAdd={() => navigate("/notification/add", { state: { from: "/notification" } })}
+            onAdd={() =>
+              navigate("/notification/add", {
+                state: { from: "/notification" },
+              })
+            }
           />
         }
       />
@@ -143,12 +157,9 @@ function AppRoutes() {
         path="/notification/add"
         element={
           <Notification_Add
-            onCatalog={() => navigate("/")}
+            {...ROUTES_PROPS}
             onBack={() => navigate(location.state?.from ?? "/notification")}
-            onCalendar={() => navigate("/calendar")}
             accountMenu={accountMenu}
-            onSettings={() => navigate("/settings")}
-            onNotification={() => navigate("/notification")}
           />
         }
       />
@@ -157,11 +168,11 @@ function AppRoutes() {
         path="/calendar"
         element={
           <Calendar
-            onBack={() => navigate("/catalog")}
+            {...ROUTES_PROPS}
             accountMenu={accountMenu}
-            onSettings={() => navigate("/settings")}
-            onNotification={() => navigate("/notification")}
-            onAdd={() => navigate("/notification/add", { state: { from: "/calendar" } })}
+            onAdd={() =>
+              navigate("/notification/add", { state: { from: "/calendar" } })
+            }
           />
         }
       />
@@ -170,12 +181,9 @@ function AppRoutes() {
         path="/settings"
         element={
           <Settings
+            {...ROUTES_PROPS}
             onRegister={handleAuthenticated}
             onLogin={handleAuthenticated}
-            onBack={() => navigate("/catalog")}
-            onNotification={() => navigate("/notification")}
-            onCalendar={() => navigate("/calendar")}
-            onSettings={() => navigate("/settings")}
             accountMenu={accountMenu}
           />
         }

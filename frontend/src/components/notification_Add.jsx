@@ -3,25 +3,30 @@ import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "../index.css";
 import "../components/notification_Add.css";
-import lightning from '../img/lightning.svg'
-import folder from '../img/folder.svg'
-import setting from '../img/setting.svg'
-import coolicon from '../img/coolicon.svg'
-import notifications from '../img/notification_outline_dot.svg'
-import search from '../img/search-normal.svg'
-import backarrow from '../img/backarrow.svg'
-import calendar from '../img/calendar.svg'
+import notifications from "../img/notification_outline_dot.svg";
+import search from "../img/search-normal.svg";
+import backarrow from "../img/backarrow.svg";
+import { Sidebar } from "./Sidebar";
 
-export default function AddNotification({ accountMenu, onBack, onCatalog, onNotification, onCalendar, onSettings }) {
-  const [nav] = useState("");
-  const { items: documents, loading, error } = useApiList("/api/documents", "rows");
+export default function AddNotification({
+  accountMenu,
+  onBack,
+  onCatalog,
+  onNotification,
+  onCalendar,
+  onSettings,
+}) {
+  const {
+    items: documents,
+    loading,
+    error,
+  } = useApiList("/api/documents", "rows");
   const [documentId, setDocumentId] = useState("");
   const [scheduledFor, setScheduledFor] = useState("");
   const [saveError, setSaveError] = useState("");
   const [saving, setSaving] = useState(false);
   const [title, setTitle] = useState("");
   const [query, setQuery] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
 
   const q = query.trim().toLowerCase();
   const show = (text) => !q || text.toLowerCase().includes(q);
@@ -40,7 +45,9 @@ export default function AddNotification({ accountMenu, onBack, onCatalog, onNoti
       });
       onNotification();
     } catch (err) {
-      setSaveError(err.response?.data?.message ?? "Не удалось создать напоминание");
+      setSaveError(
+        err.response?.data?.message ?? "Не удалось создать напоминание",
+      );
     } finally {
       setSaving(false);
     }
@@ -48,59 +55,12 @@ export default function AddNotification({ accountMenu, onBack, onCatalog, onNoti
 
   return (
     <div className="app">
-      <aside className={`sidebar ${menuOpen ? "is-open" : ""}`}>
-        <div className="sidebar__top">
-          <div className="logo">DeadLiner</div>
-          <button
-            className="burger"
-            aria-label="Меню"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-
-        <nav className="nav">
-          <button
-            className={`cats__item ${nav === "catalog" ? "is-active" : ""}`}
-            onClick={onCatalog}
-          >
-            <img src={folder} alt="иконка папки" />
-            Каталог
-          </button>
-
-          <button
-            className={`cats__item ${nav === "reminders" ? "is-active" : ""}`}
-            onClick={onNotification}
-          >
-            <img src={coolicon} alt="иконка напоминаний" />
-            Напоминания
-          </button>
-
-          <button
-            className={`cats__item ${nav === "calendar" ? "is-active" : ""}`}
-            onClick={onCalendar}
-          >
-            <img src={calendar} alt="иконка календаря" />
-            Календарь
-          </button>
-
-          <button
-            className={`cats__item ${nav === "settings" ? "is-active" : ""}`}
-            onClick={onSettings}
-          >
-            <img src={setting} alt="иконка настроек" />
-            Настройки
-          </button>
-        </nav>
-        <div className="promo">
-          <img className="promo__bolt" src={lightning} alt="Картиинка молнии" />
-          <span className="promo__muted">Следите за сроками</span>
-          <strong>И будьте спокойны</strong>
-        </div>
-      </aside>
+      <Sidebar
+        onCatalog={onCatalog}
+        onCalendar={onCalendar}
+        onNotification={onNotification}
+        onSettings={onSettings}
+      />
 
       <div className="main">
         <header className="topbar">
@@ -115,7 +75,11 @@ export default function AddNotification({ accountMenu, onBack, onCatalog, onNoti
           </label>
 
           <div className="topbar__right">
-            <button className="bell" onClick={onNotification} aria-label="Уведомления">
+            <button
+              className="bell"
+              onClick={onNotification}
+              aria-label="Уведомления"
+            >
               <img src={notifications} alt="картинка уведомлений" />
               <span className="bell__dot" />
             </button>
@@ -144,24 +108,56 @@ export default function AddNotification({ accountMenu, onBack, onCatalog, onNoti
           <form className="add__form" onSubmit={handleSubmit}>
             {loading && <p role="status">Загрузка документов…</p>}
             {error && <p role="alert">{error}</p>}
-            {!loading && !error && !documents.length && <p>Сначала добавьте документ в каталог.</p>}
-            <label className="field">Документ
-              <select className="field__input" value={documentId} onChange={e => setDocumentId(e.target.value)} required>
+            {!loading && !error && !documents.length && (
+              <p>Сначала добавьте документ в каталог.</p>
+            )}
+            <label className="field">
+              Документ
+              <select
+                className="field__input"
+                value={documentId}
+                onChange={(e) => setDocumentId(e.target.value)}
+                required
+              >
                 <option value="">Выберите документ</option>
-                {documents.filter(doc => show(doc.title) || String(doc.id) === documentId).map(doc =>
-                  <option key={doc.id} value={doc.id}>{doc.title}</option>
-                )}
+                {documents
+                  .filter(
+                    (doc) => show(doc.title) || String(doc.id) === documentId,
+                  )
+                  .map((doc) => (
+                    <option key={doc.id} value={doc.id}>
+                      {doc.title}
+                    </option>
+                  ))}
               </select>
             </label>
-            <label className="field">Название напоминания
-              <input className="field__input" value={title} onChange={e => setTitle(e.target.value)} required maxLength={255} />
+            <label className="field">
+              Название напоминания
+              <input
+                className="field__input"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+                maxLength={255}
+              />
             </label>
-            <label className="field">Дата и время
-              <input className="field__input" type="datetime-local" value={scheduledFor}
-                onChange={e => setScheduledFor(e.target.value)} required />
+            <label className="field">
+              Дата и время
+              <input
+                className="field__input"
+                type="datetime-local"
+                value={scheduledFor}
+                onChange={(e) => setScheduledFor(e.target.value)}
+                required
+              />
             </label>
             {saveError && <p role="alert">{saveError}</p>}
-            <button className="btn btn--primary" disabled={saving || !documents.length}>Добавить напоминание</button>
+            <button
+              className="btn btn--primary"
+              disabled={saving || !documents.length}
+            >
+              Добавить напоминание
+            </button>
           </form>
         </main>
       </div>
