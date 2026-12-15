@@ -12,7 +12,7 @@ import search from '../img/search-normal.svg'
 import backarrow from '../img/backarrow.svg'
 import calendar from '../img/calendar.svg'
 
-export default function AddNotification({ accountMenu, onBack, onNotification, onCalendar, onSettings }) {
+export default function AddNotification({ accountMenu, onBack, onCatalog, onNotification, onCalendar, onSettings }) {
   const [nav] = useState("");
   const { items: documents, loading, error } = useApiList("/api/documents", "rows");
   const [documentId, setDocumentId] = useState("");
@@ -65,7 +65,7 @@ export default function AddNotification({ accountMenu, onBack, onNotification, o
         <nav className="nav">
           <button
             className={`cats__item ${nav === "catalog" ? "is-active" : ""}`}
-            onClick={onBack}
+            onClick={onCatalog}
           >
             <img src={folder} alt="иконка папки" />
             Каталог
@@ -127,9 +127,14 @@ export default function AddNotification({ accountMenu, onBack, onNotification, o
         <main className="content">
           <div className="content__head">
             <div className="content__left">
-              <div className="calendar__icon" onClick={onCalendar}>
-                <img src={backarrow} alt="иконка календаря" />
-              </div>
+              <button
+                type="button"
+                className="AddNotification__back"
+                aria-label="Назад"
+                onClick={onBack}
+              >
+                <img src={backarrow} alt="" />
+              </button>
               <div className="classPageAndSubtitle">
                 <h1 className="classPage">Добавление напоминания</h1>
               </div>

@@ -127,18 +127,23 @@ export default function Catalog({
           </div>
 
           <section className="docs-section">
-            <div className="docs-section__header">
-              <label>Категория <select value={category} onChange={event => setCategory(event.target.value)}>
+            <div className="docs-filter">
+              <label className="docs-filter__label" htmlFor="docs-category">
+                Категория
+              </label>
+              <select
+                id="docs-category"
+                className="docs-filter__select"
+                value={category}
+                onChange={(event) => setCategory(event.target.value)}
+              >
                 <option value="">Все категории</option>
                 <option value="warranty">Гарантии</option>
                 <option value="insurance">Страховки</option>
                 <option value="contracts">Договоры</option>
                 <option value="cards">Карты</option>
                 <option value="other">Прочее</option>
-              </select></label>
-              <span className="docs-section__badge">
-                Найдено: {filteredDocs.length}
-              </span>
+              </select>
             </div>
 
             <div className="docs-list">

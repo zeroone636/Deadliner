@@ -137,6 +137,48 @@
   font-size: 14px;
 }
 
+.docs-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.docs-filter__label {
+  font-size: 14px;
+  color: #BEB2C5;
+}
+
+.docs-filter__select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 44px;
+  min-width: 200px;
+  padding: 0 44px 0 16px;
+  border: 1px solid #493259;
+  border-radius: 12px;
+  background-color: #19081F;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239b8fa6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  color-scheme: dark;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.docs-filter__select:hover,
+.docs-filter__select:focus {
+  outline: 0;
+  border-color: #7a5a92;
+}
+
+.docs-filter__select option {
+  background: #19081F;
+  color: #ffffff;
+}
+
 @media (max-width: 820px) {
   .doc-card__head {
     display: none;
