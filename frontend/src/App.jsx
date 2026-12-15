@@ -10,7 +10,6 @@ import Notification_Add from './components/notification_Add'
 import Login from './components/Login'
 import AccountMenu from './components/AccountMenu'
 import Guarantee from './components/Guarantee'
-import Profile from './components/profile'
 
 function AppRoutes() {
   const navigate = useNavigate();

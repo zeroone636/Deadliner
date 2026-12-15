@@ -10,9 +10,6 @@ import search from '../img/search-normal.svg'
 import notifications from '../img/notification_outline_dot.svg'
 import plus from '../img/plus.svg'
 import file from '../img/file.svg'
-import house from '../img/house.svg'
-import clock from '../img/clock.svg'
-import Profile from "./profile";
 
 export default function Notification({ onBack, accountMenu, onSettings, onCalendar, onAdd }) {
   const [nav, setNav] = useState("reminders");

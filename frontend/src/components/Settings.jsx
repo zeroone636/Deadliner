@@ -9,7 +9,6 @@ import setting from "../img/setting.svg";
 import coolicon from "../img/coolicon.svg";
 import search from "../img/search-normal.svg";
 import notifications from "../img/notification_outline_dot.svg";
-import userIcon from "../img/user.svg";
 
 export default function Settings({ accountMenu, onNotification, onCalendar, onBack }) {
   const [menuOpen, setMenuOpen] = useState(false);

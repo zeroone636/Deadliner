@@ -15,7 +15,6 @@ import notification from '../img/notification_outline_dot.svg'
 import search from '../img/search-normal.svg'
 import plus from '../img/plus.svg'
 import link from '../img/link.svg'
-import Profile from "./profile";
 
 export default function Catalog({
   onAdd,
@@ -133,7 +132,16 @@ export default function Catalog({
                 </button>
               </>
             ) : (
-              <Profile/>
+              <button
+                type="button"
+                className="avatar"
+                aria-label="Войти в аккаунт"
+                onClick={onRegister}
+              >
+                <span className="avatar__circle">
+                  <img src={user} alt="" />
+                </span>
+              </button>
             )}
           </div>
         </header>
