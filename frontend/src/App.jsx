@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom'
 import { api } from '../api/axios'
 import AddDocument from './components/AddDocument'
 import Registration from './components/Registration'
@@ -9,11 +9,11 @@ import Settings from './components/Settings'
 import Notification_Add from './components/notification_Add'
 import Login from './components/Login'
 import AccountMenu from './components/AccountMenu'
-import Guarantee from './components/Guarantee'
+import Catalog from './components/Guarantee'
 
 function AppRoutes() {
   const navigate = useNavigate();
-
+  const location = useLocation();
   const [user, setUser] = useState(null);
   const [checkingSession, setCheckingSession] = useState(true);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -79,15 +79,20 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route
+      <Route 
         path="/catalog"
         element={
-          <Guarantee
+          <Catalog
             onAdd={() => navigate("/add")}
-            accountMenu={accountMenu}
+            onRegister={() => navigate("/login")}
             onNotification={() => navigate("/notification")}
             onSettings={() => navigate("/settings")}
             onCalendar={() => navigate("/calendar")}
+            user={user}
+            onLogout={handleLogout}
+            loggingOut={loggingOut}
+            authError={authError}
+            onGuarantee={() => navigate("/guarantee")}
           />
         }
       />
@@ -129,7 +134,7 @@ function AppRoutes() {
             accountMenu={accountMenu}
             onSettings={() => navigate("/settings")}
             onCalendar={() => navigate("/calendar")}
-            onAdd={() => navigate("/notification/add")}
+            onAdd={() => navigate("/notification/add", { state: { from: "/notification" } })}
           />
         }
       />
@@ -138,8 +143,9 @@ function AppRoutes() {
         path="/notification/add"
         element={
           <Notification_Add
+            onCatalog={() => navigate("/")}
+            onBack={() => navigate(location.state?.from ?? "/notification")}
             onCalendar={() => navigate("/calendar")}
-            onBack={() => navigate("/catalog")}
             accountMenu={accountMenu}
             onSettings={() => navigate("/settings")}
             onNotification={() => navigate("/notification")}
@@ -155,7 +161,7 @@ function AppRoutes() {
             accountMenu={accountMenu}
             onSettings={() => navigate("/settings")}
             onNotification={() => navigate("/notification")}
-            onAdd={() => navigate("/notification/add")}
+            onAdd={() => navigate("/notification/add", { state: { from: "/calendar" } })}
           />
         }
       />
