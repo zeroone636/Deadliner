@@ -1,7 +1,6 @@
 import { api } from "../../api/axios";
 import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
-import "../index.css";
 import "../components/notification_Add.css";
 import notifications from "../img/notification_outline_dot.svg";
 import search from "../img/search-normal.svg";
