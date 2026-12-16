@@ -62,10 +62,6 @@ export default function AddDocument({
     }
   }
 
-  const handleBack = () => {
-    if (onBack) onBack();
-  };
-
   return (
     <div className="app">
       <Sidebar
@@ -91,7 +87,7 @@ export default function AddDocument({
             <button
               className="add__back"
               aria-label="Назад"
-              onClick={handleBack}
+              onClick={onBack}
             >
               <img src={arrow} alt="стрелка назад" />
             </button>
@@ -178,7 +174,7 @@ export default function AddDocument({
               <button
                 type="button"
                 className="btn btn--ghost"
-                onClick={handleBack}
+                onClick={onBack}
               >
                 Отмена
               </button>
