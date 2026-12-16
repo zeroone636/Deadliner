@@ -79,7 +79,7 @@ export default function Login({ onRegisterNavigate, onLogin }) {
               </div>
 
               <div className="lg__links">
-                <div className="lg__prompt">
+                {/* <div className="lg__prompt">
                   Забыли пароль?{" "}
                   <button
                     type="button"
@@ -88,7 +88,7 @@ export default function Login({ onRegisterNavigate, onLogin }) {
                   >
                     Восстановить
                   </button>
-                </div>
+                </div> */}
 
                 <div className="lg__prompt">
                   У вас нету аккаунта?
