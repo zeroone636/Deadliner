@@ -2,11 +2,12 @@ import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "./notification.css";
 import coolicon from "../img/coolicon.svg";
-import search from "../img/search-normal.svg";
+import search from "../img/search.svg";
 import notifications from "../img/notification_outline_dot.svg";
 import plus from "../img/plus.svg";
 import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
+import { TitleWithSubtitle } from "./TitleWithSubtilte";
 
 export default function Notification({
   onCatalog,
@@ -58,14 +59,7 @@ export default function Notification({
         </header>
 
         <main className="content">
-          <div className="nt__head">
-            <img
-              className="nt__headIcon"
-              src={coolicon}
-              alt="иконка напоминаний"
-            />
-            <h1 className="nt__title">Напоминания</h1>
-          </div>
+          <TitleWithSubtitle icon={coolicon} title="Напоминания" />
 
           <div className="nt__body">
             {loading && <p role="status">Загрузка…</p>}

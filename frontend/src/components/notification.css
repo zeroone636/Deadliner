@@ -1,226 +1,207 @@
-.nt__head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-align: left;
-}
- 
-.nt__headIcon {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  object-fit: contain;
-}
- 
-.nt__title {
-  margin: 0;
-  font-size: clamp(26px, 5vw, 34px);
-  font-weight: 700;
-  color: white;
-  text-align: left;
-}
-
 .nt__body {
-  max-width: 900px;
-  margin-top: 24px;
-  text-align: left;
+    max-width: 900px;
+    margin-top: 24px;
+    text-align: left;
 }
 
 .nt__warning {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 16px 20px;
-  border: 1px solid #ff7100;
-  border-radius: var(--radius);
-  background: #321e12;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 20px;
+    border: 1px solid #ff7100;
+    border-radius: var(--radius);
+    background: #321e12;
 }
- 
+
 .nt__warningIcon {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  object-fit: contain;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    object-fit: contain;
 }
- 
+
 .nt__warning h2 {
-  margin: 0 0 4px;
-  font-size: 18px;
-  font-weight: 600;
-  color: #ff781b;
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #ff781b;
 }
- 
+
 .nt__warning p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted);
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
 }
 
 .nt__list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
 }
- 
+
 .nt__card {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 14px 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: pointer;
+    transition:
+        border-color 0.2s,
+        background 0.2s;
 }
- 
+
 .nt__card:hover {
-  border-color: #7a5a92;
-  background: var(--surface-2);
+    border-color: #7a5a92;
+    background: var(--surface-2);
 }
- 
+
 .nt__icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 56px;
-  height: 56px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
 }
- 
+
 .nt__icon img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
 }
- 
+
 .nt__info {
-  flex: 1;
-  min-width: 0;
+    flex: 1;
+    min-width: 0;
 }
- 
+
 .nt__info h3 {
-  margin: 0 0 4px;
-  font-size: 18px;
-  font-weight: 600;
-  color: white;
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
 }
- 
+
 .nt__info p {
-  margin: 0;
-  font-size: 13px;
-  color: #B78B8B;
+    margin: 0;
+    font-size: 13px;
+    color: #b78b8b;
 }
 
 .nt__deadline {
-  display: grid;
-  place-items: center;
-  min-width: 96px;
-  padding: 7px 14px;
-  border: 1px solid;
-  border-radius: 30px;
-  font-size: 13px;
-  white-space: nowrap;
+    display: grid;
+    place-items: center;
+    min-width: 96px;
+    padding: 7px 14px;
+    border: 1px solid;
+    border-radius: 30px;
+    font-size: 13px;
+    white-space: nowrap;
 }
- 
+
 .nt__deadline--orange {
-  color: #ff7915;
-  border-color: #ff7900;
-  background: #351b12;
+    color: #ff7915;
+    border-color: #ff7900;
+    background: #351b12;
 }
- 
+
 .nt__deadline--gray {
-  color: var(--text);
-  border-color: #77717b;
-  background: #48414b;
+    color: var(--text);
+    border-color: #77717b;
+    background: #48414b;
 }
- 
+
 .nt__deadline--red {
-  color: #ff2929;
-  border-color: #ff2525;
-  background: #351019;
+    color: #ff2929;
+    border-color: #ff2525;
+    background: #351019;
 }
- 
+
 .nt__arrow {
-  font-size: 28px;
-  font-weight: 300;
-  line-height: 1;
-  color: var(--muted);
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--muted);
 }
- 
+
 .nt__empty {
-  margin: 0;
-  padding: 24px;
-  text-align: center;
-  color: var(--muted);
+    margin: 0;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
 }
 
 .nt__add {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  margin-top: 12px;
-  padding: 14px 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  text-align: left;
-  transition: border-color 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    transition:
+        border-color 0.2s,
+        background 0.2s;
 }
- 
+
 .nt__add:hover {
-  border-color: #7a5a92;
-  background: var(--surface-2);
+    border-color: #7a5a92;
+    background: var(--surface-2);
 }
- 
+
 .nt__add img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
 }
- 
+
 @media (max-width: 560px) {
-  .nt__warning {
-    gap: 12px;
-    padding: 14px;
-  }
- 
-  .nt__warningIcon {
-    width: 34px;
-    height: 34px;
-  }
- 
-  .nt__card {
-    gap: 12px;
-    padding: 12px;
-  }
- 
-  .nt__icon {
-    width: 44px;
-    height: 44px;
-  }
- 
-  .nt__icon img {
-    width: 36px;
-    height: 36px;
-  }
- 
-  .nt__info h3 {
-    font-size: 16px;
-  }
- 
-  .nt__deadline {
-    min-width: 76px;
-    padding: 6px 10px;
-    font-size: 12px;
-  }
- 
-  .nt__arrow {
-    display: none;
-  }
+    .nt__warning {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .nt__warningIcon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .nt__card {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .nt__icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .nt__icon img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .nt__info h3 {
+        font-size: 16px;
+    }
+
+    .nt__deadline {
+        min-width: 76px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .nt__arrow {
+        display: none;
+    }
 }
- 

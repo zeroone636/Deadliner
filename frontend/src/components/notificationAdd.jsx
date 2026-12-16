@@ -1,9 +1,9 @@
 import { api } from "../../api/axios";
 import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
-import "../components/notification_Add.css";
+import "../components/notificationAdd.css";
 import notifications from "../img/notification_outline_dot.svg";
-import search from "../img/search-normal.svg";
+import search from "../img/search.svg";
 import backarrow from "../img/backarrow.svg";
 import { Sidebar } from "./Sidebar";
 

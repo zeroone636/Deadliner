@@ -2,10 +2,11 @@ import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "./catalog.css";
 import notification from "../img/notification_outline_dot.svg";
-import search from "../img/search-normal.svg";
+import search from "../img/search.svg";
 import plus from "../img/plus.svg";
 import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
+import { TitleWithSubtitle } from "./TitleWithSubtilte";
 
 export default function Catalog({
   onCatalog,
@@ -71,12 +72,10 @@ export default function Catalog({
         </header>
 
         <main className="content">
-          <div className="content__head">
-            <div className="classPageAndSubtitle">
-              <h1 className="classPage">Каталог документов</h1>
-              <p className="subtitle">Документы и сроки их действия</p>
-            </div>
-          </div>
+          <TitleWithSubtitle
+            title="Каталог документов"
+            subtitle="Документы и сроки их действия"
+          />
 
           <section className="docs-section">
             <div className="docs-filter">

@@ -15,7 +15,7 @@ import Notification from "./components/Notification";
 import Calendar from "./components/Calendar";
 import Settings from "./components/Settings";
 import AddDocument from "./components/AddDocument";
-import Notification_Add from "./components/notification_Add";
+import Notification_Add from "./components/notificationAdd";
 import AccountMenu from "./components/AccountMenu";
 
 function AppRoutes() {

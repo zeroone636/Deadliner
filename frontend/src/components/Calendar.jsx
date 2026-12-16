@@ -2,12 +2,13 @@ import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "./calendar.css";
 import notifications from "../img/notification_outline_dot.svg";
-import search from "../img/search-normal.svg";
+import search from "../img/search.svg";
 import calendaricon from "../img/calendar.svg";
 import arrowleft from "../img/arrowleft.svg";
 import arrowright from "../img/arrowright.svg";
 import plus from "../img/plus.svg";
 import { Sidebar } from "./Sidebar";
+import { TitleWithSubtitle } from "./TitleWithSubtilte";
 
 export default function Calendar({
   onCatalog,
@@ -84,17 +85,11 @@ export default function Calendar({
         </header>
 
         <main className="content">
-          <div className="content__head">
-            <div className="content__left">
-              <div className="calendar__icon">
-                <img src={calendaricon} alt="иконка календаря" />
-              </div>
-              <div className="classPageAndSubtitle">
-                <h1 className="classPage">Календарь</h1>
-                <p className="subtitle">Все важные даты в одном месте</p>
-              </div>
-            </div>
-          </div>
+          <TitleWithSubtitle
+            icon={calendaricon}
+            title="Календарь"
+            subtitle="Все важные даты в одном месте"
+          />
 
           <div className="calendar__body">
             <div className="calendar-widget">

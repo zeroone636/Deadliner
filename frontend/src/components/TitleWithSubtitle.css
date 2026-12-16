@@ -1,0 +1,25 @@
+.content__left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.content__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.content__icon {
+    width: 2rem;
+    height: 2rem;
+}
+
+.content__title {
+    font-size: clamp(1.5rem, 1rem + 2vw, 2rem);
+}
+
+.content__subtitle {
+    font-size: 1rem;
+    color: #9e95a8;
+}

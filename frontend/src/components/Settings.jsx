@@ -3,9 +3,10 @@ import { useState } from "react";
 import "./settings.css";
 
 import setting from "../img/setting.svg";
-import search from "../img/search-normal.svg";
+import search from "../img/search.svg";
 import notifications from "../img/notification_outline_dot.svg";
 import { Sidebar } from "./Sidebar";
+import { TitleWithSubtitle } from "./TitleWithSubtilte";
 
 export default function Settings({
   accountMenu,
@@ -119,17 +120,11 @@ export default function Settings({
         </header>
 
         <main className="content">
-          <div className="content__head st__head">
-            <div className="st__heading">
-              <img className="st__headingIcon" src={setting} alt="" />
-              <div>
-                <h1 className="classPage">Настройки</h1>
-                <p className="subtitle">
-                  Управление уведомлениями и безопасностью аккаунта
-                </p>
-              </div>
-            </div>
-          </div>
+          <TitleWithSubtitle
+            icon={setting}
+            title="Настройки"
+            subtitle="Управление уведомлениями и безопасностью аккаунта"
+          />
 
           <section className="st__settingsList">
             <div className="st__card st__passwordRow">
