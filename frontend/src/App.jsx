@@ -119,6 +119,7 @@ function AppRoutes() {
         element={
           <AddDocument
             {...ROUTES_PROPS}
+            onBack={() => navigate("/catalog")}
             onSubmit={() => navigate("/catalog")}
             accountMenu={accountMenu}
           />

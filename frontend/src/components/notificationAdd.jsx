@@ -4,7 +4,7 @@ import { useState } from "react";
 import "../components/notificationAdd.css";
 import notifications from "../img/notification_outline_dot.svg";
 import search from "../img/search.svg";
-import backarrow from "../img/backarrow.svg";
+import arrow from "../img/arrow.svg";
 import { Sidebar } from "./Sidebar";
 
 export default function AddNotification({
@@ -88,20 +88,16 @@ export default function AddNotification({
         </header>
 
         <main className="content">
-          <div className="content__head">
-            <div className="content__left">
-              <button
-                type="button"
-                className="AddNotification__back"
-                aria-label="Назад"
-                onClick={onBack}
-              >
-                <img src={backarrow} alt="" />
-              </button>
-              <div className="classPageAndSubtitle">
-                <h1 className="classPage">Добавление напоминания</h1>
-              </div>
-            </div>
+          <div className="content__flex">
+            <button
+              type="button"
+              className="content__button"
+              aria-label="Назад"
+              onClick={onBack}
+            >
+              <img src={arrow} alt="" />
+            </button>
+            <h1 className="classPage">Добавление напоминания</h1>
           </div>
 
           <form className="add__form" onSubmit={handleSubmit}>
