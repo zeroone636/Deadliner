@@ -2,7 +2,7 @@ import { api } from "../../api/axios";
 import { useState } from "react";
 import "./addDocument.css";
 import calendar from "../img/calendar.svg";
-import arrow from "../img/arrow_catalog.svg";
+import arrow from "../img/arrow.svg";
 import notifications from "../img/notification_outline_dot.svg";
 import card1 from "../img/card1.svg";
 import file1 from "../img/file1.svg";
@@ -84,11 +84,7 @@ export default function AddDocument({
 
         <main className="content">
           <div className="add__head">
-            <button
-              className="add__back"
-              aria-label="Назад"
-              onClick={onBack}
-            >
+            <button className="add__back" aria-label="Назад" onClick={onBack}>
               <img src={arrow} alt="стрелка назад" />
             </button>
             <div className="add__titles">
@@ -171,11 +167,7 @@ export default function AddDocument({
             </div>
 
             <div className="add__actions">
-              <button
-                type="button"
-                className="btn btn--ghost"
-                onClick={onBack}
-              >
+              <button type="button" className="btn btn--ghost" onClick={onBack}>
                 Отмена
               </button>
               <button

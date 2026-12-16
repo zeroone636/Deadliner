@@ -8,15 +8,15 @@ import {
   useLocation,
 } from "react-router-dom";
 import { api } from "../api/axios";
-import AddDocument from "./components/AddDocument";
+import Login from "./components/Login";
 import Registration from "./components/Registration";
-import Notification from "./components/notification";
+import Catalog from "./components/Catalog";
+import Notification from "./components/Notification";
 import Calendar from "./components/Calendar";
 import Settings from "./components/Settings";
-import Notification_Add from "./components/notification_Add";
-import Login from "./components/Login";
+import AddDocument from "./components/AddDocument";
+import Notification_Add from "./components/notificationAdd";
 import AccountMenu from "./components/AccountMenu";
-import Catalog from "./components/Guarantee";
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -108,6 +108,7 @@ function AppRoutes() {
             onLogout={handleLogout}
             loggingOut={loggingOut}
             authError={authError}
+            accountMenu={accountMenu}
             onGuarantee={() => navigate("/guarantee")}
           />
         }

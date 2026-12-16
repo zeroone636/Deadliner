@@ -1,0 +1,24 @@
+/* STYLES ??? */
+
+.content__flex {
+    display: flex;
+    gap: 1rem;
+}
+
+.content__button {
+    display: flex;
+    background: #2b2530;
+    padding: 0.5rem;
+    border-radius: 100%;
+    transition: background 0.3s ease-out;
+}
+
+.content__button img {
+    width: 24px;
+    height: 24px;
+    rotate: 180deg;
+}
+
+.content__button:hover {
+    background: var(--accent);
+}
