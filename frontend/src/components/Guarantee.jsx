@@ -6,6 +6,7 @@ import search from "../img/search-normal.svg";
 import plus from "../img/plus.svg";
 import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
+import can from "../img/trashcan.svg"
 
 export default function Catalog({
   onCatalog,
@@ -126,6 +127,7 @@ export default function Catalog({
                       <span className="doc-date">
                         {new Date(doc.expire_date).toLocaleDateString("ru-RU")}
                       </span>
+                      <img className="doc-date-icon" src={can} alt="мусорка" />
                     </div>
                   </article>
                 ))

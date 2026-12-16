@@ -7,6 +7,7 @@ import notifications from "../img/notification_outline_dot.svg";
 import plus from "../img/plus.svg";
 import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
+import can from "../img/trashcan.svg"
 
 export default function Notification({
   onCatalog,
@@ -86,7 +87,9 @@ export default function Notification({
                     {new Date(item.scheduled_for).toLocaleString("ru-RU")}
                   </div>
 
-                  <span className="nt__arrow">›</span>
+                  <img className="nt_can" src={can} alt="мусорка"/>
+
+                  {/* <span className="nt__arrow">›</span> */}
                 </article>
               ))}
 

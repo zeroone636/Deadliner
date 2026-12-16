@@ -147,6 +147,15 @@
   line-height: 1;
   color: var(--muted);
 }
+
+.nt_can {
+  width: 30px;
+  height: 26px;
+}
+
+.nt_can:hover {
+  cursor: pointer;
+}
  
 .nt__empty {
   margin: 0;
