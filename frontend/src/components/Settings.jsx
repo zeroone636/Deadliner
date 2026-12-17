@@ -95,7 +95,7 @@ export default function Settings({
         onNotification={onNotification}
         onSettings={onSettings}
       />
-      <div className="main">
+      <div className="wrapper">
         <header className="topbar">
           <label className="search">
             <input

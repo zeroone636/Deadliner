@@ -4,7 +4,6 @@
     display: flex;
     flex-direction: column;
     gap: 28px;
-    min-width: 0;
 }
 
 .sidebar__top {
@@ -61,16 +60,16 @@
 }
 
 .promo__bolt {
-    width: 31px;
-    height: 31px;
+    width: 2rem;
 }
 
 .promo__muted {
     color: var(--muted);
 }
 
-.promo strong {
-    font-size: 18px;
+.promo__accent {
+    font-weight: bold;
+    font-size: 1.2rem;
 }
 
 @media (max-width: 900px) {

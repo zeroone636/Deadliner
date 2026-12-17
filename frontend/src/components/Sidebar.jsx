@@ -72,7 +72,7 @@ export function Sidebar({ onCatalog, onNotification, onCalendar, onSettings }) {
       <div className="promo">
         <img className="promo__bolt" src={lightning} alt="" />
         <span className="promo__muted">Следите за сроками</span>
-        <strong>И будьте спокойны</strong>
+        <p className="promo__accent">И будьте спокойны</p>
       </div>
     </aside>
   );

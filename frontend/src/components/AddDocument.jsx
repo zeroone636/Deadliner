@@ -71,7 +71,7 @@ export default function AddDocument({
         onSettings={onSettings}
       />
 
-      <div className="main">
+      <div className="wrapper">
         <header className="topbar1">
           <div className="topbar__right">
             <button className="bell" aria-label="Уведомления">
