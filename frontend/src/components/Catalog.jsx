@@ -1,3 +1,4 @@
+import { api } from "../../api/axios";
 import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "./catalog.css";
@@ -7,6 +8,16 @@ import plus from "../img/plus.svg";
 import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
+
+const deleteDocument = async (id) => {
+  try {
+    const response = await api.delete(`/api/documents/${id}`);
+
+    console.log(response.data?.message);
+  } catch (error) {
+    console.error(error);
+  }
+};
 
 export default function Catalog({
   onCatalog,
@@ -19,7 +30,17 @@ export default function Catalog({
   const [query, setQuery] = useState("");
 
   const [category, setCategory] = useState("");
-  const { items, loading, error } = useApiList("/api/documents", "rows");
+  const [document, setDocument] = useState(null);
+
+  const { items, loading, error, setItems } = useApiList(
+    "/api/documents",
+    "rows",
+  );
+
+  const deleteItem = (id) => {
+    setItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
   const filteredDocs = items.filter(
     (doc) =>
       (!category || doc.category === category) &&
@@ -27,6 +48,7 @@ export default function Catalog({
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
+
   return (
     <div className="app">
       <Sidebar
@@ -36,7 +58,7 @@ export default function Catalog({
         onSettings={onSettings}
       />
 
-      <div className="main">
+      <div className="wrapper">
         <header className="topbar">
           <label className="search">
             <input
@@ -104,7 +126,11 @@ export default function Catalog({
                 <p role="alert">{error}</p>
               ) : filteredDocs.length > 0 ? (
                 filteredDocs.map((doc) => (
-                  <article key={doc.id} className="doc-card">
+                  <article
+                    key={doc.id}
+                    className="doc-card"
+                    onClick={() => setDocument(doc)}
+                  >
                     <div className="doc-card__head">
                       <span>Название</span>
                       <span>Описание</span>
@@ -132,6 +158,25 @@ export default function Catalog({
                 <p className="empty">Документы не найдены</p>
               )}
             </div>
+            {document ? (
+              <div className="document__background">
+                <div className="document__header">
+                  <h2>{document.title}</h2>
+                  <button onClick={() => setDocument(null)}>x</button>
+                </div>
+                <button
+                  onClick={() => {
+                    deleteDocument(document.id);
+                    deleteItem(document.id);
+                    setDocument(null);
+                  }}
+                >
+                  Delete
+                </button>
+              </div>
+            ) : (
+              ""
+            )}
           </section>
         </main>
       </div>

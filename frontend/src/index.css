@@ -50,13 +50,6 @@ input:focus-visible {
     padding: 0 10px;
 }
 
-.main {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    width: 100%;
-}
-
 .topbar {
     display: flex;
     align-items: center;
@@ -131,7 +124,9 @@ input:focus-visible {
 }
 
 .content {
-    padding: 24px 28px 40px;
+    position: relative;
+    padding-block: 1.5rem;
+    padding-inline: 2rem;
 }
 
 h1,

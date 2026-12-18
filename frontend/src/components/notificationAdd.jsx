@@ -61,7 +61,7 @@ export default function AddNotification({
         onSettings={onSettings}
       />
 
-      <div className="main">
+      <div className="wrapper">
         <header className="topbar">
           <label className="search">
             <input
