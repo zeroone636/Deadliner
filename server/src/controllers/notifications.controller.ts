@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import {
   addNotification,
+  removeNotification,
   getNotifications,
 } from "../services/notifications.service.ts";
 import { isString } from "../utils/isString.ts";
@@ -81,6 +82,42 @@ export const createNotificationController = async (
     return res.status(500).json({
       success: false,
       message: "Не удалось создать напоминание",
+    });
+  }
+};
+
+export const deleteNotificationController = async (req: Request, res: Response) => {
+  try {
+    const id = Number(req.params.id);
+
+    if (!id) {
+      return res.status(400).json({
+        success: false,
+        message: "Неверный тип данных",
+      });
+    }
+
+    const result = await removeNotification(id, res.locals.user.id);
+
+    if (result.success === false) {
+      switch (result.error) {
+        case "not_found":
+          return res.status(404).json({
+            success: false,
+            message: "Не удалось найти запись",
+          });
+      }
+    }
+
+    return res.json({
+      success: true,
+      message: "Напоминание удалено",
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: "Не удалось удалить напоминание",
     });
   }
 };

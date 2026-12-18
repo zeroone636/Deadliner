@@ -22,6 +22,24 @@ export async function createNotification(userId: number, documentId: number, tit
     return result.rows[0];
 }
 
+export async function deleteNotification(id: number, userId: number) {
+  const exist = await db.query(
+    `SELECT id, user_id FROM notifications WHERE id = $1 AND user_id = $2`,
+    [id, userId],
+  );
+
+  if (!exist.rows.length) {
+    return { success: false, error: "not_found" };
+  }
+
+  await db.query(`DELETE FROM notifications WHERE id = $1 AND user_id = $2`, [
+    id,
+    userId,
+  ]);
+
+  return { success: true };
+}
+
 export async function listNotifications(userId: number) {
     const result = await db.query(
         `SELECT *
