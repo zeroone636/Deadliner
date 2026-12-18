@@ -32,7 +32,15 @@ export default function Catalog({
   const [category, setCategory] = useState("");
   const [document, setDocument] = useState(null);
 
-  const { items, loading, error } = useApiList("/api/documents", "rows");
+  const { items, loading, error, setItems } = useApiList(
+    "/api/documents",
+    "rows",
+  );
+
+  const deleteItem = (id) => {
+    setItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
   const filteredDocs = items.filter(
     (doc) =>
       (!category || doc.category === category) &&
@@ -40,6 +48,7 @@ export default function Catalog({
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
+
   return (
     <div className="app">
       <Sidebar
@@ -158,6 +167,7 @@ export default function Catalog({
                 <button
                   onClick={() => {
                     deleteDocument(document.id);
+                    deleteItem(document.id);
                     setDocument(null);
                   }}
                 >
