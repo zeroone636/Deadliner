@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import {
+  changeDocument,
   createDocuments,
   deleteDocuments,
   getDocumentsList,
@@ -111,6 +112,38 @@ export const createDocumentController = async (req: Request, res: Response) => {
     return res.status(500).json({
       success: false,
       message: "Не удалось создать документ",
+    });
+  }
+};
+
+export const editDocumentController = async (req: Request, res: Response) => {
+  try {
+    const id = Number(req.params.id);
+    const { title = null, description = null } = req.body;
+
+    const clearTitle = typeof title === "string" ? title.trim() || null : null;
+    const clearDescription =
+      typeof description === "string" ? description.trim() || null : null;
+
+    const edit = await changeDocument(id, clearTitle, clearDescription);
+
+    if (!id) {
+      return res.status(400).json({
+        success: false,
+        message: "Неверный тип данных",
+      });
+    }
+
+    return res.status(201).json({
+      success: true,
+      message: "Документ успешно изменен",
+      edit,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: "Не удалось изменить документ",
     });
   }
 };
