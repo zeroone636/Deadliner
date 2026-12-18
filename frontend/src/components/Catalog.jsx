@@ -31,6 +31,8 @@ export default function Catalog({
 
   const [category, setCategory] = useState("");
   const [document, setDocument] = useState(null);
+  const [changeTitle, setChangeTitle] = useState("");
+  const [changeDescription, setChangeDescription] = useState("");
 
   const { items, loading, error, setItems } = useApiList(
     "/api/documents",
@@ -162,8 +164,29 @@ export default function Catalog({
               <div className="document__background">
                 <div className="document__header">
                   <h2>{document.title}</h2>
-                  <button onClick={() => setDocument(null)}>x</button>
+                  <button
+                    onClick={() => {
+                      setDocument(null);
+                      setChangeTitle("");
+                      setChangeDescription("");
+                    }}
+                  >
+                    x
+                  </button>
                 </div>
+                <input
+                  type="text"
+                  value={changeTitle}
+                  onChange={(e) => setChangeTitle(e.target.value)}
+                />
+                <input
+                  type="text"
+                  value={changeDescription}
+                  onChange={(e) => setChangeDescription(e.target.value)}
+                />
+
+                <button>Change</button>
+
                 <button
                   onClick={() => {
                     deleteDocument(document.id);
