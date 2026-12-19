@@ -119,7 +119,13 @@ export const createDocumentController = async (req: Request, res: Response) => {
 export const editDocumentController = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
-    const { category = null, title = null, description = null } = req.body;
+    const {
+      category = null,
+      title = null,
+      description = null,
+      issue_date = null,
+      expire_date = null,
+    } = req.body;
 
     const clearCategory =
       typeof category === "string" ? category.trim() || null : null;
@@ -134,11 +140,24 @@ export const editDocumentController = async (req: Request, res: Response) => {
       });
     }
 
+    if (
+      (issue_date !== null && !Number.isFinite(Date.parse(issue_date))) ||
+      (expire_date !== null && !Number.isFinite(Date.parse(expire_date)))
+    ) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Укажите корректные даты выдачи и окончания действия документа",
+      });
+    }
+
     const edit = await changeDocument(
       id,
       clearCategory,
       clearTitle,
       clearDescription,
+      issue_date,
+      expire_date,
     );
 
     if (!id) {

@@ -34,8 +34,17 @@ export const changeDocument = async (
   category: string | null,
   title: string | null,
   description: string | null,
+  issue_date: string | null,
+  expire_date: string | null,
 ) => {
-  return editDocument(id, category, title, description);
+  return editDocument(
+    id,
+    category,
+    title,
+    description,
+    issue_date,
+    expire_date,
+  );
 };
 
 export const deleteDocuments = async (id: number, userId: number) => {
