@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import {
+  changeDocument,
   createDocuments,
   deleteDocuments,
   getDocumentsList,
@@ -111,6 +112,71 @@ export const createDocumentController = async (req: Request, res: Response) => {
     return res.status(500).json({
       success: false,
       message: "Не удалось создать документ",
+    });
+  }
+};
+
+export const editDocumentController = async (req: Request, res: Response) => {
+  try {
+    const id = Number(req.params.id);
+    const {
+      category = null,
+      title = null,
+      description = null,
+      issue_date = null,
+      expire_date = null,
+    } = req.body;
+
+    const clearCategory =
+      typeof category === "string" ? category.trim() || null : null;
+    const clearTitle = typeof title === "string" ? title.trim() || null : null;
+    const clearDescription =
+      typeof description === "string" ? description.trim() || null : null;
+
+    if (typeof category === "string" && !categories.has(category)) {
+      return res.status(400).json({
+        success: false,
+        message: "Укажите допустимую категорию документа",
+      });
+    }
+
+    if (
+      (issue_date !== null && !Number.isFinite(Date.parse(issue_date))) ||
+      (expire_date !== null && !Number.isFinite(Date.parse(expire_date)))
+    ) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Укажите корректные даты выдачи и окончания действия документа",
+      });
+    }
+
+    const edit = await changeDocument(
+      id,
+      clearCategory,
+      clearTitle,
+      clearDescription,
+      issue_date,
+      expire_date,
+    );
+
+    if (!id) {
+      return res.status(400).json({
+        success: false,
+        message: "Неверный тип данных",
+      });
+    }
+
+    return res.json({
+      success: true,
+      message: "Документ успешно изменен",
+      edit,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: "Не удалось изменить документ",
     });
   }
 };

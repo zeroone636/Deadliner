@@ -8,16 +8,7 @@ import plus from "../img/plus.svg";
 import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
-
-const deleteDocument = async (id) => {
-  try {
-    const response = await api.delete(`/api/documents/${id}`);
-
-    console.log(response.data?.message);
-  } catch (error) {
-    console.error(error);
-  }
-};
+import { ChangeDocs } from "./ChangeDocs";
 
 export default function Catalog({
   onCatalog,
@@ -32,6 +23,12 @@ export default function Catalog({
   const [category, setCategory] = useState("");
   const [document, setDocument] = useState(null);
 
+  const [changeCategory, setChangeCategory] = useState("");
+  const [changeIssueDate, setChangeIssueDate] = useState("");
+  const [changeExpireDate, setChangeExpireDate] = useState("");
+  const [changeTitle, setChangeTitle] = useState("");
+  const [changeDescription, setChangeDescription] = useState("");
+
   const { items, loading, error, setItems } = useApiList(
     "/api/documents",
     "rows",
@@ -39,6 +36,66 @@ export default function Catalog({
 
   const deleteItem = (id) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const changeItem = (
+    id,
+    category,
+    title,
+    description,
+    issueDate,
+    expireDate,
+  ) => {
+    setItems((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              category,
+              title,
+              description,
+              issue_date: issueDate,
+              expire_date: expireDate,
+            }
+          : item,
+      ),
+    );
+  };
+
+  const deleteDocument = async (id) => {
+    try {
+      const response = await api.delete(`/api/documents/${id}`);
+      deleteItem(id);
+
+      console.log(response.data?.message);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const changeDocument = async (
+    id,
+    category,
+    title,
+    description,
+    issueDate,
+    expireDate,
+  ) => {
+    try {
+      const response = await api.post(`/api/documents/change-document/${id}`, {
+        category,
+        title,
+        description,
+        issue_date: issueDate,
+        expire_date: expireDate,
+      });
+
+      changeItem(id, category, title, description, issueDate, expireDate);
+
+      console.log(response.data?.message);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const filteredDocs = items.filter(
@@ -129,7 +186,14 @@ export default function Catalog({
                   <article
                     key={doc.id}
                     className="doc-card"
-                    onClick={() => setDocument(doc)}
+                    onClick={() => {
+                      setDocument(doc);
+                      setChangeCategory(doc.category);
+                      setChangeTitle(doc.title);
+                      setChangeDescription(doc.description);
+                      setChangeIssueDate(doc.issue_date.split("T")[0]);
+                      setChangeExpireDate(doc.expire_date.split("T")[0]);
+                    }}
                   >
                     <div className="doc-card__head">
                       <span>Название</span>
@@ -159,21 +223,22 @@ export default function Catalog({
               )}
             </div>
             {document ? (
-              <div className="document__background">
-                <div className="document__header">
-                  <h2>{document.title}</h2>
-                  <button onClick={() => setDocument(null)}>x</button>
-                </div>
-                <button
-                  onClick={() => {
-                    deleteDocument(document.id);
-                    deleteItem(document.id);
-                    setDocument(null);
-                  }}
-                >
-                  Delete
-                </button>
-              </div>
+              <ChangeDocs
+                document={document}
+                changeCategory={changeCategory}
+                changeTitle={changeTitle}
+                changeDescription={changeDescription}
+                changeIssueDate={changeIssueDate}
+                changeExpireDate={changeExpireDate}
+                setChangeCategory={setChangeCategory}
+                setDocument={setDocument}
+                setChangeTitle={setChangeTitle}
+                setChangeDescription={setChangeDescription}
+                setChangeIssueDate={setChangeIssueDate}
+                setChangeExpireDate={setChangeExpireDate}
+                changeDocument={changeDocument}
+                deleteDocument={deleteDocument}
+              />
             ) : (
               ""
             )}

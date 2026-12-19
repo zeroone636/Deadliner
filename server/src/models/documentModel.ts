@@ -28,6 +28,25 @@ export async function createDocument(
   return result.rows[0];
 }
 
+export async function editDocument(
+  id: number,
+  category: string | null,
+  title: string | null,
+  description: string | null,
+  issue_date: string | null,
+  expire_date: string | null,
+) {
+  const result = await db.query(
+    `UPDATE documents SET category = COALESCE($1, category), title = COALESCE($2, title), description = COALESCE($3, description),
+    issue_date = COALESCE($4, issue_date), expire_date = COALESCE($5, expire_date)
+    WHERE id = $6
+    RETURNING id, user_id, category, title, description, issue_date, expire_date`,
+    [category, title, description, issue_date, expire_date, id],
+  );
+
+  return result.rows[0];
+}
+
 export async function deleteDocument(id: number, userId: number) {
   const exist = await db.query(
     `SELECT id, user_id FROM documents WHERE id = $1 AND user_id = $2`,
