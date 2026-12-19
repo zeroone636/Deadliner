@@ -8,6 +8,7 @@ import plus from "../img/plus.svg";
 import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
+import { ChangeDocs } from "./ChangeDocs";
 
 export default function Catalog({
   onCatalog,
@@ -199,57 +200,16 @@ export default function Catalog({
               )}
             </div>
             {document ? (
-              <div className="document__background">
-                <div className="document__header">
-                  <h2>{document.title}</h2>
-                  <button
-                    onClick={() => {
-                      setDocument(null);
-                      setChangeTitle("");
-                      setChangeDescription("");
-                    }}
-                  >
-                    x
-                  </button>
-                </div>
-                <input
-                  type="text"
-                  value={changeTitle}
-                  onChange={(e) => setChangeTitle(e.target.value)}
-                />
-                <input
-                  type="text"
-                  value={changeDescription}
-                  onChange={(e) => setChangeDescription(e.target.value)}
-                />
-                {/* LATER CHANGE DOCUMENT.CATALOG ON NEW HOOK CHANGECATALOG*/}
-                <button
-                  onClick={() => {
-                    changeDocument(
-                      document.id,
-                      document.catalog,
-                      changeTitle,
-                      changeDescription,
-                    );
-                    setDocument(null);
-                    setChangeDescription("");
-                    setChangeTitle("");
-                  }}
-                >
-                  Change
-                </button>
-
-                <button
-                  onClick={() => {
-                    deleteDocument(document.id);
-                    setDocument(null);
-                    setChangeDescription("");
-                    setChangeTitle("");
-                  }}
-                >
-                  Delete
-                </button>
-              </div>
+              <ChangeDocs
+                document={document}
+                changeTitle={changeTitle}
+                changeDescription={changeDescription}
+                setDocument={setDocument}
+                setChangeTitle={setChangeTitle}
+                setChangeDescription={setChangeDescription}
+                changeDocument={changeDocument}
+                deleteDocument={deleteDocument}
+              />
             ) : (
               ""
             )}
