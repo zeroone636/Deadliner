@@ -9,16 +9,6 @@ import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
 
-const deleteDocument = async (id) => {
-  try {
-    const response = await api.delete(`/api/documents/${id}`);
-
-    console.log(response.data?.message);
-  } catch (error) {
-    console.error(error);
-  }
-};
-
 export default function Catalog({
   onCatalog,
   onAdd,
@@ -41,6 +31,50 @@ export default function Catalog({
 
   const deleteItem = (id) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const changeItem = (id, category, title, description) => {
+    const findItem = items.find((item) => item.id === id);
+
+    setItems((prev) =>
+      prev.map((item) =>
+        item.id === findItem.id
+          ? {
+              ...item,
+              category,
+              title,
+              description,
+            }
+          : item,
+      ),
+    );
+  };
+
+  const deleteDocument = async (id) => {
+    try {
+      const response = await api.delete(`/api/documents/${id}`);
+      deleteItem(id);
+
+      console.log(response.data?.message);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const changeDocument = async (id, category, title, description) => {
+    try {
+      const response = await api.post(`/api/documents/change-document/${id}`, {
+        category,
+        title,
+        description,
+      });
+
+      changeItem(id, category, title, description);
+
+      console.log(response.data?.message);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const filteredDocs = items.filter(
@@ -131,7 +165,11 @@ export default function Catalog({
                   <article
                     key={doc.id}
                     className="doc-card"
-                    onClick={() => setDocument(doc)}
+                    onClick={() => {
+                      setDocument(doc);
+                      setChangeTitle(doc.title);
+                      setChangeDescription(doc.description);
+                    }}
                   >
                     <div className="doc-card__head">
                       <span>Название</span>
@@ -184,14 +222,29 @@ export default function Catalog({
                   value={changeDescription}
                   onChange={(e) => setChangeDescription(e.target.value)}
                 />
-
-                <button>Change</button>
+                {/* LATER CHANGE DOCUMENT.CATALOG ON NEW HOOK CHANGECATALOG*/}
+                <button
+                  onClick={() => {
+                    changeDocument(
+                      document.id,
+                      document.catalog,
+                      changeTitle,
+                      changeDescription,
+                    );
+                    setDocument(null);
+                    setChangeDescription("");
+                    setChangeTitle("");
+                  }}
+                >
+                  Change
+                </button>
 
                 <button
                   onClick={() => {
                     deleteDocument(document.id);
-                    deleteItem(document.id);
                     setDocument(null);
+                    setChangeDescription("");
+                    setChangeTitle("");
                   }}
                 >
                   Delete
