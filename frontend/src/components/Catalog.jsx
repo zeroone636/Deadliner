@@ -22,6 +22,10 @@ export default function Catalog({
 
   const [category, setCategory] = useState("");
   const [document, setDocument] = useState(null);
+
+  const [changeCategory, setChangeCategory] = useState("");
+  const [changeIssueDate, setChangeIssueDate] = useState("");
+  const [changeExpireDate, setChangeExpireDate] = useState("");
   const [changeTitle, setChangeTitle] = useState("");
   const [changeDescription, setChangeDescription] = useState("");
 
@@ -34,7 +38,14 @@ export default function Catalog({
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
 
-  const changeItem = (id, category, title, description) => {
+  const changeItem = (
+    id,
+    category,
+    title,
+    description,
+    issueDate,
+    expireDate,
+  ) => {
     const findItem = items.find((item) => item.id === id);
 
     setItems((prev) =>
@@ -45,6 +56,8 @@ export default function Catalog({
               category,
               title,
               description,
+              issue_date: issueDate,
+              expire_date: expireDate,
             }
           : item,
       ),
@@ -62,15 +75,24 @@ export default function Catalog({
     }
   };
 
-  const changeDocument = async (id, category, title, description) => {
+  const changeDocument = async (
+    id,
+    category,
+    title,
+    description,
+    issueDate,
+    expireDate,
+  ) => {
     try {
       const response = await api.post(`/api/documents/change-document/${id}`, {
         category,
         title,
         description,
+        issue_date: issueDate,
+        expire_date: expireDate,
       });
 
-      changeItem(id, category, title, description);
+      changeItem(id, category, title, description, issueDate, expireDate);
 
       console.log(response.data?.message);
     } catch (error) {
@@ -168,8 +190,11 @@ export default function Catalog({
                     className="doc-card"
                     onClick={() => {
                       setDocument(doc);
+                      setChangeCategory(doc.category);
                       setChangeTitle(doc.title);
                       setChangeDescription(doc.description);
+                      setChangeIssueDate(doc?.issue_date?.split("T")[0]);
+                      setChangeExpireDate(doc?.expire_date?.split("T")[0]);
                     }}
                   >
                     <div className="doc-card__head">
@@ -202,11 +227,17 @@ export default function Catalog({
             {document ? (
               <ChangeDocs
                 document={document}
+                changeCategory={changeCategory}
                 changeTitle={changeTitle}
                 changeDescription={changeDescription}
+                changeIssueDate={changeIssueDate}
+                changeExpireDate={changeExpireDate}
+                setChangeCategory={setChangeCategory}
                 setDocument={setDocument}
                 setChangeTitle={setChangeTitle}
                 setChangeDescription={setChangeDescription}
+                setChangeIssueDate={setChangeIssueDate}
+                setChangeExpireDate={setChangeExpireDate}
                 changeDocument={changeDocument}
                 deleteDocument={deleteDocument}
               />
