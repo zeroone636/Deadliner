@@ -46,11 +46,9 @@ export default function Catalog({
     issueDate,
     expireDate,
   ) => {
-    const findItem = items.find((item) => item.id === id);
-
     setItems((prev) =>
       prev.map((item) =>
-        item.id === findItem.id
+        item.id === id
           ? {
               ...item,
               category,
@@ -193,8 +191,8 @@ export default function Catalog({
                       setChangeCategory(doc.category);
                       setChangeTitle(doc.title);
                       setChangeDescription(doc.description);
-                      setChangeIssueDate(doc?.issue_date?.split("T")[0]);
-                      setChangeExpireDate(doc?.expire_date?.split("T")[0]);
+                      setChangeIssueDate(doc.issue_date.split("T")[0]);
+                      setChangeExpireDate(doc.expire_date.split("T")[0]);
                     }}
                   >
                     <div className="doc-card__head">

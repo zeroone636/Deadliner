@@ -77,8 +77,8 @@ export function ChangeDocs({
             changeCategory,
             changeTitle,
             changeDescription,
-            changeIssueDate,
-            changeExpireDate,
+            new Date(changeIssueDate).toISOString(),
+            new Date(changeExpireDate).toISOString(),
           );
           clearFields();
         }}
