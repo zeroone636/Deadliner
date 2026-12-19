@@ -31,10 +31,11 @@ export const createDocuments = async (
 
 export const changeDocument = async (
   id: number,
+  category: string | null,
   title: string | null,
   description: string | null,
 ) => {
-  return editDocument(id, title, description);
+  return editDocument(id, category, title, description);
 };
 
 export const deleteDocuments = async (id: number, userId: number) => {

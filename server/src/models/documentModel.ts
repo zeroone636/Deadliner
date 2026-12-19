@@ -30,12 +30,15 @@ export async function createDocument(
 
 export async function editDocument(
   id: number,
+  category: string | null,
   title: string | null,
   description: string | null,
 ) {
   const result = await db.query(
-    `UPDATE documents SET title = COALESCE($1, title), description = COALESCE($2, description) WHERE id = $3 RETURNING id, user_id, category, title, description, issue_date, expire_date`,
-    [title, description, id],
+    `UPDATE documents SET category = COALESCE($1, category), title = COALESCE($2, title), description = COALESCE($3, description)
+    WHERE id = $4
+    RETURNING id, user_id, category, title, description, issue_date, expire_date`,
+    [category, title, description, id],
   );
 
   return result.rows[0];

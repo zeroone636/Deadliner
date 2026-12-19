@@ -119,13 +119,27 @@ export const createDocumentController = async (req: Request, res: Response) => {
 export const editDocumentController = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
-    const { title = null, description = null } = req.body;
+    const { category = null, title = null, description = null } = req.body;
 
+    const clearCategory =
+      typeof category === "string" ? category.trim() || null : null;
     const clearTitle = typeof title === "string" ? title.trim() || null : null;
     const clearDescription =
       typeof description === "string" ? description.trim() || null : null;
 
-    const edit = await changeDocument(id, clearTitle, clearDescription);
+    if (typeof category === "string" && !categories.has(category)) {
+      return res.status(400).json({
+        success: false,
+        message: "Укажите допустимую категорию документа",
+      });
+    }
+
+    const edit = await changeDocument(
+      id,
+      clearCategory,
+      clearTitle,
+      clearDescription,
+    );
 
     if (!id) {
       return res.status(400).json({
