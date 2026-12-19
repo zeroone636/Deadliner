@@ -53,10 +53,11 @@ input:focus-visible {
 
 .topbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 16px;
-    padding: 14px 28px;
+    padding: 1rem;
     border-bottom: 1px solid #221a28;
 }
 
@@ -125,6 +126,7 @@ input:focus-visible {
 }
 
 .content {
+    width: 100%;
     position: relative;
     padding-block: 1.5rem;
     padding-inline: 2rem;
@@ -148,7 +150,6 @@ h3 {
 @media (max-width: 560px) {
     .topbar,
     .content {
-        padding-left: 16px;
-        padding-right: 16px;
+        padding-inline: 1rem;
     }
 }
