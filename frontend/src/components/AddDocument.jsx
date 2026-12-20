@@ -3,13 +3,13 @@ import { useState } from "react";
 import "./addDocument.css";
 import calendar from "../img/calendar.svg";
 import arrow from "../img/arrow.svg";
-import notifications from "../img/notification_outline_dot.svg";
 import card1 from "../img/card1.svg";
 import file1 from "../img/file1.svg";
 import shield from "../img/shield.svg";
 import umbrella from "../img/umbrella.svg";
 import plus from "../img/plus.svg";
 import { Sidebar } from "./Sidebar";
+import { Header } from "./Header";
 
 export default function AddDocument({
   onCatalog,
@@ -72,15 +72,7 @@ export default function AddDocument({
       />
 
       <div className="wrapper">
-        <header className="topbar1">
-          <div className="topbar__right">
-            <button className="bell" aria-label="Уведомления">
-              <img src={notifications} alt="картинка уведомлений" />
-              <span className="bell__dot" />
-            </button>
-            {accountMenu}
-          </div>
-        </header>
+        <Header accountMenu={accountMenu} />
 
         <main className="content">
           <div className="add__head">

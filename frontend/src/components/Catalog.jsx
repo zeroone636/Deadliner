@@ -2,13 +2,12 @@ import { api } from "../../api/axios";
 import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "./catalog.css";
-import notification from "../img/notification_outline_dot.svg";
-import search from "../img/search.svg";
 import plus from "../img/plus.svg";
 import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
 import { ChangeDocs } from "./ChangeDocs";
+import { Header } from "./Header";
 
 export default function Catalog({
   onCatalog,
@@ -116,39 +115,13 @@ export default function Catalog({
       />
 
       <div className="wrapper">
-        <header className="topbar">
-          <label className="search">
-            <input
-              type="search"
-              placeholder="Поиск документов..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <img src={search} alt="картинка поиска" />
-          </label>
-
-          <div className="topbar__right">
-            <button
-              className="AddDocument"
-              aria-label="добавление документа"
-              onClick={onAdd}
-            >
-              <span className="AddDocument__dot">
-                <img src={plus} alt="картинка плюса" />
-              </span>
-            </button>
-            <button
-              className="bell"
-              onClick={onNotification}
-              aria-label="Уведомления"
-            >
-              <img src={notification} alt="картинка уведомлений" />
-              <span className="bell__dot" />
-            </button>
-
-            {accountMenu}
-          </div>
-        </header>
+        <Header
+          query={query}
+          setQuery={setQuery}
+          accountMenu={accountMenu}
+          searchEnable={true}
+          onNotification={onNotification}
+        />
 
         <main className="content">
           <TitleWithSubtitle
@@ -174,6 +147,9 @@ export default function Catalog({
                 <option value="cards">Карты</option>
                 <option value="other">Прочее</option>
               </select>
+              <button>
+                <img src={plus} alt="Добавить новый документ" onClick={onAdd} />
+              </button>
             </div>
 
             <div className="docs-list">
