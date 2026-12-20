@@ -4,9 +4,11 @@ import "./notification.css";
 import coolicon from "../img/coolicon.svg";
 import plus from "../img/plus.svg";
 import file from "../img/file.svg";
+import trash from "../img/trash.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
 import { Header } from "./Header";
+import { api } from "../../api/axios";
 
 export default function Notification({
   onCatalog,
@@ -22,7 +24,23 @@ export default function Notification({
     items: reminders,
     loading,
     error,
+    setItems,
   } = useApiList("/api/notifications", "notifications");
+
+  const deleteItem = (id) => {
+    setItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const deleteNotification = async (id) => {
+    try {
+      const response = await api.delete(`/api/notifications/${id}`);
+      deleteItem(id);
+
+      console.log(response);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const filteredReminders = reminders.filter((item) =>
     item.title.toLowerCase().includes(searchText.toLowerCase()),
@@ -53,10 +71,7 @@ export default function Notification({
             <div className="nt__list">
               {filteredReminders.map((item) => (
                 <article className="nt__card" key={item.id}>
-                  <div className="nt__icon">
-                    <img src={file} alt="" />
-                  </div>
-
+                  <img src={file} alt="" className="nt__icon" />
                   <div className="nt__info">
                     <h3>{item.title}</h3>
                     <p>{item.message}</p>
@@ -66,7 +81,9 @@ export default function Notification({
                     {new Date(item.scheduled_for).toLocaleString("ru-RU")}
                   </div>
 
-                  <span className="nt__arrow">›</span>
+                  <button onClick={() => deleteNotification(item.id)}>
+                    <img src={trash} alt="Удалить" />
+                  </button>
                 </article>
               ))}
 
