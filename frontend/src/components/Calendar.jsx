@@ -1,14 +1,13 @@
 import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "./calendar.css";
-import notifications from "../img/notification_outline_dot.svg";
-import search from "../img/search.svg";
 import calendaricon from "../img/calendar.svg";
 import arrowleft from "../img/arrowleft.svg";
 import arrowright from "../img/arrowright.svg";
 import plus from "../img/plus.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
+import { Header } from "./Header";
 
 export default function Calendar({
   onCatalog,
@@ -60,29 +59,12 @@ export default function Calendar({
       />
 
       <div className="wrapper">
-        <header className="topbar">
-          <label className="search">
-            <input
-              type="search"
-              placeholder="Поиск напоминаний..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <img src={search} alt="картинка поиска" />
-          </label>
-
-          <div className="topbar__right">
-            <button
-              className="bell"
-              aria-label="Уведомления"
-              onClick={onNotification}
-            >
-              <img src={notifications} alt="картинка уведомлений" />
-              <span className="bell__dot" />
-            </button>
-            {accountMenu}
-          </div>
-        </header>
+        <Header
+          query={query}
+          setQuery={setQuery}
+          accountMenu={accountMenu}
+          searchEnable={true}
+        />
 
         <main className="content">
           <TitleWithSubtitle

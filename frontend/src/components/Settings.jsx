@@ -3,10 +3,9 @@ import { useState } from "react";
 import "./settings.css";
 
 import setting from "../img/setting.svg";
-import search from "../img/search.svg";
-import notifications from "../img/notification_outline_dot.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
+import { Header } from "./Header";
 
 export default function Settings({
   accountMenu,
@@ -96,28 +95,7 @@ export default function Settings({
         onSettings={onSettings}
       />
       <div className="wrapper">
-        <header className="topbar">
-          <label className="search">
-            <input
-              type="search"
-              placeholder="Поиск документов..."
-              aria-label="Поиск документов"
-            />
-            <img src={search} alt="" />
-          </label>
-          <div className="topbar__right">
-            <button
-              className="bell"
-              type="button"
-              aria-label="Уведомления"
-              onClick={onNotification}
-            >
-              <img src={notifications} alt="" />
-              <span className="bell__dot" />
-            </button>
-            {accountMenu}
-          </div>
-        </header>
+        <Header accountMenu={accountMenu} />
 
         <main className="content">
           <TitleWithSubtitle

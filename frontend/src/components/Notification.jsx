@@ -2,12 +2,11 @@ import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "./notification.css";
 import coolicon from "../img/coolicon.svg";
-import search from "../img/search.svg";
-import notifications from "../img/notification_outline_dot.svg";
 import plus from "../img/plus.svg";
 import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
+import { Header } from "./Header";
 
 export default function Notification({
   onCatalog,
@@ -38,25 +37,12 @@ export default function Notification({
         onSettings={onSettings}
       />
       <div className="wrapper">
-        <header className="topbar">
-          <label className="search">
-            <input
-              type="search"
-              placeholder="Поиск документов..."
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-            />
-            <img src={search} alt="картинка поиска" />
-          </label>
-
-          <div className="topbar__right">
-            <button className="bell" aria-label="Уведомления">
-              <img src={notifications} alt="картинка уведомлений" />
-              <span className="bell__dot" />
-            </button>
-            {accountMenu}
-          </div>
-        </header>
+        <Header
+          query={searchText}
+          setQuery={setSearchText}
+          accountMenu={accountMenu}
+          searchEnable={true}
+        />
 
         <main className="content">
           <TitleWithSubtitle icon={coolicon} title="Напоминания" />

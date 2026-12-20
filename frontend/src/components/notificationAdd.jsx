@@ -2,10 +2,9 @@ import { api } from "../../api/axios";
 import { useApiList } from "../../api/useApiList";
 import { useState } from "react";
 import "../components/notificationAdd.css";
-import notifications from "../img/notification_outline_dot.svg";
-import search from "../img/search.svg";
 import arrow from "../img/arrow.svg";
 import { Sidebar } from "./Sidebar";
+import { Header } from "./Header";
 
 export default function AddNotification({
   accountMenu,
@@ -62,30 +61,7 @@ export default function AddNotification({
       />
 
       <div className="wrapper">
-        <header className="topbar">
-          <label className="search">
-            <input
-              type="search"
-              placeholder="Поиск документов..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <img src={search} alt="картинка поиска" />
-          </label>
-
-          <div className="topbar__right">
-            <button
-              className="bell"
-              onClick={onNotification}
-              aria-label="Уведомления"
-            >
-              <img src={notifications} alt="картинка уведомлений" />
-              <span className="bell__dot" />
-            </button>
-
-            {accountMenu}
-          </div>
-        </header>
+        <Header accountMenu={accountMenu} />
 
         <main className="content">
           <div className="content__flex">
