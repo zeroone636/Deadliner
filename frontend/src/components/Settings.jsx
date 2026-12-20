@@ -95,7 +95,7 @@ export default function Settings({
         onSettings={onSettings}
       />
       <div className="wrapper">
-        <Header accountMenu={accountMenu} />
+        <Header accountMenu={accountMenu} onNotification={onNotification} />
 
         <main className="content">
           <TitleWithSubtitle

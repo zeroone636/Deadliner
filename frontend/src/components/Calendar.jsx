@@ -64,6 +64,7 @@ export default function Calendar({
           setQuery={setQuery}
           accountMenu={accountMenu}
           searchEnable={true}
+          onNotification={onNotification}
         />
 
         <main className="content">
