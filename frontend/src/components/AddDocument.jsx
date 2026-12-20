@@ -10,6 +10,7 @@ import umbrella from "../img/umbrella.svg";
 import plus from "../img/plus.svg";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
+import { TitleWithSubtitle } from "./TitleWithSubtilte";
 
 export default function AddDocument({
   onCatalog,
@@ -21,6 +22,7 @@ export default function AddDocument({
   onNotification,
 }) {
   const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
   const [category, setCategory] = useState("warranty");
   const [date, setDate] = useState("");
 
@@ -48,6 +50,7 @@ export default function AddDocument({
     try {
       const { data } = await api.post("/api/documents", {
         title: name.trim(),
+        description: description.trim(),
         category,
         issue_date: issueDate,
         expire_date: date,
@@ -75,14 +78,14 @@ export default function AddDocument({
         <Header accountMenu={accountMenu} />
 
         <main className="content">
-          <div className="add__head">
+          <div className="content__flex">
             <button className="add__back" aria-label="Назад" onClick={onBack}>
               <img src={arrow} alt="стрелка назад" />
             </button>
-            <div className="add__titles">
-              <h1 className="add__title">Добавление документа</h1>
-              <p className="add__subtitle">Заполните информацию о документе</p>
-            </div>
+            <TitleWithSubtitle
+              title="Добавление документа"
+              subtitle="Заполните информацию о документе"
+            />
           </div>
 
           <form className="add__form" onSubmit={handleSubmit}>
@@ -97,6 +100,21 @@ export default function AddDocument({
                 placeholder="Например: Гарантия на телефон"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="field">
+              <label className="field__label" htmlFor="doc-desc">
+                Описание:
+              </label>
+              <input
+                id="doc-desc"
+                className="field__input"
+                type="text"
+                placeholder="Например: Номер договора, условия или заметка"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
                 required
               />
             </div>
@@ -127,14 +145,25 @@ export default function AddDocument({
             </div>
 
             <label className="field">
-              Дата выдачи
-              <input
-                className="field__input"
-                type="date"
-                value={issueDate}
-                onChange={(event) => setIssueDate(event.target.value)}
-                required
-              />
+              <label htmlFor="field-issue" className="field__label">
+                Дата выдачи
+              </label>
+
+              <div className="field__box">
+                <img
+                  className="field__icon"
+                  src={calendar}
+                  alt="иконка календаря"
+                />
+                <input
+                  id="field-issue"
+                  className="field__input"
+                  type="date"
+                  value={issueDate}
+                  onChange={(event) => setIssueDate(event.target.value)}
+                  required
+                />
+              </div>
             </label>
             <div className="field">
               <label className="field__label" htmlFor="doc-date">
