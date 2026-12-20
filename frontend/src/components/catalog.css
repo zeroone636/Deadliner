@@ -73,6 +73,18 @@
     font-weight: 500;
 }
 
+.doc-date-icon {
+  width: 26px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
+  grid: 0;
+}
+
+.doc-date-icon:hover {
+  cursor: pointer;
+}
+
 .empty {
     color: #beb2c5;
     font-size: 14px;

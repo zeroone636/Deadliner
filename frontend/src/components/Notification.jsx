@@ -8,6 +8,7 @@ import plus from "../img/plus.svg";
 import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
+import can from "../img/trashcan.svg"
 
 export default function Notification({
   onCatalog,
@@ -80,7 +81,10 @@ export default function Notification({
                     {new Date(item.scheduled_for).toLocaleString("ru-RU")}
                   </div>
 
-                  <span className="nt__arrow">›</span>
+                  <span>
+                    <img className="doc-date-icon" src={can} alt="мусорка" />
+                  </span>
+                  {/* <span className="nt__arrow">›</span> */}
                 </article>
               ))}
 

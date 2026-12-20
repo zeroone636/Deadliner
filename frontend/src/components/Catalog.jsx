@@ -9,6 +9,7 @@ import file from "../img/file.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
 import { ChangeDocs } from "./ChangeDocs";
+import can from "../img/trashcan.svg"
 
 export default function Catalog({
   onCatalog,
@@ -215,6 +216,7 @@ export default function Catalog({
                       <span className="doc-date">
                         {new Date(doc.expire_date).toLocaleDateString("ru-RU")}
                       </span>
+                      <img className="doc-date-icon" src={can} alt="мусорка" />
                     </div>
                   </article>
                 ))

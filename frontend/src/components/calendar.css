@@ -94,6 +94,7 @@
 
 .events-card {
     width: 360px;
+    height: 100%;
     flex-shrink: 0;
     background: #12111d;
     border: 1px solid var(--border);
