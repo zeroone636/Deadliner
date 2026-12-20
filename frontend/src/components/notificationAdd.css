@@ -1,10 +1,5 @@
 /* STYLES ??? */
 
-.content__flex {
-    display: flex;
-    gap: 1rem;
-}
-
 .content__button {
     display: flex;
     background: #2b2530;
