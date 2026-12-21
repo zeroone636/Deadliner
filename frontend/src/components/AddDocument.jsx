@@ -3,8 +3,8 @@ import { useState } from "react";
 import "./addDocument.css";
 import calendar from "../img/calendar.svg";
 import arrow from "../img/arrow.svg";
-import card1 from "../img/card1.svg";
-import file1 from "../img/file1.svg";
+import card from "../img/card.svg";
+import file from "../img/file.svg";
 import shield from "../img/shield.svg";
 import umbrella from "../img/umbrella.svg";
 import plus from "../img/plus.svg";
@@ -32,9 +32,9 @@ export default function AddDocument({
     category === "insurance"
       ? umbrella
       : category === "contracts"
-        ? file1
+        ? file
         : category === "cards"
-          ? card1
+          ? card
           : category === "other"
             ? plus
             : shield;

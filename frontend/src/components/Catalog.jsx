@@ -4,6 +4,9 @@ import { useState } from "react";
 import "./catalog.css";
 import plus from "../img/plus.svg";
 import file from "../img/file.svg";
+import card from "../img/card.svg";
+import shield from "../img/shield.svg";
+import umbrella from "../img/umbrella.svg";
 import { Sidebar } from "./Sidebar";
 import { TitleWithSubtitle } from "./TitleWithSubtilte";
 import { ChangeDocs } from "./ChangeDocs";
@@ -32,6 +35,29 @@ export default function Catalog({
     "/api/documents",
     "rows",
   );
+
+  const CATEGORY_ICONS = [
+    {
+      category: "warranty",
+      icon: shield,
+    },
+    {
+      category: "insurance",
+      icon: umbrella,
+    },
+    {
+      category: "contracts",
+      icon: file,
+    },
+    {
+      category: "cards",
+      icon: card,
+    },
+    {
+      category: "other",
+      icon: plus,
+    },
+  ];
 
   const deleteItem = (id) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
@@ -180,7 +206,15 @@ export default function Catalog({
 
                     <div className="doc-card__body">
                       <div className="doc-name-wrap">
-                        <img className="doc-icon" src={file} alt="" />
+                        <img
+                          className="doc-icon"
+                          src={
+                            CATEGORY_ICONS.find(
+                              (item) => item.category === doc.category,
+                            )?.icon
+                          }
+                          alt=""
+                        />
                         <span className="doc-title">{doc.title}</span>
                       </div>
 
